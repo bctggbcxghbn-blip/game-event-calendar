@@ -2336,6 +2336,20 @@
     "end_time": "15:59"
   },
   {
+    "id": "zzz-maintenance-20261202",
+    "game": "zzz",
+    "name": "ゼンゼロ アップデートメンテナンス（終了予定）",
+    "start": "2026-12-02",
+    "end": "2026-12-02",
+    "start_time": "07:00",
+    "end_time": "12:00",
+    "time_zone": "Asia/Tokyo",
+    "kind": "メンテナンス",
+    "source_status": "HoYoLAB公式・終了時刻は約5時間の予定",
+    "official_url": "https://www.hoyolab.com/article/47606997",
+    "url": "https://www.hoyolab.com/article/47606997"
+  },
+  {
     "id": "activity-aac21e5be04b2086c727",
     "game": "wuwa",
     "name": "ブブ企画・準備",
