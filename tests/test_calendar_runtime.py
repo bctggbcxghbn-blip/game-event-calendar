@@ -99,7 +99,8 @@ class RuntimeTests(unittest.TestCase):
     def test_verification_workflow_cannot_publish(self):
         workflow = (ROOT / '.github/workflows/verify-calendar.yml').read_text(encoding='utf-8')
         self.assertIn("- 'codex/verify-calendar-*'", workflow)
-        self.assertIn("if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/heads/codex/verify-calendar-')", workflow)
+        self.assertIn("if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/codex/verify-calendar-')", workflow)
+        self.assertIn('workflow_dispatch:', workflow)
         self.assertIn('contents: read', workflow)
         self.assertIn('tools/verify_calendar.py --baseline origin/main', workflow)
         self.assertIn("github.event_name == 'pull_request' && '--allow-index-change'", workflow)
