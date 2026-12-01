@@ -2008,6 +2008,17 @@
     "original_name": "Laelaro Cubes: Reverse"
   },
   {
+    "id": "wuwa-challenge-2bff425e9c6818",
+    "game": "wuwa",
+    "kind": "challenge",
+    "name": "終焉マトリクス",
+    "start": "2026-11-19",
+    "end": "2026-12-22",
+    "source_status": "日本語Wiki掲載（日時のタイムゾーン未確認・暫定）",
+    "time_zone": "unverified (wiki)",
+    "official_url": "https://wikiwiki.jp/w-w/%E7%B5%82%E7%84%89%E3%83%9E%E3%83%88%E3%83%AA%E3%82%AF%E3%82%B9"
+  },
+  {
     "id": "genshin-extra-47482557-15703e84",
     "game": "genshin",
     "name": "\"Stress Block Smashing Project\" Event: Digging Challenge",
