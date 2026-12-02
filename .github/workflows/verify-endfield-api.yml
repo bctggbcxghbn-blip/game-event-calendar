@@ -20,6 +20,28 @@ jobs:
       - name: Run read-only Endfield API audit
         continue-on-error: true
         run: python -m tools.verify_endfield_api
+      - name: Capture protected file hashes before dry-run
+        run: |
+          mkdir -p artifacts/endfield-api-audit
+          sha256sum events.json versions_ja.json index.html > artifacts/endfield-api-audit/hashes-before.txt
+      - name: Run Endfield version dry-run
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          PYTHONUTF8: '1'
+          PYTHONIOENCODING: utf-8
+        run: |
+          set +e
+          python -m tools.update_versions --discover-endfield --dry-run \
+            > artifacts/endfield-api-audit/version-dry-run.json
+          rc=$?
+          echo "$rc" > artifacts/endfield-api-audit/version-dry-run.exit
+          exit 0
+      - name: Verify dry-run safety and result
+        if: always()
+        run: |
+          sha256sum events.json versions_ja.json index.html > artifacts/endfield-api-audit/hashes-after.txt
+          cmp artifacts/endfield-api-audit/hashes-before.txt artifacts/endfield-api-audit/hashes-after.txt
+          test "$(cat artifacts/endfield-api-audit/version-dry-run.exit)" = 0
       - name: Run existing Python tests
         run: python -m unittest discover -s tests
       - name: Upload Endfield API audit report
@@ -27,6 +49,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: endfield-api-audit
-          path: artifacts/endfield-api-audit/report.json
+          path: artifacts/endfield-api-audit/
           if-no-files-found: warn
           retention-days: 14
