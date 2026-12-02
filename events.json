@@ -960,46 +960,6 @@
     "official_url": "https://hsr.hoyoverse.com/en-us/news/166468"
   },
   {
-    "id": "wiki-hsr-gacha-c5eea1d917d6d611e256",
-    "game": "hsr",
-    "name": "パール",
-    "start": "2026-10-21",
-    "end": "2026-11-11",
-    "kind": "復刻キャラ",
-    "url": "https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D",
-    "source_status": "日本語Wiki・ガチャ日付確認済み"
-  },
-  {
-    "id": "wiki-hsr-gacha-1f4ec0896851a5562ba3",
-    "game": "hsr",
-    "name": "千冶・刃",
-    "start": "2026-10-21",
-    "end": "2026-11-11",
-    "kind": "復刻キャラ",
-    "url": "https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D",
-    "source_status": "日本語Wiki・ガチャ日付確認済み"
-  },
-  {
-    "id": "wiki-hsr-gacha-180b4ecf05d9600cc1e9",
-    "game": "hsr",
-    "name": "明日に捧げる色",
-    "start": "2026-10-21",
-    "end": "2026-11-11",
-    "kind": "武器・装備ガチャ",
-    "url": "https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D",
-    "source_status": "日本語Wiki・ガチャ日付確認済み"
-  },
-  {
-    "id": "wiki-hsr-gacha-cda131ed4aefda5587a8",
-    "game": "hsr",
-    "name": "煉獄に焼かれし新身",
-    "start": "2026-10-21",
-    "end": "2026-11-11",
-    "kind": "武器・装備ガチャ",
-    "url": "https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D",
-    "source_status": "日本語Wiki・ガチャ日付確認済み"
-  },
-  {
     "id": "activity-e189c8f651c414757047",
     "game": "zzz",
     "name": "放送開始",
@@ -2048,6 +2008,17 @@
     "original_name": "Laelaro Cubes: Reverse"
   },
   {
+    "id": "wuwa-challenge-2bff425e9c6818",
+    "game": "wuwa",
+    "kind": "challenge",
+    "name": "終焉マトリクス",
+    "start": "2026-11-19",
+    "end": "2026-12-22",
+    "source_status": "日本語Wiki掲載（日時のタイムゾーン未確認・暫定）",
+    "time_zone": "unverified (wiki)",
+    "official_url": "https://wikiwiki.jp/w-w/%E7%B5%82%E7%84%89%E3%83%9E%E3%83%88%E3%83%AA%E3%82%AF%E3%82%B9"
+  },
+  {
     "id": "genshin-extra-47482557-15703e84",
     "game": "genshin",
     "name": "\"Stress Block Smashing Project\" Event: Digging Challenge",
@@ -2057,6 +2028,15 @@
     "source_status": "HoYoLAB公式・日付のみ（地域別時刻は未確定）",
     "official_url": "https://www.hoyolab.com/article/47482557",
     "url": "https://www.hoyolab.com/article/47482557"
+  },
+  {
+    "id": "activity-e2f7046c9aeae48456f9",
+    "game": "genshin",
+    "name": "Stress Block Smashing Project",
+    "start": "2026-11-20",
+    "end": "2026-11-30",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
   },
   {
     "id": "zzz-predicted-deadly-20261120",
@@ -2070,6 +2050,15 @@
     "kind": "チャレンジ",
     "source_status": "予測（14日周期から算出・公式個別日程未確認）",
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
+  },
+  {
+    "id": "activity-4f1e8db3596c730bee84",
+    "game": "genshin",
+    "name": "\"Genius Invokation TCG\" Heated Battle Mode: Sprinting Stratagems",
+    "start": "2026-11-21",
+    "end": "2026-12-07",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
   },
   {
     "id": "arknights-wiki-聖山降臨1101-復刻ライト版-サイドスト-リ-復刻-2026-11-22",
@@ -2090,6 +2079,15 @@
     "end": "2026-12-07",
     "official_url": "https://arknights.wikiru.jp/",
     "source_status": "アークナイツ日本語Wiki"
+  },
+  {
+    "id": "activity-06c475c13f8c0faf22a8",
+    "game": "hsr",
+    "name": "Planar Fissure",
+    "start": "2026-11-23",
+    "end": "2026-12-07",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
   },
   {
     "id": "wiki-hsr-334c0cf054595d487f44",
@@ -2200,6 +2198,26 @@
     "url": "https://www.hoyolab.com/article/47558481"
   },
   {
+    "id": "activity-30555128d09ab0f9b94d",
+    "game": "genshin",
+    "name": "Frames of Fierce Splendor",
+    "start": "2026-11-27",
+    "end": "2026-12-07",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "genshin-extra-47579095-77772fd8",
+    "game": "genshin",
+    "name": "The \"Miliastra Wonderland: Moments to Treasure\" web event is now live for a limited time!",
+    "start": "2026-11-27",
+    "end": "2026-12-08",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（地域別時刻は未確定）",
+    "official_url": "https://www.hoyolab.com/article/47579095",
+    "url": "https://www.hoyolab.com/article/47579095"
+  },
+  {
     "id": "zzz-predicted-shiyu-20261127",
     "game": "zzz",
     "name": "【予測】式輿防衛戦・激変ノード",
@@ -2211,6 +2229,16 @@
     "kind": "チャレンジ",
     "source_status": "予測（14日周期から算出・公式個別日程未確認）",
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
+  },
+  {
+    "id": "arknights-wiki-紅炎遣らう落葉-復刻ライト版-2026-11-30",
+    "game": "arknights",
+    "name": "紅炎遣らう落葉 復刻ライト版",
+    "kind": "イベント",
+    "start": "2026-11-30",
+    "end": "2026-12-10",
+    "official_url": "https://arknights.wikiru.jp/",
+    "source_status": "アークナイツ日本語Wiki"
   },
   {
     "id": "activity-0339680aa6f2913ad772",
@@ -2317,6 +2345,20 @@
     "source_status": "日本語Wiki・ガチャ日付と記載時刻確認済み",
     "start_time": "13:00",
     "end_time": "15:59"
+  },
+  {
+    "id": "zzz-maintenance-20261202",
+    "game": "zzz",
+    "name": "ゼンゼロ アップデートメンテナンス（終了予定）",
+    "start": "2026-12-02",
+    "end": "2026-12-02",
+    "start_time": "07:00",
+    "end_time": "12:00",
+    "time_zone": "Asia/Tokyo",
+    "kind": "メンテナンス",
+    "source_status": "HoYoLAB公式・終了時刻は約5時間の予定",
+    "official_url": "https://www.hoyolab.com/article/47606997",
+    "url": "https://www.hoyolab.com/article/47606997"
   },
   {
     "id": "activity-aac21e5be04b2086c727",
