@@ -67,13 +67,24 @@
   },
   "endfield": {
     "version": null,
-    "release_name": null,
+    "release_name": "キノコ菌グ！？君との大冒険！",
     "version_kind": "named",
-    "status": "unverified",
-    "official_url": null,
-    "checked_at": null,
+    "status": "released_candidate",
+    "official_url": "https://endfield.gryphline.com/ja-jp/news/7011",
+    "checked_at": "2026-12-02T09:19:26.133745+00:00",
     "effective_from": null,
     "expires_at": null,
-    "region": "JP"
+    "region": "JP",
+    "announced_release_date": "2026-11-25",
+    "source_cids": [
+      "0740",
+      "7011",
+      "9569"
+    ],
+    "evidence_urls": [
+      "https://endfield.gryphline.com/ja-jp/news/0740",
+      "https://endfield.gryphline.com/ja-jp/news/7011",
+      "https://endfield.gryphline.com/ja-jp/news/9569"
+    ]
   }
 }

@@ -2347,6 +2347,51 @@
     "end_time": "15:59"
   },
   {
+    "id": "activity-2bfe745f9f43a32ddf4c",
+    "game": "zzz",
+    "name": "Enigma of the Labyrinth: Auction Tycoon",
+    "start": "2026-12-02",
+    "end": "2027-01-13",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-b6bdc4643bd28281af5d",
+    "game": "zzz",
+    "name": "Lost in a Theatrical Dream",
+    "start": "2026-12-02",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-3be2656ca7f9fd4d5d88",
+    "game": "zzz",
+    "name": "Opening Act: Enter the Knight",
+    "start": "2026-12-02",
+    "end": "2027-01-13",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-084fa125ffd5519cf3d4",
+    "game": "zzz",
+    "name": "Potential Hypothesis: Thundering Feather",
+    "start": "2026-12-02",
+    "end": "2027-01-13",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-883719bbdcf75e95017d",
+    "game": "zzz",
+    "name": "Special Visitor",
+    "start": "2026-12-02",
+    "end": "2027-02-24",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
     "id": "zzz-maintenance-20261202",
     "game": "zzz",
     "name": "ゼンゼロ アップデートメンテナンス（終了予定）",
@@ -2359,6 +2404,16 @@
     "source_status": "HoYoLAB公式・終了時刻は約5時間の予定",
     "official_url": "https://www.hoyolab.com/article/47606997",
     "url": "https://www.hoyolab.com/article/47606997"
+  },
+  {
+    "id": "activity-dda946b716a531ce5f9e",
+    "game": "zzz",
+    "name": "放送開始",
+    "start": "2026-12-02",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "All-New Program"
   },
   {
     "id": "activity-aac21e5be04b2086c727",
@@ -2483,6 +2538,15 @@
     "original_name": "Where the Wind Leads"
   },
   {
+    "id": "activity-79c5f97dadf11ce0f6e0",
+    "game": "zzz",
+    "name": "Speak Your Mind Tea Party!",
+    "start": "2026-12-09",
+    "end": "2027-01-04",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
     "id": "wiki-hsr-63820d3d1bbaab89728e",
     "game": "hsr",
     "name": "世を満たす異器",
@@ -2526,6 +2590,25 @@
     "original_name": "Chord Cleansing"
   },
   {
+    "id": "activity-d6365bb0599175081797",
+    "game": "zzz",
+    "name": "先遣賞金-区域防衛",
+    "start": "2026-12-14",
+    "end": "2026-12-19",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Advanced Bounty: Area Patrol"
+  },
+  {
+    "id": "activity-3f67e6335b3a7217f2d4",
+    "game": "zzz",
+    "name": "Unbelievable Heart!",
+    "start": "2026-12-16",
+    "end": "2027-01-04",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
     "id": "zzz-predicted-deadly-20261218",
     "game": "zzz",
     "name": "【予測】危局強襲戦",
@@ -2537,6 +2620,34 @@
     "kind": "チャレンジ",
     "source_status": "予測（14日周期から算出・公式個別日程未確認）",
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
+  },
+  {
+    "id": "activity-8d8084f9d8d053a26022",
+    "game": "zzz",
+    "name": "Operation Maximum Decibels",
+    "start": "2026-12-23",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-45eaebec8af34787157a",
+    "game": "zzz",
+    "name": "Starbound Rendezvous",
+    "start": "2026-12-23",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-a125c4f2c9e68f61a821",
+    "game": "zzz",
+    "name": "棚から「ンナンナ」",
+    "start": "2026-12-23",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "\"En-Nah\" Into Your Lap"
   },
   {
     "id": "zzz-predicted-shiyu-20261225",
@@ -2552,6 +2663,24 @@
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
   },
   {
+    "id": "activity-465c36a34bc5a2499b00",
+    "game": "zzz",
+    "name": "Snap! Tracking Hot Topics!",
+    "start": "2027-01-01",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-37b1a026b26522ba901b",
+    "game": "zzz",
+    "name": "Surprises Are on the Way",
+    "start": "2027-01-01",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
     "id": "zzz-predicted-deadly-20270101",
     "game": "zzz",
     "name": "【予測】危局強襲戦",
@@ -2563,6 +2692,16 @@
     "kind": "チャレンジ",
     "source_status": "予測（14日周期から算出・公式個別日程未確認）",
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
+  },
+  {
+    "id": "activity-6cc655bcbe07d8cadfbc",
+    "game": "zzz",
+    "name": "データ懸賞-模擬実戦",
+    "start": "2027-01-07",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Data Bounty: Combat Simulation"
   },
   {
     "id": "zzz-predicted-shiyu-20270108",
