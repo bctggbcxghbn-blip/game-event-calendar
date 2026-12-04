@@ -21,7 +21,15 @@ def parse_reference_versions(source):
     """Parse version/name rows without treating the source as official."""
     if isinstance(source, bytes):
         source = source.decode('utf-8', errors='replace')
-    text = html_lib.unescape(re.sub(r'<[^>]+>', ' ', str(source or '')))
+    raw = html_lib.unescape(str(source or ''))
+    cells = re.findall(r'<td\b[^>]*>(.*?)</td\s*>', raw, flags=re.I | re.S)
+    if cells:
+        # Keep table-cell boundaries: concatenating cells can turn two
+        # conflicting rows into one fabricated name.
+        fragments = [re.sub(r'<[^>]+>', ' ', cell) for cell in cells]
+        text = '\n'.join(fragments)
+    else:
+        text = re.sub(r'<[^>]+>', ' ', raw)
     observed = {}
     for match in re.finditer(r'(?<![\d.])(\d+\.\d+)\s*[·・|｜:]\s*([^|｜\n]{2,100})', text):
         version, name = match.groups()
