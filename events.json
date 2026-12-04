@@ -2514,6 +2514,17 @@
     "phase": "3.8後"
   },
   {
+    "id": "genshin-extra-47654973-ade969e3",
+    "game": "genshin",
+    "name": "The new limited-time web event \"Long Night\" is now available",
+    "start": "2026-12-04",
+    "end": "2026-12-16",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（地域別時刻は未確定）",
+    "official_url": "https://www.hoyolab.com/article/47654973",
+    "url": "https://www.hoyolab.com/article/47654973"
+  },
+  {
     "id": "zzz-predicted-deadly-20261204",
     "game": "zzz",
     "name": "【予測】危局強襲戦",
@@ -2525,6 +2536,17 @@
     "kind": "チャレンジ",
     "source_status": "予測（14日周期から算出・公式個別日程未確認）",
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
+  },
+  {
+    "id": "genshin-extra-47654970-46383886",
+    "game": "genshin",
+    "name": "\"Ley Line Overflow\" Event - Double Drops From Blossoms of Wealth and Blossoms of Revelation!",
+    "start": "2026-12-07",
+    "end": "2026-12-14",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（地域別時刻は未確定）",
+    "official_url": "https://www.hoyolab.com/article/47654970",
+    "url": "https://www.hoyolab.com/article/47654970"
   },
   {
     "id": "activity-dfcbb9cc10082b3a37e3",
