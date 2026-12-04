@@ -23,6 +23,9 @@ class VersionDisplayTests(unittest.TestCase):
         self.assertIn('公開告知・適用未確認', HTML)
         self.assertIn('公開予定', HTML)
         self.assertIn("row.status==='historical_candidate'", HTML)
+        self.assertIn("row.version_kind==='named_reference'", HTML)
+        self.assertIn('versionTitle', HTML)
+        self.assertIn('reference_source', HTML)
 
     def test_safe_version_loading_and_fallback_exist(self):
         self.assertIn('async function loadVersions()', HTML)

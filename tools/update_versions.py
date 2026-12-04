@@ -7,10 +7,53 @@ date, JP region, and a non-future effective date.
 import argparse
 import datetime as dt
 import json
+import html as html_lib
+import re
 from pathlib import Path
 from urllib.parse import urlparse
+from urllib.request import Request, urlopen
 
 GAMES = ('genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'arknights', 'endfield')
+END_FIELD_REFERENCE_SOURCE = 'https://bannerhistory.app/ja/endfield-pickup-formula'
+
+
+def parse_reference_versions(source):
+    """Parse version/name rows without treating the source as official."""
+    if isinstance(source, bytes):
+        source = source.decode('utf-8', errors='replace')
+    text = html_lib.unescape(re.sub(r'<[^>]+>', ' ', str(source or '')))
+    observed = {}
+    for match in re.finditer(r'(?<![\d.])(\d+\.\d+)\s*[·・|｜:]\s*([^|｜\n]{2,100})', text):
+        version, name = match.groups()
+        name = re.sub(r'\s+', ' ', name).strip(' -*、。')
+        if name:
+            observed.setdefault(name, set()).add(version)
+
+    # A mapping is safe only when both directions are unambiguous.  Identical
+    # duplicate rows are harmless; conflicting values are deliberately omitted.
+    rows = {}
+    for name, versions in observed.items():
+        if len(versions) != 1:
+            continue
+        version = next(iter(versions))
+        names_for_version = [candidate for candidate, values in observed.items()
+                             if values == {version}]
+        if len(names_for_version) == 1:
+            rows[name] = version
+    return rows
+
+
+def fetch_reference_versions(timeout=8, opener=urlopen):
+    """Fetch one bounded, normal-browsing request; failures return no data."""
+    try:
+        request = Request(END_FIELD_REFERENCE_SOURCE, headers={'User-Agent': 'GameEventCalendar/1.0'})
+        with opener(request, timeout=timeout) as response:
+            final = urlparse(getattr(response, 'geturl', lambda: END_FIELD_REFERENCE_SOURCE)())
+            if final.scheme != 'https' or final.hostname != urlparse(END_FIELD_REFERENCE_SOURCE).hostname:
+                return {}
+            return parse_reference_versions(response.read(512 * 1024))
+    except Exception:
+        return {}
 
 
 def version_key(value):
@@ -37,11 +80,13 @@ def accept(candidate, today=None):
     today = today or dt.date.today()
     if not isinstance(candidate, dict) or candidate.get('game') not in GAMES:
         return None
-    named = candidate.get('version_kind') == 'named'
+    named = candidate.get('version_kind') in ('named', 'named_reference')
     if named:
         if candidate.get('game') != 'endfield' or candidate.get('status') not in ('scheduled', 'released_candidate'):
             return None
         if not str(candidate.get('release_name') or '').strip() or not candidate.get('announced_release_date'):
+            return None
+        if candidate.get('version_kind') == 'named_reference' and candidate.get('reference_source') != END_FIELD_REFERENCE_SOURCE:
             return None
     elif candidate.get('status') != 'official' or not version_key(candidate.get('version')):
         return None
@@ -54,18 +99,20 @@ def accept(candidate, today=None):
         return None
     fields = ('version', 'release_name', 'version_kind', 'status', 'official_url', 'checked_at',
               'effective_from', 'expires_at', 'region', 'announced_release_date',
-              'source_cids', 'evidence_urls')
+              'source_cids', 'evidence_urls', 'reference_source', 'reference_checked_at')
     result = {key: candidate.get(key) for key in fields}
     return result
 
 
-def endfield_candidate_from_audit(report, today=None):
+def endfield_candidate_from_audit(report, today=None, reference_fetcher=None):
     """Convert the audit's latest released named candidate without guessing."""
     today = today or dt.date.today()
     groups = report.get('named_version_groups') if isinstance(report, dict) else None
     if not isinstance(groups, list):
         return []
     candidates = []
+    reference = (reference_fetcher() if reference_fetcher else fetch_reference_versions()) or {}
+    reference_checked_at = dt.datetime.now(dt.timezone.utc).isoformat()
     for group in groups:
         item = group.get('latest_released_candidate') if isinstance(group, dict) else None
         if not isinstance(item, dict) or not str(group.get('named_version') or '').strip():
@@ -76,13 +123,18 @@ def endfield_candidate_from_audit(report, today=None):
         evidence = [e for e in group.get('evidence', []) if isinstance(e, dict)]
         cids = [str(e['cid']) for e in evidence if str(e.get('cid', '')).isdigit()]
         urls = [e.get('article_url') for e in evidence if valid_url(e.get('article_url'))]
-        candidates.append({'game': 'endfield', 'version': None,
-                          'release_name': group['named_version'], 'version_kind': 'named',
+        release_name = group['named_version']
+        reference_version = reference.get(release_name)
+        version_kind = 'named_reference' if reference_version else 'named'
+        candidates.append({'game': 'endfield', 'version': reference_version,
+                          'release_name': release_name, 'version_kind': version_kind,
                           'status': 'released_candidate', 'official_url': item['article_url'],
                           'checked_at': report.get('checked_at'), 'effective_from': None,
                           'expires_at': None, 'region': 'JP',
                           'announced_release_date': release_date.isoformat(),
-                          'source_cids': sorted(set(cids)), 'evidence_urls': sorted(set(urls))})
+                          'source_cids': sorted(set(cids)), 'evidence_urls': sorted(set(urls)),
+                          'reference_source': END_FIELD_REFERENCE_SOURCE if reference_version else None,
+                          'reference_checked_at': reference_checked_at})
     return candidates
 
 
@@ -98,10 +150,10 @@ def merge(existing, candidates, today=None):
             continue
         game = candidate['game']
         old = result[game]
-        if item.get('version_kind') == 'named':
+        if item.get('version_kind') in ('named', 'named_reference'):
             old_date = parse_date(old.get('announced_release_date'))
             new_date = parse_date(item.get('announced_release_date'))
-            if old.get('version_kind') == 'named' and old_date and new_date and new_date < old_date:
+            if old.get('version_kind') in ('named', 'named_reference') and old_date and new_date and new_date < old_date:
                 continue
             result[game] = item
             continue
