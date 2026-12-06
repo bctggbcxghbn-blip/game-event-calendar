@@ -71,8 +71,11 @@ class VersionUpdateTests(unittest.TestCase):
 
     def test_reference_conflict_or_unavailable_does_not_assign_numeric_version(self):
         self.assertEqual(parse_reference_versions('<tr><td>1.7 · A</td><td>1.8 · A</td></tr>'), {})
+        self.assertEqual(parse_reference_versions('<tr><td>1.7 · Alpha</td><td>1.8 · Alpha</td><td>1.7 · Beta</td></tr>'), {})
+        self.assertEqual(parse_reference_versions('<tr><td>1.7 ·</td><td>Beta</td></tr>'), {})
         self.assertEqual(parse_reference_versions('<tr><td>1.7 · A</td><td>1.7 · A</td></tr>'), {'A': '1.7'})
         self.assertEqual(parse_reference_versions('<tr><td>1.7 · A</td><td>1.7 · B</td></tr>'), {})
+        self.assertEqual(parse_reference_versions('<tr><td>1.7 · Beta</td></tr>'), {'Beta': '1.7'})
         report = {'checked_at': '2026-11-26', 'named_version_groups': [{
             'named_version': 'キノコ菌グ！？君との大冒険！',
             'latest_released_candidate': {'article_url': 'https://endfield.gryphline.com/ja-jp/news/7011', 'announced_release_date': '2026-11-25'},

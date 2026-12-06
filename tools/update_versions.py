@@ -39,15 +39,20 @@ def parse_reference_versions(source):
 
     # A mapping is safe only when both directions are unambiguous.  Identical
     # duplicate rows are harmless; conflicting values are deliberately omitted.
+    version_names = {}
+    for name, versions in observed.items():
+        for version in versions:
+            version_names.setdefault(version, set()).add(name)
+
     rows = {}
     for name, versions in observed.items():
         if len(versions) != 1:
             continue
         version = next(iter(versions))
-        names_for_version = [candidate for candidate, values in observed.items()
-                             if values == {version}]
-        if len(names_for_version) == 1:
-            rows[name] = version
+        # Reject conflicts in either direction across the complete input.
+        if len(version_names.get(version, ())) != 1:
+            continue
+        rows[name] = version
     return rows
 
 
