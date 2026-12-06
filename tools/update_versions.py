@@ -27,15 +27,15 @@ def parse_reference_versions(source):
         # Keep table-cell boundaries: concatenating cells can turn two
         # conflicting rows into one fabricated name.
         fragments = [re.sub(r'<[^>]+>', ' ', cell) for cell in cells]
-        text = '\n'.join(fragments)
     else:
-        text = re.sub(r'<[^>]+>', ' ', raw)
+        fragments = re.sub(r'<[^>]+>', ' ', raw).splitlines()
     observed = {}
-    for match in re.finditer(r'(?<![\d.])(\d+\.\d+)\s*[·・|｜:]\s*([^|｜\n]{2,100})', text):
-        version, name = match.groups()
-        name = re.sub(r'\s+', ' ', name).strip(' -*、。')
-        if name:
-            observed.setdefault(name, set()).add(version)
+    for fragment in fragments:
+        for match in re.finditer(r'(?<![\d.])(\d+\.\d+)\s*[·・|｜:]\s*([^|｜\n]{2,100})', fragment):
+            version, name = match.groups()
+            name = re.sub(r'\s+', ' ', name).strip(' -*、。')
+            if name:
+                observed.setdefault(name, set()).add(version)
 
     # A mapping is safe only when both directions are unambiguous.  Identical
     # duplicate rows are harmless; conflicting values are deliberately omitted.
