@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.update_versions import accept, endfield_candidate_from_audit, merge, update, version_key
+from tools.update_versions import accept, endfield_candidate_from_audit, merge, parse_reference_versions, update, version_key
 
 
 TODAY = dt.date(2026, 11, 19)
@@ -61,11 +61,28 @@ class VersionUpdateTests(unittest.TestCase):
             'latest_released_candidate': {'cid': '7011', 'article_url': 'https://endfield.gryphline.com/ja-jp/news/7011',
                                           'announced_release_date': '2026-11-25'},
             'evidence': [{'cid': '7011', 'article_url': 'https://endfield.gryphline.com/ja-jp/news/7011'}]}]}
-        rows = endfield_candidate_from_audit(report, TODAY)
+        reference = lambda: parse_reference_versions('<tr><td>1.7 · キノコ菌グ！？君との大冒険！</td></tr>')
+        rows = endfield_candidate_from_audit(report, TODAY, reference_fetcher=reference)
         self.assertEqual(rows, [])
-        rows = endfield_candidate_from_audit(report, dt.date(2026, 11, 26))
-        self.assertEqual(rows[0]['version_kind'], 'named')
+        rows = endfield_candidate_from_audit(report, dt.date(2026, 11, 26), reference_fetcher=reference)
+        self.assertEqual(rows[0]['version_kind'], 'named_reference')
+        self.assertEqual(rows[0]['version'], '1.7')
         self.assertEqual(accept(rows[0], dt.date(2026, 11, 26))['release_name'], 'キノコ菌グ！？君との大冒険！')
+
+    def test_reference_conflict_or_unavailable_does_not_assign_numeric_version(self):
+        self.assertEqual(parse_reference_versions('<tr><td>1.7 · A</td><td>1.8 · A</td></tr>'), {})
+        self.assertEqual(parse_reference_versions('<tr><td>1.7 · Alpha</td><td>1.8 · Alpha</td><td>1.7 · Beta</td></tr>'), {})
+        self.assertEqual(parse_reference_versions('<tr><td>1.7 ·</td><td>Beta</td></tr>'), {})
+        self.assertEqual(parse_reference_versions('<tr><td>1.7 · A</td><td>1.7 · A</td></tr>'), {'A': '1.7'})
+        self.assertEqual(parse_reference_versions('<tr><td>1.7 · A</td><td>1.7 · B</td></tr>'), {})
+        self.assertEqual(parse_reference_versions('<tr><td>1.7 · Beta</td></tr>'), {'Beta': '1.7'})
+        report = {'checked_at': '2026-11-26', 'named_version_groups': [{
+            'named_version': 'キノコ菌グ！？君との大冒険！',
+            'latest_released_candidate': {'article_url': 'https://endfield.gryphline.com/ja-jp/news/7011', 'announced_release_date': '2026-11-25'},
+            'evidence': []}]}
+        rows = endfield_candidate_from_audit(report, dt.date(2026, 11, 26), reference_fetcher=lambda: {})
+        self.assertEqual(rows[0]['version_kind'], 'named')
+        self.assertIsNone(rows[0]['version'])
 
     def test_endfield_older_named_candidate_cannot_roll_back(self):
         old = {'endfield': {'version_kind': 'named', 'release_name': '新',
