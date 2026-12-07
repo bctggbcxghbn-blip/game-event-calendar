@@ -151,6 +151,58 @@ def endfield_candidate_from_audit(report, today=None, reference_fetcher=None):
     return candidates
 
 
+def hsr_dry_run_from_candidates(candidates, existing=None, today=None):
+    """Classify HSR official candidates without changing stored data."""
+    today = today or dt.date.today()
+    valid = [row for row in (candidates or ()) if isinstance(row, dict)
+             and row.get('game') == 'hsr' and row.get('status') == 'official'
+             and parse_date(row.get('effective_from'))]
+    valid.sort(key=lambda row: parse_date(row.get('effective_from')), reverse=True)
+    current = next((row for row in valid if parse_date(row['effective_from']) <= today), None)
+    scheduled = next((row for row in valid if parse_date(row['effective_from']) > today), None)
+    if current:
+        result = {'status': 'current', 'candidate': current, 'next': scheduled,
+                  'existing': existing, 'changed': False, 'read_only': True}
+    elif scheduled:
+        result = {'status': 'scheduled', 'candidate': None, 'next': scheduled,
+                  'existing': existing, 'changed': False, 'read_only': True}
+    else:
+        result = {'status': 'unverified', 'candidate': None, 'next': None,
+                  'existing': existing, 'changed': False, 'read_only': True}
+    return result
+
+
+def discover_hsr_dry_run(today=None, timeout=15, listing_url=None):
+    """Read official HSR JP news and return a non-writing diagnostic report."""
+    from tools.discover_version_news import NEWS_INDEX, discover_links
+    today = today or dt.date.today()
+    checked_at = dt.datetime.now(dt.timezone.utc).isoformat()
+    listing_url = listing_url or NEWS_INDEX['hsr']
+    report = {'game': 'hsr', 'status': 'unverified', 'checked_at': checked_at,
+              'read_only': True, 'listing_url': listing_url, 'candidates': [],
+              'next': None, 'errors': []}
+    try:
+        listing = urlopen(Request(listing_url, headers={'User-Agent': 'GameEventCalendar-VersionAudit/1.0'}),
+                          timeout=timeout).read().decode('utf-8', 'replace')
+        links = discover_links('hsr', listing, listing_url)[:10]
+        for url in links:
+            try:
+                html = urlopen(Request(url, headers={'User-Agent': 'GameEventCalendar-VersionAudit/1.0'}),
+                               timeout=timeout).read().decode('utf-8', 'replace')
+            except OSError as exc:
+                report['errors'].append({'url': url, 'reason': 'article_fetch_failed', 'detail': str(exc)})
+                continue
+            candidate = discover_html('hsr', html, url, checked_at, today=None)
+            if candidate:
+                report['candidates'].append(candidate)
+        classified = hsr_dry_run_from_candidates(report['candidates'], today=today)
+        report.update({key: classified[key] for key in ('status', 'candidate', 'next', 'changed', 'read_only')})
+        return report
+    except OSError as exc:
+        report['errors'].append({'reason': 'listing_fetch_failed', 'detail': str(exc)})
+        return report
+
+
 def merge(existing, candidates, today=None):
     """Merge accepted candidates without erasing confirmed data on failures."""
     today = today or dt.date.today()
@@ -196,9 +248,14 @@ def main():
     parser.add_argument('--candidates', type=Path)
     parser.add_argument('--discover-endfield', action='store_true',
                         help='read the official Endfield audit and merge named candidates')
+    parser.add_argument('--discover-hsr', action='store_true',
+                        help='read official HSR JP news in read-only dry-run mode')
     parser.add_argument('--dry-run', action='store_true',
                         help='validate and print the merge without writing')
     args = parser.parse_args()
+    if args.discover_hsr:
+        print(json.dumps(discover_hsr_dry_run(), ensure_ascii=False))
+        return 0
     if args.discover_endfield:
         from tools.verify_endfield_api import audit
         existing = json.loads(args.path.read_text(encoding='utf-8'))
