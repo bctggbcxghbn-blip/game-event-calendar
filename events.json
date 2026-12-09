@@ -2549,6 +2549,26 @@
     "url": "https://www.hoyolab.com/article/47654970"
   },
   {
+    "id": "activity-67bc2b3044aa74bc2d35",
+    "game": "genshin",
+    "name": "Ley Line Overflow",
+    "start": "2026-12-07",
+    "end": "2026-12-14",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "wuwa-challenge-d4c577c916fca8",
+    "game": "wuwa",
+    "kind": "challenge",
+    "name": "逆境深塔",
+    "start": "2026-12-07",
+    "end": "2027-01-04",
+    "source_status": "日本語Wiki掲載（日時のタイムゾーン未確認・暫定）",
+    "time_zone": "unverified (wiki)",
+    "official_url": "https://wikiwiki.jp/w-w/%E9%80%86%E5%A2%83%E6%B7%B1%E5%A1%94"
+  },
+  {
     "id": "activity-dfcbb9cc10082b3a37e3",
     "game": "wuwa",
     "name": "風のゆくさき",
@@ -2567,6 +2587,16 @@
     "end": "2027-01-04",
     "kind": "イベント",
     "source_status": "外部API・要確認"
+  },
+  {
+    "id": "arknights-wiki-危機契約-5-澄墨-2026-12-10",
+    "game": "arknights",
+    "name": "危機契約#5「澄墨」",
+    "kind": "イベント",
+    "start": "2026-12-10",
+    "end": "2026-12-24",
+    "official_url": "https://arknights.wikiru.jp/",
+    "source_status": "アークナイツ日本語Wiki"
   },
   {
     "id": "wiki-hsr-63820d3d1bbaab89728e",
