@@ -2642,6 +2642,17 @@
     "original_name": "Chord Cleansing"
   },
   {
+    "id": "zzz-official-47754000-イベント",
+    "game": "zzz",
+    "name": "\"Advanced Bounty: Area Patrol\" Event Details",
+    "start": "2026-12-14",
+    "end": "2026-12-19",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（サーバー時刻の地域差を考慮）",
+    "official_url": "https://www.hoyolab.com/article/47754000",
+    "url": "https://www.hoyolab.com/article/47754000"
+  },
+  {
     "id": "activity-d6365bb0599175081797",
     "game": "zzz",
     "name": "先遣賞金-区域防衛",
