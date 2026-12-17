@@ -1,5 +1,7 @@
 import json
 import pathlib
+import shutil
+import subprocess
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -34,7 +36,53 @@ class VersionDisplayTests(unittest.TestCase):
                 self.assertTrue(row.get('release_name') or row.get('version'), game)
 
     def test_endfield_supports_named_release_diagnostics_without_auto_data(self):
-        self.assertEqual(data := json.loads((ROOT / 'versions_ja.json').read_text(encoding='utf-8'))['endfield']['version_kind'], 'named')
+        node = shutil.which('node')
+        if node is None:
+            self.skipTest('Node unavailable; version display regression needs Node')
+
+        # Keep the display cases independent of the periodically updated live JSON.
+        fixture = {
+            'version': None,
+            'release_name': 'エンドフィールドのテスト用固有名',
+            'version_kind': 'named',
+            'status': 'released_candidate',
+            'official_url': 'https://endfield.gryphline.com/ja-jp/news/7011',
+            'checked_at': '2026-12-01T00:00:00Z',
+            'effective_from': None,
+            'expires_at': None,
+            'region': 'JP',
+        }
+        source = 'https://bannerhistory.app/ja/endfield-pickup-formula'
+        reference = dict(fixture, version_kind='named_reference', version='1.7')
+        rows = [
+            fixture,
+            dict(fixture, status='scheduled', announced_release_date='2026-12-20'),
+            dict(reference, reference_source=source),
+            reference,
+        ]
+
+        start = HTML.index('function validVersion(row)')
+        end = HTML.index('if(document.createElement', start)
+        script = HTML[start:end] + """
+Date.now = () => Date.parse('2026-12-17T00:00:00Z');
+const rows = JSON.parse(process.argv[1]);
+console.log(JSON.stringify(rows.map(row => ({
+  valid: validVersion(row),
+  label: versionLabel(row),
+  title: versionTitle(row),
+}))));
+"""
+        result = subprocess.run(
+            [node, '-e', script, json.dumps(rows)],
+            cwd=ROOT, capture_output=True, encoding='utf-8', check=True, timeout=15,
+        )
+        legacy, scheduled, with_reference, missing_reference = json.loads(result.stdout)
+        self.assertEqual(legacy['label'], fixture['release_name'] + '（公開告知・適用未確認）')
+        self.assertEqual(scheduled['label'], fixture['release_name'] + '（公開予定）')
+        self.assertEqual(with_reference['label'], 'Ver.1.7')
+        self.assertIn('参考情報源: ' + source, with_reference['title'])
+        self.assertFalse(missing_reference['valid'])
+        self.assertEqual(missing_reference['label'], 'Ver.未確認')
         self.assertIn("row.status==='scheduled'", HTML)
         self.assertIn('公開告知・適用未確認', HTML)
         self.assertIn('公開予定', HTML)
