@@ -14,7 +14,7 @@ class TestReviewedV47Warps(unittest.TestCase):
     def setUp(self):
         self.rows = []
         for first_id, second_id, name, _, first_kind, second_kind in dedupe.V47_PAIRS:
-            common = {'game': 'hsr', 'name': name}
+            common = {'game': 'hsr', 'name': name, 'url': 'https://wikiwiki.jp/star-rail/warp'}
             self.rows.extend([
                 dict(common, id=first_id, kind=first_kind, start='2026-11-11',
                      end='2026-12-02', end_time='12:59'),
@@ -50,6 +50,7 @@ class TestReviewedV47Warps(unittest.TestCase):
                 self.assertNotIn('start_time', row)
                 self.assertEqual(row['time_zone'], 'Asia/Tokyo')
                 self.assertEqual(row['official_url'], dedupe.V47_OFFICIAL)
+                self.assertEqual(row['url'], dedupe.V47_OFFICIAL)
             after = path.read_bytes()
             self.run_cli(path, '--apply')
             self.assertEqual(path.read_bytes(), after)
@@ -69,6 +70,30 @@ class TestReviewedV47Warps(unittest.TestCase):
                 with contextlib.redirect_stdout(io.StringIO()):
                     self.assertEqual(dedupe.reviewed_v47_changes(by_id), ({}, set()))
                 self.assertEqual(by_id, before)
+
+
+    def test_existing_official_copy_prevents_ambiguous_cleanup(self):
+        first, second = self.rows[:2]
+        official = dict(first, id='hsr-official-third', name='星神★アッハ',
+                        end='2026-12-22', kind='ガチャ', url=dedupe.V47_OFFICIAL,
+                        official_url=dedupe.V47_OFFICIAL)
+        by_id = {row['id']: row for row in [first, second, official]}
+        before = copy.deepcopy(by_id)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(dedupe.reviewed_v47_changes(by_id), ({}, set()))
+        self.assertEqual(by_id, before)
+
+    def test_a_different_rerun_does_not_prevent_reviewed_fix(self):
+        first, second = self.rows[:2]
+        rerun = dict(first, id='hsr-actual-rerun', name='星神★アッハ',
+                     kind='復刻キャラ', start='2027-01-15', end='2027-01-30')
+        by_id = {row['id']: row for row in [first, second, rerun]}
+        before = copy.deepcopy(by_id)
+        with contextlib.redirect_stdout(io.StringIO()):
+            replacements, removed = dedupe.reviewed_v47_changes(by_id)
+        self.assertEqual(set(replacements), {first['id']})
+        self.assertEqual(removed, {second['id']})
+        self.assertEqual(by_id, before)
 
 
 if __name__ == '__main__':

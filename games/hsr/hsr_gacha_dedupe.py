@@ -50,10 +50,26 @@ def reviewed_v47_changes(by_id):
                 and matches(second, '2026-12-02', '2026-12-22', second_kind, '13:00', '15:59')):
             print(f'WARN: v4.7 {name} | unexpected rows; retained unchanged')
             continue
+
+        # Do not create another listing if a new importer already supplied a
+        # third overlapping record. A separate rerun outside v4.7 remains valid.
+        def overlapping_copy(row):
+            if (row.get('game') != 'hsr' or row.get('name') not in {name, official_name}
+                    or row.get('kind') not in {first_kind, second_kind, 'gacha', 'ガチャ'}):
+                return False
+            start, end = row.get('start'), row.get('end') or row.get('start')
+            return (not isinstance(start, str) or not isinstance(end, str)
+                    or (start <= '2026-12-22' and end >= '2026-11-11'))
+
+        if any(other_id not in {first_id, second_id} and overlapping_copy(row)
+               for other_id, row in by_id.items()):
+            print(f'WARN: v4.7 {name} | another overlapping listing; retained unchanged')
+            continue
         replacements[first_id] = {
             **first, 'name': official_name, 'end': '2026-12-22', 'end_time': '15:59',
             'start_label': 'アップデート後', 'time_zone': 'Asia/Tokyo',
-            'official_url': V47_OFFICIAL, 'source_status': '運営公式告知・日本時間確認済み',
+            'official_url': V47_OFFICIAL, 'url': V47_OFFICIAL,
+            'source_status': '運営公式告知・日本時間確認済み',
         }
         remove.add(second_id)
         print(f'CONTINUOUS: {official_name} | 2026-11-11 アップデート後 → 2026-12-22 15:59 JST')
