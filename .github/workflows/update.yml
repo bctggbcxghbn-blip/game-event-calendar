@@ -627,6 +627,20 @@ jobs:
       - name: Test calendar update quality V56 (offline)
         run: python -m unittest discover -s tests -p 'test_calendar_v56.py' -v
 
+      - name: Check official Japanese game versions
+        # Source unavailability must not stop the unrelated event update.
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python -B -m tools.reconcile_calendar_versions --apply > "${{ runner.temp }}/jp-version-scan.json"
+
+      - name: Upload Japanese game version decisions
+        uses: actions/upload-artifact@v4
+        with:
+          name: jp-version-scan
+          path: ${{ runner.temp }}/jp-version-scan.json
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Audit calendar update quality V56 (read-only)
         run: python tests/calendar_update_audit_v56.py --strict
 
