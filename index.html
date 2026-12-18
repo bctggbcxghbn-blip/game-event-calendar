@@ -1,7 +1,59 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7ゲーム イベントスケジュール</title><style>
 :root{--bg:#0e1923;--panel:#1e2d3d;--line:#2c4054;--text:#eff7ff;--muted:#8da8c6}*{box-sizing:border-box}body{margin:0;background:#0a1019;color:var(--text);font:13px system-ui,'Noto Sans JP',sans-serif}button,input{font:inherit}button{background:#1b2a39;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}button:hover{filter:brightness(1.2)}button.active{background:#17678c;border-color:#41b7ec}.wrap{max-width:1500px;margin:16px auto;padding:15px;border-radius:13px;background:var(--bg)}header,.controls,.filters,.games,.stats{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:17px;margin:0}.controls{margin-left:auto}.period{min-width:140px;text-align:center;font-weight:700}.filters,.games{margin:13px 0}.sub{color:var(--muted);font-size:10px;letter-spacing:1px}.filter{padding:4px 10px;border-radius:18px;font-size:11px;border-color:var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}.filter.off{opacity:.3}.game{padding:5px 9px;font-size:11px;border-left:3px solid var(--c)}.game.off{opacity:.35}.timeline{border:1px solid var(--line);border-radius:11px;overflow:auto;background:var(--panel)}.canvas{min-width:760px;position:relative}.dates,.track{display:grid;grid-template-columns:repeat(var(--days),minmax(48px,1fr))}.dates{position:sticky;top:0;z-index:5;background:#1e2e40}.date{height:55px;text-align:center;padding:9px 0;border-right:1px solid var(--line);color:#87a8cc;font-size:11px}.date b{display:block;font-size:13px;margin-top:3px}.date.weekend{color:#f18a9b}.date.sat{color:#6aa6ff}.date.today{background:#32475e;color:#fff}.track{height:35px;border-top:1px solid #293a4b;position:relative;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100% / var(--days) - 1px),#2b4052 calc(100% / var(--days) - 1px),#2b4052 calc(100% / var(--days)))}.bar{position:absolute;top:5px;height:25px;min-width:10px;border:2px solid var(--game-color,#fff);border-radius:5px;padding:2px 7px;display:flex;align-items:center;justify-content:space-between;gap:5px;overflow:hidden;white-space:nowrap;background:var(--c);color:white;text-align:left;font-weight:650;font-size:11px;z-index:2}.bar.segment{border-radius:3px}.bar span{overflow:hidden;text-overflow:ellipsis}.bar em{font-style:normal;font-size:10px;background:#0003;padding:2px 4px;border-radius:3px;flex-shrink:0}.review-badge{font-style:normal;font-size:9px;font-weight:600;color:#ffe7a8;background:#5a4828;border:1px solid #d6ad5b;border-radius:3px;padding:1px 4px;line-height:1.2;flex-shrink:0}.todayline{position:absolute;top:55px;bottom:0;width:2px;background:#f28b83;z-index:3;pointer-events:none}.todayline:before{content:'';position:absolute;top:-4px;left:-3px;background:#f28b83;width:8px;height:8px;border-radius:50%}.stats{margin-top:10px}.stat{padding:11px;background:#192936;border:1px solid var(--line);border-radius:8px;color:var(--muted)}.stat strong{color:#4edb98;font-size:17px;margin-right:5px}.stat:nth-child(2) strong{color:#40bbff}.stat:nth-child(3) strong{color:#8299b3}.note{font-size:11px;color:var(--muted);margin:13px 0}.empty{padding:45px;text-align:center;color:var(--muted)}dialog{width:min(500px,94vw);border:1px solid #45617d;background:#172636;color:#fff;border-radius:12px;padding:20px}dialog::backdrop{background:#000a}dialog #detailMeta{white-space:pre-line;line-height:1.8}dialog label{display:block;margin:12px 0}dialog input,dialog select{display:block;width:100%;padding:8px;margin-top:4px;background:#0d1a28;color:white;border:1px solid #45617d;border-radius:5px}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}a{color:#82cbff}.light{--bg:#eef4f9;--panel:#dce8f3;--line:#c1d0de;--text:#17283b;--muted:#526e88;background:#d9e5ef}.light .dates{background:#dce8f3}.light .stat{background:#e4eef7}.light button:not(.bar):not(.filter):not(.game){background:#d8e6f2;color:#17283b}.light .date.today{background:#b8d6ed}.light .track{background:repeating-linear-gradient(to right,transparent 0,transparent calc(100% / var(--days) - 1px),#c1d0de calc(100% / var(--days) - 1px),#c1d0de calc(100% / var(--days)))}@media(max-width:700px){.wrap{margin:0;padding:10px;border-radius:0}.controls{margin-left:0} }
 .hsr-warp-preview{margin:0 0 12px;border:1px solid var(--line);border-left:3px solid #d2a76b;border-radius:10px;background:var(--panel);padding:0 12px 9px;overflow-wrap:anywhere}.hsr-warp-preview summary{padding:9px 0;min-height:40px;cursor:pointer;font-weight:700}.hsr-warp-preview:not([open]){padding-bottom:0}.hsr-warp-preview a{color:inherit;text-decoration:underline;text-underline-offset:.18em}.hsr-warp-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}.hsr-warp-content>a{grid-column:1/-1}.hsr-warp-group{min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px 9px}.hsr-warp-group p{margin:0 0 4px}.hsr-warp-group ul{list-style:none;padding:0;margin:0}.hsr-warp-group li{display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:5px;padding:2px 0}.hsr-warp-group small{color:var(--muted)}
-</style></head><body><main class="wrap" id="app"><header><h1>🗓️ イベントスケジュール</h1><div class="controls"><button id="theme" title="配色変更">🌗</button><button id="today">今日</button><button id="prev">◀</button><span id="period" class="period"></span><button id="next">▶</button><button id="two" class="active">2週</button><button id="month">月</button></div></header><div class="games" id="games"></div><div class="filters" id="filters"></div><details class="hsr-warp-preview" id="hsrWarpPreview" hidden open><summary>スタレ Ver.4.8 ガチャ予告</summary><div class="hsr-warp-content" id="hsrWarpContent"></div></details><section class="timeline"><div class="canvas" id="canvas"><div class="dates" id="dates"></div><div id="tracks"></div><div id="todayline" class="todayline" hidden></div></div></section><div class="stats" id="stats"></div><p class="note">イベントバーを押すと詳細を表示します。表示設定はこのブラウザに保存されます。取得元のデータが「イベント」扱いの場合、ガチャ等への分類は未確定です。</p></main><dialog id="dlg"><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailSource"></p><div class="actions"><button id="close">閉じる</button></div></dialog><script>
+/* Readable labels in both themes. Accent colours identify game borders and event fills. */
+.wrap{
+  color:var(--text);
+  --chip-surface:#1b2a39;--bar-surface:#142232;--bar-tint:32%;
+  --marker-text:#a7bed4;--focus-ring:#7cdbff;--date-normal:#b6cbe0;
+  --date-sun:#ffa8ba;--date-sat:#9ac5ff;--date-today:#fff;
+  --stat-current:#67e4a8;--stat-upcoming:#7ed8ff;--stat-ended:#b6cbe0;
+  --status-pill:#0c1724;
+}
+.wrap.light{
+  --chip-surface:#eef4f9;--bar-surface:#fff;--bar-tint:25%;
+  --marker-text:#445c74;--focus-ring:#174b9a;--date-normal:#344c63;
+  --date-sun:#9a2942;--date-sat:#1b599b;--date-today:#132d48;
+  --stat-current:#00633e;--stat-upcoming:#075a8b;--stat-ended:#455d74;
+  --status-pill:#edf3f8;
+}
+.game,.filter{color:var(--text);background:var(--chip-surface);min-height:32px;font-size:12px}
+.filter{border-color:var(--line);box-shadow:inset 0 -2px var(--c);padding:5px 9px}
+.game{padding:5px 8px}
+.game .game-version{color:var(--marker-text)}
+.game.off,.filter.off{opacity:1;border-style:dashed;color:var(--marker-text);box-shadow:none}
+.filter-mark{display:inline-block;min-width:1em;font-weight:750;color:var(--text)}
+.game:focus-visible,.filter:focus-visible,.controls button:focus-visible,.bar:focus-visible,
+.hsr-warp-preview summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.controls button[aria-pressed="true"]:not(#theme){box-shadow:inset 0 -3px var(--focus-ring);font-weight:750}
+.palette-key{display:flex;gap:4px 14px;flex-wrap:wrap;margin:4px 0 10px;color:var(--marker-text);font-size:11px}
+.palette-key strong{color:var(--text)}
+.bar.segment{
+  color:var(--text);background:var(--bar-surface);
+  background:color-mix(in srgb,var(--c) var(--bar-tint),var(--bar-surface));
+  border-color:var(--line);border-width:1px;border-left:4px solid var(--game-color);
+  container-type:inline-size;justify-content:flex-start
+}
+.bar .bar-game{display:none;flex:none;font-size:9px;color:var(--text);background:var(--status-pill);border-radius:3px;padding:1px 3px}
+.bar .bar-name{min-width:0;flex:1}
+.bar em:not(.review-badge){color:var(--text);background:var(--status-pill)}
+@container (min-width:170px){.bar .bar-game{display:inline}}
+@container (max-width:82px){.bar em:not(.review-badge){display:none}}
+.date{color:var(--date-normal)}
+.date.weekend{color:var(--date-sun)}.date.sat{color:var(--date-sat)}.date.today{color:var(--date-today)}
+.stat strong{color:var(--stat-current)}
+.stat:nth-child(2) strong{color:var(--stat-upcoming)}
+.stat:nth-child(3) strong{color:var(--stat-ended)}
+@media(max-width:700px){
+  .games,.filters{gap:6px;margin:10px 0}
+  .game,.filter,.controls button{min-height:40px}
+  .control-label{display:none}
+}
+@media(forced-colors:active){
+  .bar.segment,.game,.filter{border-color:ButtonText}
+  .game.off,.filter.off{border-color:GrayText}
+}
+</style></head><body><main class="wrap" id="app"><header><h1>🗓️ イベントスケジュール</h1><div class="controls"><button id="theme" title="配色変更">🌗</button><button id="today">今日</button><button id="prev">◀</button><span id="period" class="period"></span><button id="next">▶</button><button id="two" class="active">2週</button><button id="month">月</button></div></header><div class="games" id="games"></div><div class="filters" id="filters"></div><details class="hsr-warp-preview" id="hsrWarpPreview" hidden open><summary>スタレ Ver.4.8 ガチャ予告</summary><div class="hsr-warp-content" id="hsrWarpContent"></div></details><p class="palette-key"><span><strong>左の色：</strong>ゲーム</span><span><strong>背景色：</strong>イベントの種類</span></p><section class="timeline" aria-label="イベントのタイムライン"><div class="canvas" id="canvas"><div class="dates" id="dates"></div><div id="tracks"></div><div id="todayline" class="todayline" hidden></div></div></section><div class="stats" id="stats"></div><p class="note">イベントバーを押すと詳細を表示します。表示設定はこのブラウザに保存されます。取得元のデータが「イベント」扱いの場合、ガチャ等への分類は未確定です。</p></main><dialog id="dlg"><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailSource"></p><div class="actions"><button id="close">閉じる</button></div></dialog><script>
 // V92: unknown-end events are start-date markers, not ongoing date ranges.
 const effectiveEnd=e=>e.end||e.start;
 const G={genshin:['原神','#70ba86'],wuwa:['鳴潮','#55c5cb'],hsr:['スタレ','#d2a76b'],zzz:['ゼンゼロ','#db85a7'],nte:['NTE','#ad9be9'],arknights:['アークナイツ','#8db4d5'],endfield:['エンドフィールド','#e39b75']};
@@ -22,7 +74,7 @@ function versionLabel(row){
   return 'Ver.'+row.version;
 }
 function versionTitle(row){if(!validVersion(row))return 'バージョン未確認';const state=row.status==='scheduled'?'公開予定':row.status==='released_candidate'?'公開告知・適用未確認':'公式確認済み';const name=row.release_name?`固有名: ${row.release_name}`:'';const source=row.reference_source?`参考情報源: ${row.reference_source}`:'';return [`Ver.${row.version}`,name,row.announced_release_date?`公開日: ${row.announced_release_date}`:'',`状態: ${state}`,source].filter(Boolean).join(' | ')}
-if(document.createElement&&document.head&&document.head.appendChild){const uiStyle=document.createElement('style');uiStyle.textContent='.stage2-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.stage2-actions button{font-size:11px;padding:5px 9px}.game-version{font-size:10px;color:var(--muted);margin-left:3px}.bar{border-width:3px;top:4px;height:27px;padding:1px 6px}.filter.off,.game.off{filter:saturate(.45)}.hidden-event{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.hidden-event small{display:block;color:var(--muted);font-size:10px}';document.head.appendChild(uiStyle)}
+if(document.createElement&&document.head&&document.head.appendChild){const uiStyle=document.createElement('style');uiStyle.textContent='.stage2-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.stage2-actions button{font-size:11px;padding:5px 9px}.game-version{font-size:10px;color:var(--muted);margin-left:3px}.bar{border-width:3px;top:4px;height:27px;padding:1px 6px}.hidden-event{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.hidden-event small{display:block;color:var(--muted);font-size:10px}';document.head.appendChild(uiStyle)}
 const $=id=>document.getElementById(id),day=86400000,fmt=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d),parse=s=>new Date(s+'T12:00:00+09:00'),plus=(s,n)=>fmt(new Date(parse(s).getTime()+n*day)),diff=(a,b)=>Math.round((parse(a)-parse(b))/day),today=()=>fmt(new Date());
 let prefs={};try{prefs=JSON.parse(localStorage.getItem('timelinePrefs')||'{}')}catch{}let start=prefs.start||plus(today(),-3),days=prefs.days===31?31:14,enabledGames=new Set(prefs.games||Object.keys(G)),enabledTypes=new Set(prefs.types||Object.keys(T)),hiddenEvents=new Set(Array.isArray(prefs.hiddenEvents)?prefs.hiddenEvents:[]),light=!!prefs.light,events=[];
 function persist(){localStorage.setItem('timelinePrefs',JSON.stringify({start,days,games:[...enabledGames],types:[...enabledTypes],hiddenEvents:[...hiddenEvents],light}))}
@@ -33,6 +85,7 @@ function showEvent(id){hiddenEvents.delete(id);persist();renderHiddenList() ;ren
 function showAllHidden(){hiddenEvents.clear();persist();renderHiddenList();render()}
 function renderHiddenList(){const box=$('hiddenEventsList');if(!box)return;const hidden=events.filter(e=>hiddenEvents.has(e.id));box.innerHTML=hidden.length?hidden.map(e=>`<div class="hidden-event"><span>${safe(G[e.game]?.[0]||e.game)} / ${safe(e.name)}<small>${safe(e.start)}～${safe(e.end||'終了日未定')}</small></span><button data-show-event="${safe(e.id)}">再表示</button></div>`).join(''):'<p class="empty">非表示イベントはありません</p>'}
 function type(e){const k=String(e.kind||'').trim();if(/^(?:gacha|banner|wish)$/i.test(k)||/ガチャ|新キャラ|復刻キャラ|新武器|復刻武器|スカウト|祈願|跳躍|変調|集音/.test(k))return'gacha';if(/^maintenance$/i.test(k)||/メンテ/.test(k))return'maintenance';if(/^story$/i.test(k)||/ストーリー|シナリオ/.test(k))return'story';if(/^challenge$/i.test(k)||/挑戦|チャレンジ|高難度/.test(k))return'challenge';if(/^event$/i.test(k)||/イベント|ログイン|報酬/.test(k))return'event';return'other'}
+function barAccessibleLabel(e){return [G[e.game][0],e.name,e.kind||T[type(e)][0]].join('｜')}
 function barColor(e){const k=String(e.kind||'');if(/新キャラ/.test(k))return '#36b46b';if(/復刻キャラ/.test(k))return '#19844d';if(/武器・装備ガチャ|新武器|復刻武器|光円錐/.test(k))return '#20a6a0';return T[type(e)][1]}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function challengeKey(e){
@@ -229,7 +282,12 @@ function renderHsrWarpPreview(){
 
 let detailItems=new Map();
 function render(){
+  const focused=document.activeElement?.dataset;
   persist();$('app').classList.toggle('light',light);
+  $('theme').setAttribute('aria-pressed',light);
+  $('theme').setAttribute('aria-label','明るい配色');
+  $('two').setAttribute('aria-pressed',days===14);
+  $('month').setAttribute('aria-pressed',days===31);
   $('two').classList.toggle('active',days===14);$('month').classList.toggle('active',days===31);
   let end=plus(start,days-1),t=today();
   $('period').textContent=start.slice(5).replace('-','/')+' – '+end.slice(5).replace('-','/');
@@ -239,8 +297,8 @@ function render(){
   $('hiddenEventsButton').onclick=()=>{$('hiddenEventsDialog').showModal();renderHiddenList()};$('showAllHidden').onclick=showAllHidden;$('closeHiddenEvents').onclick=()=>$('hiddenEventsDialog').close();$('hiddenEventsList').onclick=e=>{const b=e.target.closest('[data-show-event]');if(b)showEvent(b.dataset.showEvent)};
   renderHiddenList();
   $('showAll').onclick=()=>setAll(true);$('hideAll').onclick=()=>setAll(false);$('resetPrefs').onclick=resetPrefs;
-  $('games').innerHTML=Object.entries(G).map(([k,v])=>`<button class="game ${enabledGames.has(k)?'':'off'}" data-game="${k}" title="${safe(versionTitle(VERSION_META[k]))}" style="--c:${v[1]}">${v[0]}<span class="game-version">${versionLabel(VERSION_META[k])}</span></button>`).join('');
-  $('filters').innerHTML='<span class="sub">FILTER</span>'+Object.entries(T).map(([k,v])=>`<button class="filter ${enabledTypes.has(k)?'':'off'}" data-type="${k}" style="--c:${v[1]}">● ${v[0]}</button>`).join('');
+  $('games').innerHTML=Object.entries(G).map(([k,v])=>`<button class="game ${enabledGames.has(k)?'':'off'}" data-game="${k}" aria-pressed="${enabledGames.has(k)}" title="${safe(versionTitle(VERSION_META[k]))}" style="--c:${v[1]}"><span class="filter-mark" aria-hidden="true">${enabledGames.has(k)?'✓':'−'}</span> ${v[0]}<span class="game-version">${versionLabel(VERSION_META[k])}</span></button>`).join('');
+  $('filters').innerHTML='<span class="sub control-label">表示する種類</span>'+Object.entries(T).map(([k,v])=>`<button class="filter ${enabledTypes.has(k)?'':'off'}" data-type="${k}" aria-pressed="${enabledTypes.has(k)}" style="--c:${v[1]}"><span class="filter-mark" aria-hidden="true">${enabledTypes.has(k)?'✓':'−'}</span> ${v[0]}</button>`).join('');
   renderHsrWarpPreview();
   $('canvas').style.setProperty('--days',days);
   $('dates').innerHTML=Array.from({length:days},(_,i)=>{let s=plus(start,i),d=parse(s),w=d.getDay();return `<div class="date ${w===0?'weekend':w===6?'sat':''} ${s===t?'today':''}">${'日月火水木金土'[w]}<b>${Number(s.slice(8))}</b></div>`}).join('');
@@ -253,12 +311,14 @@ function render(){
     detailItems.set(id,e);
     const title=G[e.game][0]+'｜'+e.name+(e.end?'':'（終了日未定・開始日のみ表示）');
     const review=needsReviewBadge(e)?'<em class="review-badge">要確認</em>':'';
-    return `<button class="bar segment" data-id="${safe(id)}" style="--c:${barColor(e)};--game-color:${G[e.game][1]};left:${l/days*100}%;width:${w/days*100}%" title="${safe(title)}"><span>${safe(e.name)}</span>${review}${badge}</button>`;
+    return `<button class="bar segment" data-id="${safe(id)}" style="--c:${barColor(e)};--game-color:${G[e.game][1]};left:${l/days*100}%;width:${w/days*100}%" title="${safe(title)}" aria-label="${safe([barAccessibleLabel(e),review?'要確認':'',badge?'あと'+remain+'日':''].filter(Boolean).join('｜'))}"><span class="bar-game" aria-hidden="true">${safe(G[e.game][0])}</span><span class="bar-name">${safe(e.name)}</span>${review}${badge}</button>`;
   }).join('')+'</div>').join(''):'<div class="empty">この期間に表示するイベントはありません</div>';
   $('todayline').hidden=!(t>=start&&t<=end&&lanes.length);
   $('todayline').style.left=(diff(t,start)+.5)/days*100+'%';
   const active=visible.filter(e=>e.start<=t&&!!e.end&&e.end>=t).length,upcoming=visible.filter(e=>e.start>t).length,ended=visible.filter(e=>!!e.end&&e.end<t).length;
   $('stats').innerHTML=`<div class="stat"><strong>${active}</strong>開催中</div><div class="stat"><strong>${upcoming}</strong>開催予定</div><div class="stat"><strong>${ended}</strong>終了</div>`;
+  if(focused?.game&&Object.hasOwn(G,focused.game))$('games').querySelector('[data-game="'+focused.game+'"]')?.focus({preventScroll:true});
+  if(focused?.type&&Object.hasOwn(T,focused.type))$('filters').querySelector('[data-type="'+focused.type+'"]')?.focus({preventScroll:true});
 }
 $('prev').onclick=()=>{start=plus(start,-days);render()};$('next').onclick=()=>{start=plus(start,days);render()};$('today').onclick=()=>{start=plus(today(),-3);render()};$('two').onclick=()=>{days=14;render()};$('month').onclick=()=>{days=31;render()};$('theme').onclick=()=>{light=!light;render()};$('games').onclick=e=>{let b=e.target.closest('[data-game]');if(!b)return;let k=b.dataset.game;enabledGames.has(k)?enabledGames.delete(k):enabledGames.add(k);render()};$('filters').onclick=e=>{let b=e.target.closest('[data-type]');if(!b)return;let k=b.dataset.type;enabledTypes.has(k)?enabledTypes.delete(k):enabledTypes.add(k);render()};$('tracks').onclick=e=>{let b=e.target.closest('[data-id]');if(!b)return;let item=detailItems.get(b.dataset.id);if(!item)return;$('detailTitle').textContent=item.name;$('detailMeta').textContent=detailText(item);$('detailSource').innerHTML=item.url&&/^https:\/\//.test(item.url)?`<a href="${safe(item.url)}" target="_blank" rel="noopener noreferrer">情報元を開く ↗</a>`+ '<button id=\"hideCurrentEvent\">このイベントを非表示</button>':'<button id=\"hideCurrentEvent\">このイベントを非表示</button>';$('hideCurrentEvent').onclick=()=>hideEvent(item.id);$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();
 function translatedEvent(e, labels){
