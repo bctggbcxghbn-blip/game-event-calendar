@@ -1,0 +1,117 @@
+"""Discover five JP versions; apply only affirmative, unexpired official release evidence."""
+import argparse
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+
+from tools import preview_calendar_versions as preview
+
+
+def confirmed_version(game, outcome, now):
+    if (not isinstance(outcome, dict) or outcome.get('game') != game
+            or outcome.get('status') != 'current' or outcome.get('errors')
+            or outcome.get('read_only') is not True or outcome.get('changed') is not False):
+        return None
+    row = outcome.get('candidate')
+    if (not isinstance(row, dict) or row.get('game', game) != game or row.get('region') != 'JP'
+            or preview.key(row.get('version')) is None
+            or row.get('evidence_kind') != 'explicit_official_available'):
+        return None
+    url = preview.official_source(game, row)
+    # Only ZZZ presently has a reviewed affirmative evidence adapter. Do not
+    # accept a generic date guess from the others until their proof is added.
+    if (game != 'zzz' or not isinstance(url, str)
+            or re.fullmatch(r'https://zenless\.hoyoverse\.com/ja-jp/news/[1-9][0-9]{5,9}', url) is None
+            or not isinstance(row.get('source_url'), str)
+            or re.fullmatch(r'https://store\.steampowered\.com/news/app/4162040/view/[0-9]{16,20}\?l=japanese',
+                            row['source_url']) is None):
+        return None
+    observed = preview.exact_jst(row.get('availability_confirmed_at'))
+    expiry = preview.exact_jst(row.get('expires_at'))
+    if (observed is None or expiry is None
+            or not now - dt.timedelta(minutes=30) <= observed <= now < expiry):
+        return None
+    return {
+        'version': row['version'], 'release_name': row.get('release_name'),
+        'version_kind': 'numeric', 'status': 'official', 'official_url': url,
+        'checked_at': observed.isoformat(),
+        # This is the first trusted observation used for the calendar, not the
+        # actual playable start, which the notice does not timestamp.
+        'effective_from': observed.isoformat(), 'expires_at': expiry.isoformat(),
+        'region': 'JP', 'availability_confirmed_at': observed.isoformat(),
+        'playable_from': None, 'evidence_kind': row['evidence_kind'],
+        'evidence_urls': [url, row['source_url']],
+    }
+
+
+def reconcile(saved, outcomes, now):
+    report = preview.build_preview(saved, outcomes, now)
+    proposed = dict(saved)
+    for game in preview.GAMES:
+        old = saved[game]
+        decision = report['games'][game]
+        candidate = confirmed_version(game, outcomes.get(game), now)
+        if candidate is None:
+            if decision['decision'] == 'preview_change':
+                decision.update(decision='keep', reason='availability_unconfirmed',
+                                display_if_applied=decision['current_display'])
+            continue
+        old_version = preview.key(old.get('version'))
+        new_version = preview.key(candidate['version'])
+        if (old.get('manual_override') is True or old.get('version_kind') != 'numeric'
+                or old.get('region') != 'JP' or old.get('status') not in ('official', 'unverified')
+                or (old.get('version') is not None and old_version is None)):
+            decision.update(reason='saved_override_or_unknown_schema')
+        elif old_version is not None and new_version <= old_version:
+            decision.update(reason='older_candidate' if new_version < old_version else 'same_version')
+        else:
+            proposed[game] = candidate
+            decision.update(decision='eligible', reason='official_availability_confirmed',
+                            display_if_applied=f'Ver.{candidate["version"]}',
+                            verified_record=candidate)
+    report['would_change'] = proposed != saved
+    return proposed, report
+
+
+def write_atomically(path, payload, original):
+    mode = path.stat().st_mode & 0o777
+    fd, name = tempfile.mkstemp(prefix='.versions-', suffix='.tmp', dir=path.parent)
+    tmp = Path(name)
+    try:
+        with os.fdopen(fd, 'wb') as result:
+            result.write(payload)
+        tmp.chmod(mode)
+        if path.read_bytes() != original:
+            raise ValueError('Version file changed concurrently')
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def main(argv=None, discover=preview.discover_all, now=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--path', type=Path, default=Path('versions_ja.json'))
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--dry-run', action='store_true')
+    mode.add_argument('--apply', action='store_true')
+    args = parser.parse_args(argv)
+    try:
+        original = args.path.read_bytes()
+        saved = json.loads(original)
+        now = now or dt.datetime.now(dt.timezone.utc)
+        proposed, report = reconcile(saved, discover(now), now)
+        changed = args.apply and report['would_change']
+        if changed:
+            write_atomically(args.path, (json.dumps(proposed, ensure_ascii=False, indent=2) + '\n').encode('utf-8'), original)
+        report.update(mode='apply' if args.apply else 'preview', read_only=not args.apply, changed=changed)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(report, ensure_ascii=True, indent=2))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
