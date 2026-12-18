@@ -1,7 +1,8 @@
-"""Compare saved JP versions with discovered candidates; print JSON only."""
+"""Compare saved JP versions with discovered candidates; print a read-only JSON or HTML preview."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -21,6 +22,107 @@ SOURCES = {
     'zzz': {'store.steampowered.com': r'/news/app/4162040/view/[0-9]+'},
     'nte': {'nte.perfectworld.com': r'/jp/article/news/gamenews/[0-9]{8}/[0-9]+\.html'},
 }
+
+
+# Separately reviewed publisher announcement; no time was specified.
+# This is only a short-lived preview fallback, never version activation evidence.
+HSR_48_URL = 'https://prtimes.jp/main/html/rd/p/000000481.000096124.html'
+HSR_48_DAY = dt.date(2026, 12, 23)
+GAME_NAMES = dict(genshin='原神', wuwa='鳴潮', hsr='スタレ', zzz='ゼンゼロ', nte='NTE')
+
+
+def exact_jst(value):
+    if not isinstance(value, str) or 'T' not in value:
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(value.replace('Z', '+00:00'))
+        return stamp.astimezone(JST) if stamp.utcoffset() is not None else None
+    except (ValueError, OverflowError):
+        return None
+
+
+def calendar_date(value):
+    if not isinstance(value, str) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value):
+        return None
+    try:
+        return dt.date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def next_display(game, saved, result, now):
+    date_now = now.astimezone(JST).date()
+    upcoming = result.get('next')
+    current = result.get('candidate') if result.get('status') in ('current', 'current_estimate') else None
+    present = max(filter(None, (key(saved.get('version')),
+                                key(current.get('version')) if isinstance(current, dict) else None)),
+                  default=None)
+    if upcoming is None and game == 'hsr' and date_now <= HSR_48_DAY:
+        upcoming = dict(version='4.8', region='JP', official_url=HSR_48_URL,
+                        announced_release_date=HSR_48_DAY.isoformat())
+    if not isinstance(upcoming, dict) or upcoming.get('region') != 'JP':
+        return None
+    version = key(upcoming.get('version'))
+    if not version or (present is not None and version <= present):
+        return None
+    source = official_source(game, upcoming)
+    if (game == 'hsr' and upcoming.get('version') == '4.8'
+            and upcoming.get('official_url') == HSR_48_URL):
+        source = HSR_48_URL
+    if not source:
+        return None
+
+    day = (calendar_date(upcoming.get('announced_release_date'))
+           or calendar_date(upcoming.get('release_date'))
+           or calendar_date(upcoming.get('effective_from')))
+    official = (exact_jst(upcoming.get('effective_from'))
+                if upcoming.get('evidence_kind') == 'explicit_official_effective_date' else None)
+    start = exact_jst(upcoming.get('scheduled_maintenance_start'))
+    end = exact_jst(upcoming.get('scheduled_maintenance_end'))
+    estimate = (end if start and end and dt.timedelta(0) < end - start <= dt.timedelta(days=1)
+                and (day is None or day == end.date()) else None)
+    if official and day is not None and official.date() != day:
+        # Do not display a time that conflicts with the announced date.
+        official, estimate = None, None
+    stamp = official or estimate
+    day = stamp.date() if stamp else day
+    state = '開催確認待ち' if (stamp and stamp <= now) or (day and day < date_now) else '開催予定'
+    when = day.strftime('%m/%d').lstrip('0').replace('/0', '/') if day else ''
+    if state == '開催確認待ち':
+        timing = ''
+    elif official:
+        timing = f'{official:%H:%M}（公式予定・日本時間）'
+    elif estimate:
+        timing = f'{estimate:%H:%M}ごろ（予測・日本時間）'
+    else:
+        timing = '時刻未定'
+    label = state + ('｜' + ' '.join(filter(None, (when, timing))) if when or timing else '')
+    return dict(version=upcoming['version'], source_url=source, display=label,
+                time_kind='official_schedule' if official else 'estimate' if estimate else 'unknown',
+                scheduled_start=official.isoformat() if official else None,
+                predicted_start=(estimate.isoformat() if estimate and not official else None))
+
+
+def html_preview(report):
+    items = []
+    for game, row in report['games'].items():
+        upcoming = row['next_announcement']
+        if upcoming is None:
+            continue
+        game_name = escape(GAME_NAMES[game])
+        official = escape(upcoming['source_url'], quote=True)
+        items.append(f'<section><h2>{game_name} Ver.{escape(upcoming["version"])}</h2>'
+                     f'<p>{escape(upcoming["display"])}</p><a href="{official}">公式告知</a></section>')
+    return ('<!doctype html><html lang="ja"><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>次回版の開催予定プレビュー</title>'
+            '<style>body{font:16px system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;'
+            'color:#e8eef8;background:#141f30}section{padding:1rem 1.25rem;margin:.9rem 0;'
+            'border:1px solid #37516f;border-radius:12px;background:#1e2d43}h2,p{margin:.3em 0}'
+            'a{color:#a5d6ff}small{color:#c8d6e5}</style>'
+            '<h1>次回版の開催予定</h1><small>検証用。予測はメンテ終了の予定をもとにした目安です。</small>'
+            + (''.join(items) or '<p>表示できる次回版の予定はありません。</p>') + '</html>')
+
 
 
 def key(version):
@@ -76,15 +178,11 @@ def summarize(game, saved, result, now):
     if (not isinstance(result, dict) or result.get('game') != game
             or result.get('read_only') is not True or result.get('changed') is not False):
         return row
-    upcoming = result.get('next')
-    if isinstance(upcoming, dict) and key(upcoming.get('version')) is not None:
-        source = official_source(game, upcoming)
-        if source:
-            row['next_announcement'] = dict(version=upcoming['version'], source_url=source)
     state = result.get('status')
     if result.get('errors'):
         row['reason'] = 'source_error_or_conflict'
         return row
+    row['next_announcement'] = next_display(game, saved, result, now)
     if state not in ('current', 'current_estimate'):
         row['reason'] = {
             'preview': 'announcement_only', 'scheduled': 'announcement_only',
@@ -180,6 +278,7 @@ def main(argv=None):
     parser.add_argument('--dry-run', action='store_true', required=True)
     parser.add_argument('--path', type=Path, default=Path('versions_ja.json'),
                         help='existing JP version JSON, opened read-only')
+    parser.add_argument('--format', choices=('json', 'html'), default='json')
     args = parser.parse_args(argv)
     now = dt.datetime.now(dt.timezone.utc)
     try:
@@ -188,7 +287,8 @@ def main(argv=None):
             raise ValueError('missing game')
     except (OSError, ValueError):
         parser.error('could not read the existing JP version JSON')
-    print(json.dumps(build_preview(saved, discover_all(now), now), ensure_ascii=True, indent=2))
+    report = build_preview(saved, discover_all(now), now)
+    print(html_preview(report) if args.format == 'html' else json.dumps(report, ensure_ascii=True, indent=2))
 
 
 if __name__ == '__main__':
