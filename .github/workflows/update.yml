@@ -504,6 +504,12 @@ jobs:
       - name: Final Wuwa source deduplication V55
         run: python games/wuwa/wuwa_final_dedupe_v55.py --apply
 
+      - name: Test reviewed challenge periods (offline)
+        run: python -m unittest discover -s tests -p 'test_reviewed_challenge_periods.py' -v
+
+      - name: Apply reviewed HSR and WuWa challenge periods
+        run: python -m tools.reconcile_challenge_periods --apply
+
       - name: Test calendar display deduplication V54 (offline)
         run: python -m unittest discover -s tests -p 'test_calendar_v54.py' -v
 
