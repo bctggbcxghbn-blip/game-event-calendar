@@ -54,7 +54,7 @@
   .bar.segment,.game,.filter{border-color:ButtonText}
   .game.off,.filter.off{border-color:GrayText}
 }
-</style></head><body><main class="wrap" id="app"><header><h1>🗓️ イベントスケジュール</h1><div class="controls"><button id="theme" title="配色変更">🌗</button><button id="today">今日</button><button id="prev">◀</button><span id="period" class="period"></span><button id="next">▶</button><button id="two" class="active">2週</button><button id="month">月</button></div></header><div class="games" id="games"></div><div class="filters" id="filters"></div><details class="hsr-warp-preview" id="hsrWarpPreview" hidden open><summary>スタレ Ver.4.8 ガチャ予告</summary><div class="hsr-warp-content" id="hsrWarpContent"></div></details><p class="palette-key"><span><strong>左の色：</strong>ゲーム</span><span><strong>背景色：</strong>イベントの種類</span></p><section class="timeline" aria-label="イベントのタイムライン"><div class="canvas" id="canvas"><div class="dates" id="dates"></div><div id="tracks"></div><div id="todayline" class="todayline" hidden></div></div></section><div class="stats" id="stats"></div><p class="note">イベントバーを押すと詳細を表示します。表示設定はこのブラウザに保存されます。取得元のデータが「イベント」扱いの場合、ガチャ等への分類は未確定です。</p></main><dialog id="dlg"><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailSource"></p><div class="actions"><button id="close">閉じる</button></div></dialog><script>
+</style></head><body><main class="wrap" id="app"><header><h1>🗓️ イベントスケジュール</h1><div class="controls"><button id="theme" title="配色変更">🌗</button><button id="today">今日</button><button id="prev">◀</button><span id="period" class="period"></span><button id="next">▶</button><button id="two" class="active">2週</button><button id="month">月</button></div></header><div class="games" id="games"></div><div class="filters" id="filters"></div><details class="hsr-warp-preview" id="hsrWarpPreview" hidden open><summary>スタレ Ver.4.8 ガチャ予告</summary><div class="hsr-warp-content" id="hsrWarpContent"></div></details><details class="hsr-warp-preview" id="wuwaConvenePreview" hidden open><summary>鳴潮 Ver.4.0 新バージョン予告</summary><div class="hsr-warp-content" id="wuwaConveneContent"></div></details><p class="palette-key"><span><strong>左の色：</strong>ゲーム</span><span><strong>背景色：</strong>イベントの種類</span></p><section class="timeline" aria-label="イベントのタイムライン"><div class="canvas" id="canvas"><div class="dates" id="dates"></div><div id="tracks"></div><div id="todayline" class="todayline" hidden></div></div></section><div class="stats" id="stats"></div><p class="note">イベントバーを押すと詳細を表示します。表示設定はこのブラウザに保存されます。取得元のデータが「イベント」扱いの場合、ガチャ等への分類は未確定です。</p></main><dialog id="dlg"><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailSource"></p><div class="actions"><button id="close">閉じる</button></div></dialog><script>
 // V92: unknown-end events are start-date markers, not ongoing date ranges.
 const effectiveEnd=e=>e.end||e.start;
 const G={genshin:['原神','#70ba86'],wuwa:['鳴潮','#55c5cb'],hsr:['スタレ','#d2a76b'],zzz:['ゼンゼロ','#db85a7'],nte:['NTE','#ad9be9'],arknights:['アークナイツ','#8db4d5'],endfield:['エンドフィールド','#e39b75']};
@@ -307,13 +307,13 @@ function hsrWarpPreviewMarkup(groups){
     '</div>').join('')+
     '<a href="'+safe(HSR_WARPS_SOURCE)+'" target="_blank" rel="noopener noreferrer">Ver.4.8の公式発表 ↗</a>';
 }
-let hsrWarpSourceRows=[],hsrWarpTimer;
+let publishedEventRows=[],hsrWarpTimer;
 function renderHsrWarpPreview(){
   const panel=$('hsrWarpPreview');
   if(!panel)return;
   if(hsrWarpTimer!==undefined)clearTimeout(hsrWarpTimer);
   const now=Date.now();
-  const groups=enabledGames.has('hsr')&&enabledTypes.has('gacha')?hsrWarpPreview(hsrWarpSourceRows,now):[];
+  const groups=enabledGames.has('hsr')&&enabledTypes.has('gacha')?hsrWarpPreview(publishedEventRows,now):[];
   panel.hidden=!groups.length;
   $('hsrWarpContent').innerHTML=groups.length?hsrWarpPreviewMarkup(groups):'';
   if(groups.length){
@@ -321,6 +321,95 @@ function renderHsrWarpPreview(){
     const estimate=groups[0].forecast;
     hsrWarpTimer=setTimeout(renderHsrWarpPreview,Math.min(estimate?.instant??Infinity,boundary)-now);
   }
+}
+
+// Preview only: Game8 supplies the estimated day, not an official window.
+// The review cutoff hides stale preview text; it is not the end of the convene.
+const WUWA_CONVENE_START='2027-01-14';
+const WUWA_CONVENE_ANNOUNCED='2026-12-12';
+const WUWA_CONVENE_REVIEW_UNTIL='2027-03-01';
+const WUWA_CONVENE_REFERENCE='https://game8.jp/meicho/610590#hl_1';
+const WUWA_CONVENE_OFFICIAL='https://prtimes.jp/main/html/rd/p/000000039.000144940.html';
+// Version preview notes, separate from timed calendar events.
+// Add a category by supplying a title, filter key, and short label/text rows.
+const WUWA_VERSION_PREVIEW={
+  title:'夕映えの郷、消えぬ傷跡',
+  release:'12/22（公式発表）',
+  news:'https://wutheringwaves.kurogames.com/jp/main/news/detail/5928',
+  sections:[
+    {title:'前半ガチャ',filter:'gacha',beforeRear:true,rows:[
+      ['開始','12/22 アップデート後（時刻未確定）'],
+      ['キャラ','アンナ・エイメス・モーニエ'],
+      ['武器','ナイトメア・デザイアー、とこしえの明星、スターキャリブレーター'],
+    ]},
+    {title:'コラボ復刻',filter:'gacha',rows:[
+      ['キャラ','ルーシー・レベッカ'],
+      ['期間','12/22 アップデート後からVer.4.0終了まで'],
+    ]},
+    {title:'衣装・アクセサリー',filter:'event',rows:[
+      ['ストア','アンナ：シルバーソーン（アクセサリー）'],
+      ['ストア','ルシェル：すやすやにゃん（アクセサリー）'],
+      ['メカ外観','緋き欲望（テーマペイント）'],
+    ]},
+  ],
+};
+const WUWA_CONVENE_PICKUPS=[
+  ['ルシェル','砂と涙のオーバード'],
+  ['清宵','仙風纏う玉影、水天を舞う'],
+  ['ダーニャ','明日に捧ぐ偽りの言葉'],
+];
+function wuwaConveneHasSchedule(row){
+  const official=[row?.official_url,row?.url].some(url=>
+    typeof url==='string'&&/^https:\/\/wutheringwaves\.kurogames\.com\/jp\/main\/news\/detail\/[1-9][0-9]*\/?$/.test(url));
+  const start=eventMoment(row,'start'), end=eventMoment(row,'end');
+  return official && /^202[67]-\d\d-\d\d$/.test(row.start||'') &&
+    /^202[67]-\d\d-\d\d$/.test(row.end||'') &&
+    start.date>='2027-01-07' && start.date<='2027-01-21' && end.date<WUWA_CONVENE_REVIEW_UNTIL && end.date>=start.date &&
+    /^\d\d:\d\d JST$/.test(start.time) && /^\d\d:\d\d JST$/.test(end.time);
+}
+function wuwaConvenePreview(rows,now){
+  const day=fmt(new Date(now));
+  if(day<WUWA_CONVENE_ANNOUNCED||day>=WUWA_CONVENE_REVIEW_UNTIL)return null;
+  const official=rows.filter(row=>row?.game==='wuwa'&&type(row)==='gacha'&&wuwaConveneHasSchedule(row));
+  const names=WUWA_CONVENE_PICKUPS.filter(([name,banner])=>!official.some(row=>
+    [row.name,row.original_name,row.banner_name,row.pickup].some(value=>value===name||value===banner)
+  )).map(([name])=>name);
+  return names.length?{names,waiting:day>=WUWA_CONVENE_START}:null;
+}
+function wuwaConveneMarkup({names,waiting}){
+  const status=waiting?'開催確認待ち':'開催予定';
+  const timing=waiting?'1/14開始予定（実際の開始は未確認）':'1/14開始予定';
+  return '<div class="hsr-warp-group"><p><strong>後半ガチャ</strong></p><p><strong>'+safe(status)+'</strong>｜'+safe(timing)+
+    '・終了未定</p><ul>'+names.map(name=>'<li><small>キャラ</small>'+safe(name)+'</li>').join('')+
+    '</ul><a href="'+safe(WUWA_CONVENE_REFERENCE)+'" target="_blank" rel="noopener noreferrer">開始日の参考（Game8）↗</a> / '+
+    '<a href="'+safe(WUWA_CONVENE_OFFICIAL)+'" target="_blank" rel="noopener noreferrer">前後半の公式発表 ↗</a></div>';
+}
+function wuwaVersionPreviewMarkup(now,rows,filters){
+  const day=fmt(new Date(now));
+  if(day<WUWA_CONVENE_ANNOUNCED||day>=WUWA_CONVENE_REVIEW_UNTIL)return '';
+  const {title,release,news,sections}=WUWA_VERSION_PREVIEW;
+  const renderSection=({title,rows})=>'<div class="hsr-warp-group"><p><strong>'+safe(title)+
+    '</strong></p><ul>'+rows.map(([label,value])=>'<li><small>'+safe(label)+'</small>'+safe(value)+'</li>').join('')+
+    '</ul></div>';
+  const rear=filters.has('gacha')?wuwaConvenePreview(rows,now):null;
+  const cards=sections.filter(section=>filters.has(section.filter)).flatMap(section=>
+    [renderSection(section),...(section.beforeRear&&rear?[wuwaConveneMarkup(rear)]:[])]);
+  if(!cards.length)return '';
+  return '<div class="hsr-warp-group"><p><strong>'+safe(title)+'</strong></p><p>配信日：'+safe(release)+
+    '</p><a href="'+safe(news)+'" target="_blank" rel="noopener noreferrer">公式アップデート情報 ↗</a></div>'+
+    cards.join('');
+}
+let wuwaConveneTimer;
+function renderWuwaConvenePreview(){
+  const panel=$('wuwaConvenePreview');
+  if(!panel)return;
+  if(wuwaConveneTimer!==undefined)clearTimeout(wuwaConveneTimer);
+  const now=Date.now();
+  const markup=enabledGames.has('wuwa')?wuwaVersionPreviewMarkup(now,publishedEventRows,enabledTypes):'';
+  panel.hidden=!markup;
+  $('wuwaConveneContent').innerHTML=markup;
+  if(markup)wuwaConveneTimer=setTimeout(renderWuwaConvenePreview,
+    Date.parse(plus(fmt(new Date(now)),1)+'T00:00:00+09:00')-now);
 }
 
 let detailItems=new Map();
@@ -343,6 +432,7 @@ function render(){
   $('games').innerHTML=Object.entries(G).map(([k,v])=>`<button class="game ${enabledGames.has(k)?'':'off'}" data-game="${k}" aria-pressed="${enabledGames.has(k)}" title="${safe(versionTitle(VERSION_META[k]))}" style="--c:${v[1]}"><span class="filter-mark" aria-hidden="true">${enabledGames.has(k)?'✓':'−'}</span> ${v[0]}<span class="game-version">${versionLabel(VERSION_META[k])}</span></button>`).join('');
   $('filters').innerHTML='<span class="sub control-label">表示する種類</span>'+Object.entries(T).map(([k,v])=>`<button class="filter ${enabledTypes.has(k)?'':'off'}" data-type="${k}" aria-pressed="${enabledTypes.has(k)}" style="--c:${v[1]}"><span class="filter-mark" aria-hidden="true">${enabledTypes.has(k)?'✓':'−'}</span> ${v[0]}</button>`).join('');
   renderHsrWarpPreview();
+  renderWuwaConvenePreview();
   $('canvas').style.setProperty('--days',days);
   $('dates').innerHTML=Array.from({length:days},(_,i)=>{let s=plus(start,i),d=parse(s),w=d.getDay();return `<div class="date ${w===0?'weekend':w===6?'sat':''} ${s===t?'today':''}">${'日月火水木金土'[w]}<b>${Number(s.slice(8))}</b></div>`}).join('');
   const visible=events.filter(e=>!hiddenEvents.has(e.id)&&enabledGames.has(e.game)&&enabledTypes.has(type(e))&&e.start<=end&&effectiveEnd(e)>=start);
@@ -388,5 +478,5 @@ function dedupeDisplayEvents(items){
   return order.map(k=>selected.get(k));
 }
 async function loadVersions(){try{const r=await fetch('./versions_ja.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('version fetch failed');const rows=await r.json();if(!rows||Array.isArray(rows)||typeof rows!=='object')throw Error('invalid version data');for(const key of Object.keys(G)){if(validVersion(rows[key])){VERSION[key]=rows[key].version||null;VERSION_META[key]=rows[key]}}}catch(e){console.warn('Version data unavailable',e)}render()}
-async function load(){let data=[];let labels={};try{const r=await fetch('./labels_ja.json?t='+Date.now(),{cache:'no-store'});if(r.ok)labels=await r.json()}catch(e){console.warn('Japanese labels unavailable',e)}try{let r=await fetch('./events.json?t='+Date.now(),{cache:'no-store'});if(r.ok){let j=await r.json();if(Array.isArray(j))data=j}}catch(e){console.warn(e)}hsrWarpSourceRows=data;let saved=[];try{saved=JSON.parse(localStorage.getItem('sevenGameEvents')||localStorage.getItem('fourGameEvents')||'[]')}catch{}let map=new Map();for(let e of [...saved,...data])if(e&&G[e.game]&&e.name&&/^\d{4}-\d\d-\d\d$/.test(e.start)&&(e.end==null||/^\d{4}-\d\d-\d\d$/.test(e.end)))map.set(e.id||`${e.game}:${e.name}:${e.start}`,e);events=dedupeDisplayEvents([...map.values()].map(e=>translatedEvent(e,labels))).map(calendarEvent);render()}render();load();loadVersions();
+async function load(){let data=[];let labels={};try{const r=await fetch('./labels_ja.json?t='+Date.now(),{cache:'no-store'});if(r.ok)labels=await r.json()}catch(e){console.warn('Japanese labels unavailable',e)}try{let r=await fetch('./events.json?t='+Date.now(),{cache:'no-store'});if(r.ok){let j=await r.json();if(Array.isArray(j))data=j}}catch(e){console.warn(e)}publishedEventRows=data;let saved=[];try{saved=JSON.parse(localStorage.getItem('sevenGameEvents')||localStorage.getItem('fourGameEvents')||'[]')}catch{}let map=new Map();for(let e of [...saved,...data])if(e&&G[e.game]&&e.name&&/^\d{4}-\d\d-\d\d$/.test(e.start)&&(e.end==null||/^\d{4}-\d\d-\d\d$/.test(e.end)))map.set(e.id||`${e.game}:${e.name}:${e.start}`,e);events=dedupeDisplayEvents([...map.values()].map(e=>translatedEvent(e,labels))).map(calendarEvent);render()}render();load();loadVersions();
 </script></body></html>
