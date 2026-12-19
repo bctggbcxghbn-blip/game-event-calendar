@@ -53,13 +53,38 @@ def split_names(cell,kind):
     # Avoid concatenating adjacent weapon names if page formatting changes.
     return list(dict.fromkeys(names)), bool(text.strip() and not names)
 
+PENDING_DATE = 'PENDING_DATE'
+# The wiki explicitly leaves missing fields blank with slashes, e.g. 2027/01/ or 2027//.
+# Match the entire cell and validate any complete endpoint. Do not accept malformed ranges.
+PARTIAL_DATE = re.compile(r'20\d{2}/(?:0?[1-9]|1[0-2])?/')
+DATE_RANGE = re.compile(r'\s*([^~～〜]+?)\s*[~～〜]\s*([^~～〜]+?)\s*')
+
+def has_pending_date(text):
+    match = DATE_RANGE.fullmatch(text)
+    if not match:
+        return False
+    pending = False
+    for endpoint in match.groups():
+        if PARTIAL_DATE.fullmatch(endpoint):
+            pending = True
+        elif DATE.fullmatch(endpoint):
+            try:
+                dt.datetime.strptime(endpoint, '%Y/%m/%d')
+            except ValueError:
+                return False
+        else:
+            return False
+    return pending
+
 def get_rows(raw,version):
     parser=TableParser();parser.feed(raw);out=[];holds=[]
     for row in parser.rows:
         if len(row)<6:continue
         phase=''.join(row[0]['text'].split())
         if not re.fullmatch(r'\d+(?:\.\d+)?[前後]',phase) or not phase.startswith(version[3:]):continue
-        dates=DATE.findall(row[1]['text'])
+        period=row[1]['text']
+        if has_pending_date(period):holds.append((phase,PENDING_DATE));continue
+        dates=DATE.findall(period)
         if len(dates)!=2:holds.append((phase,'BAD_DATE'));continue
         start,end=[dt.datetime.strptime(d,'%Y/%m/%d').date().isoformat() for d in dates]
         if start>end:holds.append((phase,'REVERSED_DATES'));continue

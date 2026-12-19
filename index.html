@@ -53,7 +53,8 @@
   .bar.segment,.game,.filter{border-color:ButtonText}
   .game.off,.filter.off{border-color:GrayText}
 }
-</style></head><body><main class="wrap" id="app"><header><h1>🗓️ イベントスケジュール</h1><div class="controls"><button id="theme" title="配色変更">🌗</button><button id="today">今日</button><button id="prev">◀</button><span id="period" class="period"></span><button id="next">▶</button><button id="two" class="active">2週</button><button id="month">月</button></div></header><div class="games" id="games"></div><div class="filters" id="filters"></div><details class="hsr-warp-preview" id="hsrWarpPreview" hidden open><summary>スタレ Ver.4.8 ガチャ予告</summary><div class="hsr-warp-content" id="hsrWarpContent"></div></details><p class="palette-key"><span><strong>左の色：</strong>ゲーム</span><span><strong>背景色：</strong>イベントの種類</span></p><section class="timeline" aria-label="イベントのタイムライン"><div class="canvas" id="canvas"><div class="dates" id="dates"></div><div id="tracks"></div><div id="todayline" class="todayline" hidden></div></div></section><div class="stats" id="stats"></div><p class="note">イベントバーを押すと詳細を表示します。表示設定はこのブラウザに保存されます。取得元のデータが「イベント」扱いの場合、ガチャ等への分類は未確定です。</p></main><dialog id="dlg"><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailSource"></p><div class="actions"><button id="close">閉じる</button></div></dialog><script>
+#calendarUpdateStatus{margin:8px 0 12px;padding:8px 12px;border:1px solid var(--line);border-left:3px solid #e4a83e;border-radius:8px;background:var(--panel);overflow-wrap:anywhere}#calendarUpdateStatus a{color:inherit;text-underline-offset:.18em}
+</style></head><body><main class="wrap" id="app"><header><h1>🗓️ イベントスケジュール</h1><div class="controls"><button id="theme" title="配色変更">🌗</button><button id="today">今日</button><button id="prev">◀</button><span id="period" class="period"></span><button id="next">▶</button><button id="two" class="active">2週</button><button id="month">月</button></div></header><aside id="calendarUpdateStatus" role="status" hidden><span id="calendarUpdateText"></span> <a href="https://github.com/bctggbcxghbn-blip/game-event-calendar/actions/workflows/update.yml" target="_blank" rel="noopener noreferrer">実行履歴 ↗</a></aside><div class="games" id="games"></div><div class="filters" id="filters"></div><details class="hsr-warp-preview" id="hsrWarpPreview" hidden open><summary>スタレ Ver.4.8 ガチャ予告</summary><div class="hsr-warp-content" id="hsrWarpContent"></div></details><p class="palette-key"><span><strong>左の色：</strong>ゲーム</span><span><strong>背景色：</strong>イベントの種類</span></p><section class="timeline" aria-label="イベントのタイムライン"><div class="canvas" id="canvas"><div class="dates" id="dates"></div><div id="tracks"></div><div id="todayline" class="todayline" hidden></div></div></section><div class="stats" id="stats"></div><p class="note">イベントバーを押すと詳細を表示します。表示設定はこのブラウザに保存されます。取得元のデータが「イベント」扱いの場合、ガチャ等への分類は未確定です。</p></main><dialog id="dlg"><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailSource"></p><div class="actions"><button id="close">閉じる</button></div></dialog><script>
 // V92: unknown-end events are start-date markers, not ongoing date ranges.
 const effectiveEnd=e=>e.end||e.start;
 const G={genshin:['原神','#70ba86'],wuwa:['鳴潮','#55c5cb'],hsr:['スタレ','#d2a76b'],zzz:['ゼンゼロ','#db85a7'],nte:['NTE','#ad9be9'],arknights:['アークナイツ','#8db4d5'],endfield:['エンドフィールド','#e39b75']};
@@ -280,6 +281,38 @@ function renderHsrWarpPreview(){
   }
 }
 
+const UPDATE_RUNS_URL='https://api.github.com/repos/bctggbcxghbn-blip/game-event-calendar/actions/workflows/update.yml/runs?branch=main&status=completed&per_page=1';
+const UPDATE_OVERDUE_MS=36*60*60*1000;
+function calendarHealthText(run,local,now){
+  const created=typeof run?.created_at==='string'?Date.parse(run.created_at):NaN;
+  const verified=run?.head_branch==='main'&&run.status==='completed'&&
+    Number.isFinite(created)&&created<=now&&typeof run.conclusion==='string'&&run.conclusion.length;
+  const failed=local?.schema===1&&Array.isArray(local.stopped_games)?
+    [...new Set(local.stopped_games)].filter(key=>typeof key==='string'&&Object.hasOwn(G,key)):[];
+  if(verified&&['failure','timed_out','cancelled','action_required','startup_failure'].includes(run.conclusion))
+    return '更新停止中｜定期更新が完了していません。最後に公開されたデータを表示しています。';
+  if(verified&&now-created>UPDATE_OVERDUE_MS)
+    return '更新遅延中｜36時間以上、新しい更新結果がありません。';
+  if(failed.length)
+    return '更新停止中：'+failed.map(key=>G[key][0]).join('・')+'｜対象ゲームは前回のデータを表示しています。';
+  return verified&&run.conclusion==='success'?'':'更新状況を確認できません。';
+}
+async function loadCalendarHealth(){
+  const panel=$('calendarUpdateStatus');
+  if(!panel)return;
+  const fetchStatus=async (url)=>{
+    try{
+      const result=await fetch(url,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',
+        signal:globalThis.AbortSignal?.timeout?.(7000)});
+      return result.ok?await result.json():null;
+    } catch {return null}
+  };
+  const [github,local]=await Promise.all([fetchStatus(UPDATE_RUNS_URL),fetchStatus('./update_status.json')]);
+  const text=calendarHealthText(github?.workflow_runs?.[0],local,Date.now());
+  $('calendarUpdateText').textContent=text;
+  panel.hidden=!text;
+}
+
 let detailItems=new Map();
 function render(){
   const focused=document.activeElement?.dataset;
@@ -345,5 +378,5 @@ function dedupeDisplayEvents(items){
   return order.map(k=>selected.get(k));
 }
 async function loadVersions(){try{const r=await fetch('./versions_ja.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('version fetch failed');const rows=await r.json();if(!rows||Array.isArray(rows)||typeof rows!=='object')throw Error('invalid version data');for(const key of Object.keys(G)){if(validVersion(rows[key])){VERSION[key]=rows[key].version||null;VERSION_META[key]=rows[key]}}}catch(e){console.warn('Version data unavailable',e)}render()}
-async function load(){let data=[];let labels={};try{const r=await fetch('./labels_ja.json?t='+Date.now(),{cache:'no-store'});if(r.ok)labels=await r.json()}catch(e){console.warn('Japanese labels unavailable',e)}try{let r=await fetch('./events.json?t='+Date.now(),{cache:'no-store'});if(r.ok){let j=await r.json();if(Array.isArray(j))data=j}}catch(e){console.warn(e)}hsrWarpSourceRows=data;let saved=[];try{saved=JSON.parse(localStorage.getItem('sevenGameEvents')||localStorage.getItem('fourGameEvents')||'[]')}catch{}let map=new Map();for(let e of [...saved,...data])if(e&&G[e.game]&&e.name&&/^\d{4}-\d\d-\d\d$/.test(e.start)&&(e.end==null||/^\d{4}-\d\d-\d\d$/.test(e.end)))map.set(e.id||`${e.game}:${e.name}:${e.start}`,e);events=dedupeDisplayEvents([...map.values()].map(e=>translatedEvent(e,labels))).map(calendarEvent);render()}render();load();loadVersions();
+async function load(){let data=[];let labels={};try{const r=await fetch('./labels_ja.json?t='+Date.now(),{cache:'no-store'});if(r.ok)labels=await r.json()}catch(e){console.warn('Japanese labels unavailable',e)}try{let r=await fetch('./events.json?t='+Date.now(),{cache:'no-store'});if(r.ok){let j=await r.json();if(Array.isArray(j))data=j}}catch(e){console.warn(e)}hsrWarpSourceRows=data;let saved=[];try{saved=JSON.parse(localStorage.getItem('sevenGameEvents')||localStorage.getItem('fourGameEvents')||'[]')}catch{}let map=new Map();for(let e of [...saved,...data])if(e&&G[e.game]&&e.name&&/^\d{4}-\d\d-\d\d$/.test(e.start)&&(e.end==null||/^\d{4}-\d\d-\d\d$/.test(e.end)))map.set(e.id||`${e.game}:${e.name}:${e.start}`,e);events=dedupeDisplayEvents([...map.values()].map(e=>translatedEvent(e,labels))).map(calendarEvent);render()}render();load();loadVersions();loadCalendarHealth();if(typeof setInterval==='function')setInterval(loadCalendarHealth,15*60*1000);
 </script></body></html>

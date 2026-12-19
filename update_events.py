@@ -3,6 +3,7 @@
 import datetime as dt
 import hashlib
 import json
+import os
 import pathlib
 import re
 import urllib.request
@@ -209,6 +210,13 @@ def main():
             print(f'{url}: {added} valid events')
         except Exception as exc:
             print(f'WARNING: feed skipped ({feed}): {exc}')
+            if os.environ.get('CALENDAR_SOURCE_HEALTH') == '1':
+                from tools.calendar_source_health import GAMES, note_failure, state_path
+                game = feed.get('game') if isinstance(feed, dict) else None
+                if isinstance(game, str) and game in GAMES:
+                    note_failure(state_path(), game, 'calendar-feed')
+                else:
+                    raise
     output = sorted(merged.values(), key=lambda e: (e['start'], e['game'], e['name']))
     path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'{len(output)} total events; {len(feeds)} configured feeds')

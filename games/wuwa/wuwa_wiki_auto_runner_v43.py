@@ -186,6 +186,12 @@ def main():
             raw, source = fetch(version, cache, args.ttl_hours, args.fixture_dir, args.retries, args.pause)
             records, holds = v35.get_rows(raw, version)
             if holds:
+                if all(reason == v35.PENDING_DATE for _, reason in holds):
+                    phases = ','.join(dict.fromkeys(phase for phase, _ in holds))
+                    print('DEFER PENDING_DATES', version, 'PHASES='+phases, flush=True)
+                    # V40 imports a complete version at once. Leave this entire version
+                    # untouched and continue checking the other selected versions.
+                    continue
                 print('STOP PARSE_HOLD', version, holds[:3], 'NO_WRITES', flush=True)
                 return 4
             if not records:
