@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """V46: tolerate only verified rate-limited, no-write V44 aborts."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -33,7 +34,7 @@ def main():
         report = None
     if safe_rate_limit_abort(proc.returncode, report, log):
         print('::warning title=Wuwa Wiki HTTP 429::V44 stopped without writes; continuing other game updates. See wuwa-v44 report.', flush=True)
-        return 0
+        return proc.returncode if os.environ.get('CALENDAR_ISOLATED_SOURCE') == '1' else 0
     return proc.returncode
 
 if __name__ == '__main__':

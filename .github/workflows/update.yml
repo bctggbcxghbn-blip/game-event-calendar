@@ -27,6 +27,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Snapshot previously published calendar data
+        run: python -m tools.calendar_source_health init
+
       - name: Test Endfield unknown-end regression (offline)
         run: python -m unittest discover -s tests -p 'test_endfield_unknown_end.py' -v
 
@@ -84,10 +87,10 @@ jobs:
         run: python -m unittest discover -s games/wuwa -p 'test_wuwa_wiki_v45.py' -v
 
       - name: Import Wuwa automatically V23
-        run: python games/wuwa/wuwa_auto_runner_v23.py --apply
+        run: python -m tools.calendar_source_health run wuwa games/wuwa/wuwa_auto_runner_v23.py --apply
 
       - name: Import Wuwa gacha V29
-        run: python games/wuwa/wuwa_dynamic_gacha_import_v29.py --apply
+        run: python -m tools.calendar_source_health run wuwa games/wuwa/wuwa_dynamic_gacha_import_v29.py --apply
 
       - name: Restore Wuwa Wiki cache
         uses: actions/cache@v4
@@ -98,11 +101,11 @@ jobs:
             wuwa-wiki-${{ runner.os }}-
 
       - name: Import Wuwa Wiki auto V46
-        run: python games/wuwa/wuwa_wiki_runner_v46.py --apply
+        run: python -m tools.calendar_source_health run wuwa games/wuwa/wuwa_wiki_runner_v46.py --apply
 
 
       - name: Import Endfield Danqingdu V72
-        run: python games/endfield/import_v72.py --apply
+        run: python -m tools.calendar_source_health run endfield games/endfield/import_v72.py --apply
 
       - name: Test Endfield V74 audit (offline)
         run: python -m unittest discover -s tests -p 'test_endfield_v74.py' -v
@@ -394,40 +397,42 @@ jobs:
           if-no-files-found: error
 
       - name: Import ZZZ official events
-        run: python games/zzz/zzz_import.py --apply --clean-duplicates
+        run: python -m tools.calendar_source_health run zzz games/zzz/zzz_import.py --apply --clean-duplicates
 
       - name: Import ZZZ maintenance
-        run: python games/zzz/zzz_maintenance_import.py --apply
+        run: python -m tools.calendar_source_health run zzz games/zzz/zzz_maintenance_import.py --apply
 
       - name: Import ZZZ challenges
-        run: python games/zzz/zzz_challenge_import.py --apply
+        run: python -m tools.calendar_source_health run zzz games/zzz/zzz_challenge_import.py --apply
 
       - name: Import Genshin maintenance
-        run: python games/genshin/genshin_all_import.py --apply
+        run: python -m tools.calendar_source_health run genshin games/genshin/genshin_all_import.py --apply
 
       - name: Import Genshin events and wishes
-        run: python games/genshin/genshin_extra_import.py --apply
+        run: python -m tools.calendar_source_health run genshin games/genshin/genshin_extra_import.py --apply
 
       - name: Update events
+        env:
+          CALENDAR_SOURCE_HEALTH: "1"
         run: python update_events.py
 
       - name: Test Arknights Japanese Wiki importer (offline)
         run: python -m unittest discover -s tests -p 'test_arknights_wiki_v1.py' -v
 
       - name: Import Arknights events from Japanese Wiki
-        run: python games/arknights/arknights_wiki_v1.py --apply
+        run: python -m tools.calendar_source_health run arknights games/arknights/arknights_wiki_v1.py --apply
 
       - name: Test NTE official update V60 (offline)
         run: python -m unittest discover -s tests -p 'test_nte_v60_official.py' -v
 
       - name: Import latest NTE official update V60
-        run: python games/nte/nte_official_v60.py --apply
+        run: python -m tools.calendar_source_health run nte games/nte/nte_official_v60.py --apply
 
       - name: Import Japanese HSR Wiki
-        run: python games/hsr/wiki_hsr_import.py
+        run: python -m tools.calendar_source_health run hsr games/hsr/wiki_hsr_import.py
 
       - name: Import HSR Gacha
-        run: python games/hsr/wiki_hsr_gacha.py
+        run: python -m tools.calendar_source_health run hsr games/hsr/wiki_hsr_gacha.py
 
       - name: Apply reviewed HSR gacha times
         run: python games/hsr/hsr_official_gacha_apply.py --apply
@@ -442,10 +447,10 @@ jobs:
         run: python games/hsr/hsr_official_import.py
 
       - name: Import HSR maintenance
-        run: python games/hsr/hsr_maintenance_import.py
+        run: python -m tools.calendar_source_health run hsr games/hsr/hsr_maintenance_import.py
 
       - name: Auto-import HSR maintenance
-        run: python games/hsr/hsr_maintenance_auto_import.py --apply
+        run: python -m tools.calendar_source_health run hsr games/hsr/hsr_maintenance_auto_import.py --apply
 
       - name: Final ZZZ duplicate cleanup
         run: python games/zzz/zzz_final_dedupe.py --apply
@@ -641,6 +646,12 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      - name: Resolve the reviewed Endfield version
+        run: python -m tools.update_versions --discover-endfield
+
+      - name: Keep last good data for paused game sources
+        run: python -m tools.calendar_source_health freeze
+
       - name: Audit calendar update quality V56 (read-only)
         run: python tests/calendar_update_audit_v56.py --strict
 
@@ -686,12 +697,9 @@ jobs:
 
       - name: Commit changes
         run: |
-          # Endfield named versions are merged only from the read-only audit;
-          # missing/ambiguous evidence leaves the existing JSON untouched.
-          python -m tools.update_versions --discover-endfield
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add events.json labels_ja.json versions_ja.json
+          git add events.json labels_ja.json versions_ja.json update_status.json
           if [ -f reviews/auto_labels_ja_evidence.json ]; then
             git add reviews/auto_labels_ja_evidence.json
           fi

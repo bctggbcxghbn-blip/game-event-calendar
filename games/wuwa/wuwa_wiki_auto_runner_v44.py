@@ -27,6 +27,11 @@ def parse_log(log, returncode):
         'next_probe': last(r'^NEXT_PROBE (.+)$', ''),
         'cache_hits': len(re.findall(r'^(?:INDEX_OK|READY) .*CACHE_HIT', log, re.MULTILINE)),
         'rate_limits': len(re.findall(r'^RATE_LIMIT HTTP_429', log, re.MULTILINE)),
+        'pending_dates': [
+            {'version': version, 'phases': phases.split(',')}
+            for version, phases in re.findall(
+                r'^DEFER PENDING_DATES (Ver\d+\.\d+) PHASES=([\d.前後,]+)$', log, re.MULTILINE)
+        ],
         'manual_holds': len(re.findall(r'^HOLD SHORT_NAME_REVIEW', log, re.MULTILINE)),
         'candidate_total': sum(map(int, re.findall(r'^SUMMARY: BEFORE=\d+ UNIQUE=\d+ CANDIDATE=(\d+)', log, re.MULTILINE))),
         'errors': [line for line in log.splitlines() if line.startswith(('STOP ', 'ERROR '))][:20],
@@ -54,6 +59,10 @@ def markdown(result):
              f"| 優先バージョン | {result['latest_priority'] or '不明'} |", '']
     if result['errors']:
         lines.extend(['### エラー', ''] + ['- '+e for e in result['errors']])
+    if result['pending_dates']:
+        lines.extend(['', '### 日程未確定のため取り込み保留', ''])
+        lines.extend(f"- {row['version']}: {', '.join(row['phases'])}"
+                     for row in result['pending_dates'])
     if result['manual_holds']:
         lines.extend(['', '確認待ちの名前が残っています。自動登録はしません。'])
     return '\n'.join(lines) + '\n'
@@ -80,6 +89,9 @@ def main():
     print(log, end='' if log.endswith('\n') else '\n', flush=True)
     report = parse_log(log, rc)
     (report_dir/'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    if report['pending_dates']:
+        versions = ', '.join(row['version'] for row in report['pending_dates'])
+        print(f'::warning title=Wuwa Wiki pending dates::Import skipped for {versions}; no dates inferred.', flush=True)
     md = markdown(report)
     (report_dir/'summary.md').write_text(md, encoding='utf-8')
     summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
