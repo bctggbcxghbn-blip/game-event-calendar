@@ -33,15 +33,22 @@
     "region": "JP"
   },
   "zzz": {
-    "version": null,
-    "release_name": null,
+    "version": "3.4",
+    "release_name": "ついには長き、日の終わり",
     "version_kind": "numeric",
-    "status": "unverified",
-    "official_url": null,
-    "checked_at": null,
-    "effective_from": null,
-    "expires_at": null,
-    "region": "JP"
+    "status": "official",
+    "official_url": "https://zenless.hoyoverse.com/ja-jp/news/167562",
+    "checked_at": "2026-12-20T11:47:48.849185+09:00",
+    "effective_from": "2026-12-20T11:47:48.849185+09:00",
+    "expires_at": "2027-01-13T07:00:00+09:00",
+    "region": "JP",
+    "availability_confirmed_at": "2026-12-20T11:47:48.849185+09:00",
+    "playable_from": null,
+    "evidence_kind": "explicit_official_available",
+    "evidence_urls": [
+      "https://zenless.hoyoverse.com/ja-jp/news/167562",
+      "https://store.steampowered.com/news/app/4162040/view/667252863011917055?l=japanese"
+    ]
   },
   "nte": {
     "version": null,
@@ -71,7 +78,7 @@
     "version_kind": "named_reference",
     "status": "released_candidate",
     "official_url": "https://endfield.gryphline.com/ja-jp/news/7011",
-    "checked_at": "2026-12-12T12:56:03.421206+00:00",
+    "checked_at": "2026-12-20T02:47:52.381411+00:00",
     "effective_from": null,
     "expires_at": null,
     "region": "JP",
@@ -87,6 +94,6 @@
       "https://endfield.gryphline.com/ja-jp/news/9569"
     ],
     "reference_source": "https://bannerhistory.app/ja/endfield-pickup-formula",
-    "reference_checked_at": "2026-12-12T12:56:39.501794+00:00"
+    "reference_checked_at": "2026-12-20T02:48:23.505632+00:00"
   }
 }

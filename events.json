@@ -1523,28 +1523,6 @@
     "url": "https://www.hoyolab.com/article/47375930"
   },
   {
-    "id": "wiki-hsr-gacha-8aa7fa52c7bfb56f0918",
-    "game": "hsr",
-    "name": "きらびやかな世界",
-    "start": "2026-11-11",
-    "end": "2026-12-02",
-    "kind": "武器・装備ガチャ",
-    "url": "https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D",
-    "source_status": "日本語Wiki・ガチャ日付と記載時刻確認済み",
-    "end_time": "12:59"
-  },
-  {
-    "id": "wiki-hsr-gacha-bc50939068dd9b96e152",
-    "game": "hsr",
-    "name": "はじめの「アッハ」が響く時",
-    "start": "2026-11-11",
-    "end": "2026-12-02",
-    "kind": "武器・装備ガチャ",
-    "url": "https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D",
-    "source_status": "日本語Wiki・ガチャ日付と記載時刻確認済み",
-    "end_time": "12:59"
-  },
-  {
     "id": "activity-10ae36b6121d4fb4d375",
     "game": "hsr",
     "name": "スターピースフェスティバル：スターへの道",
@@ -1575,50 +1553,6 @@
     "original_name": "Relic Recon"
   },
   {
-    "id": "wiki-hsr-gacha-46f971802e698c5771eb",
-    "game": "hsr",
-    "name": "彼女が視ると決めた時",
-    "start": "2026-11-11",
-    "end": "2026-12-02",
-    "kind": "武器・装備ガチャ",
-    "url": "https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D",
-    "source_status": "日本語Wiki・ガチャ日付と記載時刻確認済み",
-    "end_time": "12:59"
-  },
-  {
-    "id": "wiki-hsr-gacha-f98cf088e91be3bcf98d",
-    "game": "hsr",
-    "name": "星神アッハ",
-    "start": "2026-11-11",
-    "end": "2026-12-02",
-    "kind": "新キャラ",
-    "url": "https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D",
-    "source_status": "日本語Wiki・ガチャ日付と記載時刻確認済み",
-    "end_time": "12:59"
-  },
-  {
-    "id": "wiki-hsr-gacha-5b2944a159b6ab505ab3",
-    "game": "hsr",
-    "name": "火花",
-    "start": "2026-11-11",
-    "end": "2026-12-02",
-    "kind": "復刻キャラ",
-    "url": "https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D",
-    "source_status": "日本語Wiki・ガチャ日付と記載時刻確認済み",
-    "end_time": "12:59"
-  },
-  {
-    "id": "wiki-hsr-gacha-65f9b8c60d4b2b820c11",
-    "game": "hsr",
-    "name": "爻光",
-    "start": "2026-11-11",
-    "end": "2026-12-02",
-    "kind": "復刻キャラ",
-    "url": "https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D",
-    "source_status": "日本語Wiki・ガチャ日付と記載時刻確認済み",
-    "end_time": "12:59"
-  },
-  {
     "id": "activity-4c6c36824fdf1fb4e84f",
     "game": "hsr",
     "name": "異相の仲裁",
@@ -1627,28 +1561,6 @@
     "kind": "チャレンジ",
     "source_status": "外部API・要確認",
     "original_name": "Anomaly Arbitration: Hidden Stage"
-  },
-  {
-    "id": "wiki-hsr-gacha-f6e9a030a6d1168d3763",
-    "game": "hsr",
-    "name": "銀河シティへようこそ",
-    "start": "2026-11-11",
-    "end": "2026-12-02",
-    "kind": "武器・装備ガチャ",
-    "url": "https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D",
-    "source_status": "日本語Wiki・ガチャ日付と記載時刻確認済み",
-    "end_time": "12:59"
-  },
-  {
-    "id": "wiki-hsr-gacha-ddbb9322816ec551141f",
-    "game": "hsr",
-    "name": "銀狼LV.999",
-    "start": "2026-11-11",
-    "end": "2026-12-02",
-    "kind": "復刻キャラ",
-    "url": "https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D",
-    "source_status": "日本語Wiki・ガチャ日付と記載時刻確認済み",
-    "end_time": "12:59"
   },
   {
     "id": "nte-official-v1-5-7Daysボ-ナス",
@@ -1937,11 +1849,18 @@
   {
     "id": "activity-574d2393530d98314676",
     "game": "hsr",
-    "name": "Apocalyptic Shadow: Navigator's Netherveil",
+    "name": "末日の幻影",
     "start": "2026-11-16",
     "end": "2026-12-28",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "kind": "チャレンジ",
+    "source_status": "HoYoLAB公式認証投稿・Asiaサーバー時刻をJST換算",
+    "start_time": "05:00",
+    "end_time": "04:59",
+    "time_zone": "Asia/Tokyo",
+    "official_url": "https://www.hoyolab.com/article/47394097?lang=ja-jp",
+    "url": "https://www.hoyolab.com/article/47394097?lang=ja-jp",
+    "time_source_url": "https://www.hoyolab.com/article/47394097?lang=ja-jp",
+    "original_name": "Apocalyptic Shadow: Navigator's Netherveil"
   },
   {
     "id": "nte-official-v1-5-ピクセルオ-バ-フロ",
@@ -2247,8 +2166,23 @@
     "start": "2026-11-30",
     "end": "2027-01-11",
     "kind": "チャレンジ",
-    "source_status": "外部API・要確認",
-    "original_name": "Pure Fiction: Fiction Made Truth"
+    "source_status": "HoYoLAB公式認証投稿・Asiaサーバー時刻をJST換算",
+    "original_name": "Pure Fiction: Fiction Made Truth",
+    "start_time": "05:00",
+    "end_time": "04:59",
+    "time_zone": "Asia/Tokyo",
+    "official_url": "https://www.hoyolab.com/article/47394097?lang=ja-jp",
+    "url": "https://www.hoyolab.com/article/47394097?lang=ja-jp",
+    "time_source_url": "https://www.hoyolab.com/article/47394097?lang=ja-jp"
+  },
+  {
+    "id": "activity-d3f63c29183dc408922b",
+    "game": "genshin",
+    "name": "Imaginarium Theater: Pyro / Hydro / Geo",
+    "start": "2026-12-01",
+    "end": "2027-01-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
   },
   {
     "id": "wiki-hsr-gacha-cff3b35f1538478133f5",
@@ -2628,8 +2562,14 @@
     "start": "2026-12-14",
     "end": "2027-01-25",
     "kind": "チャレンジ",
-    "source_status": "外部API・要確認",
-    "original_name": "Memory of Chaos: Echo of Darkness"
+    "source_status": "HoYoLAB公式認証投稿・Asiaサーバー時刻をJST換算",
+    "original_name": "Memory of Chaos: Echo of Darkness",
+    "start_time": "05:00",
+    "end_time": "04:59",
+    "time_zone": "Asia/Tokyo",
+    "official_url": "https://www.hoyolab.com/article/47394097?lang=ja-jp",
+    "url": "https://www.hoyolab.com/article/47394097?lang=ja-jp",
+    "time_source_url": "https://www.hoyolab.com/article/47394097?lang=ja-jp"
   },
   {
     "id": "activity-8130bd74cd985e119f26",
@@ -2663,6 +2603,64 @@
     "original_name": "Advanced Bounty: Area Patrol"
   },
   {
+    "id": "activity-af455dbfaadff06e8c56",
+    "game": "genshin",
+    "name": "\"Bequeathed Bounty\"",
+    "start": "2026-12-16",
+    "end": "2027-01-25",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-03e913f7bb813776bce6",
+    "game": "genshin",
+    "name": "\"Genius Invokation TCG\" The Forge Realm's Temper: Game of Wits",
+    "start": "2026-12-16",
+    "end": "2027-01-26",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-69cb252801afab016fe3",
+    "game": "genshin",
+    "name": "Archon Quest \"The World She Loves\" Limited-Time Rewards",
+    "start": "2026-12-16",
+    "end": "2027-01-26",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-1fe49ded60a08d695bfd",
+    "game": "genshin",
+    "name": "Spiral Abyss: Glistening Moon",
+    "start": "2026-12-16",
+    "end": "2027-01-16",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "genshin-extra-47811352-4209d088",
+    "game": "genshin",
+    "name": "The new limited-time web event \"Winter Nears Its End\" is now available",
+    "start": "2026-12-16",
+    "end": "2026-12-30",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（地域別時刻は未確定）",
+    "official_url": "https://www.hoyolab.com/article/47811352",
+    "url": "https://www.hoyolab.com/article/47811352"
+  },
+  {
+    "id": "genshin-extra-47808675-69ada329",
+    "game": "genshin",
+    "name": "Version 7.3 Share HoYoverse Top-Up Center Event: Win Primogems, Phase 1",
+    "start": "2026-12-16",
+    "end": "2027-01-05",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（地域別時刻は未確定）",
+    "official_url": "https://www.hoyolab.com/article/47808675",
+    "url": "https://www.hoyolab.com/article/47808675"
+  },
+  {
     "id": "activity-3f67e6335b3a7217f2d4",
     "game": "zzz",
     "name": "Unbelievable Heart!",
@@ -2670,6 +2668,17 @@
     "end": "2027-01-04",
     "kind": "イベント",
     "source_status": "外部API・要確認"
+  },
+  {
+    "id": "genshin-extra-47811355-85851730",
+    "game": "genshin",
+    "name": "\"A Study in Divergence\" Event: Difference Check Challenge",
+    "start": "2026-12-18",
+    "end": "2026-12-28",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（地域別時刻は未確定）",
+    "official_url": "https://www.hoyolab.com/article/47811355",
+    "url": "https://www.hoyolab.com/article/47811355"
   },
   {
     "id": "zzz-predicted-deadly-20261218",
@@ -2724,6 +2733,24 @@
     "kind": "チャレンジ",
     "source_status": "予測（14日周期から算出・公式個別日程未確認）",
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
+  },
+  {
+    "id": "activity-0fdde1188ecb900dd4be",
+    "game": "genshin",
+    "name": "Songs of the Wind and Flowers",
+    "start": "2026-12-31",
+    "end": "2027-01-18",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-f216e1fccdc045a34565",
+    "game": "genshin",
+    "name": "Imaginarium Theater: Electro / Cryo / Anemo",
+    "start": "2027-01-01",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
   },
   {
     "id": "activity-465c36a34bc5a2499b00",
@@ -2791,5 +2818,14 @@
     "kind": "チャレンジ",
     "source_status": "予測（14日周期から算出・公式個別日程未確認）",
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
+  },
+  {
+    "id": "activity-33298000d0a7e78bce26",
+    "game": "genshin",
+    "name": "Spiral Abyss: Crowning Moon",
+    "start": "2027-01-16",
+    "end": "2027-02-16",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
   }
 ]

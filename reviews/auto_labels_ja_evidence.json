@@ -18,6 +18,24 @@
           "evidence_file": "reviews/v53_verified_translations.csv"
         }
       ]
+    },
+    {
+      "game": "hsr",
+      "english_name": "Apocalyptic Shadow: Navigator's Netherveil",
+      "japanese_name": "末日の幻影",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "hsr",
+          "english_name": "Apocalyptic Shadow: Navigator's Netherveil",
+          "japanese_name": "末日の幻影",
+          "source_url": "https://www.hoyolab.com/article/47394097?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-20",
+          "evidence_event_id": "activity-574d2393530d98314676",
+          "evidence_kind": "source_record_pair"
+        }
+      ]
     }
   ]
 }
