@@ -11,7 +11,9 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 NEWS = 'https://nte.perfectworld.com/jp/article/news/gamenews/index.html'
-ARTICLE = re.compile(r'/jp/article/news/gamenews/[0-9]{8}/[0-9]+[.]html')
+BROADCAST = 'https://nte.perfectworld.com/jp/article/news/gamebroad/index.html'
+ARTICLE = re.compile(r'/jp/article/news/(?:gamenews|gamebroad)/[0-9]{8}/[0-9]+[.]html')
+PRELOAD = re.compile(r'Ver[.]([0-9]+(?:[.][0-9]+)+) PC版事前ダウンロード開始')
 JST = dt.timezone(dt.timedelta(hours=9))
 TITLE = re.compile(r'Ver[.]([0-9]+(?:[.][0-9]+)+)\s*「([^」]{1,100})」\s*アップデートのお知らせ')
 WINDOW = re.compile(
@@ -29,7 +31,7 @@ def official(url):
     actual = urlsplit(url)
     return (actual.scheme == 'https' and actual.netloc == 'nte.perfectworld.com'
             and not actual.query and not actual.fragment
-            and (url == NEWS or ARTICLE.fullmatch(actual.path) is not None))
+            and (url in (NEWS, BROADCAST) or ARTICLE.fullmatch(actual.path) is not None))
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -51,8 +53,9 @@ def fetch(url):
 
 
 class NewsParser(HTMLParser):
-    def __init__(self):
+    def __init__(self, listing_url=NEWS):
         super().__init__()
+        self.listing_url = listing_url
         self.url = None
         self.in_title = False
         self.parts = []
@@ -62,8 +65,9 @@ class NewsParser(HTMLParser):
         attrs = dict(attrs)
         if tag == 'a':
             try:
-                candidate = urljoin(NEWS, attrs.get('href') or '')
-                self.url = candidate if candidate != NEWS and official(candidate) else None
+                candidate = urljoin(self.listing_url, attrs.get('href') or '')
+                self.url = candidate if (candidate != self.listing_url and official(candidate)
+                                         and candidate.startswith(self.listing_url.rsplit('/',1)[0]+'/')) else None
             except ValueError:
                 self.url = None
         elif self.url and tag == 'h2' and 'title' in (attrs.get('class') or '').split():
@@ -122,7 +126,7 @@ class PatchParser(HTMLParser):
 
 
 def patch_details(html, listing_title, url):
-    if not official(url) or url == NEWS:
+    if not official(url) or '/gamenews/' not in url or url == NEWS:
         raise ValueError('nonofficial NTE article')
     parser = PatchParser()
     parser.feed(html)
@@ -149,11 +153,53 @@ def patch_details(html, listing_title, url):
         'version': version, 'release_name': release_name, 'official_url': url,
         'region': 'JP', 'announced_release_date': when.isoformat(),
         'effective_from': None, 'evidence_kind': 'jp_patch_notes_after_maintenance',
+        'scheduled_maintenance_start': dt.datetime.combine(when, dt.time(start_h, start_m), JST).isoformat(),
+        'scheduled_maintenance_end': dt.datetime.combine(when, dt.time(end_h, end_m), JST).isoformat(),
     }
 
 
-def discover(*, now=None, get=fetch):
+def preload_details(source, listing_title, url):
+    if not official(url) or '/gamebroad/' not in url or url == BROADCAST:
+        raise ValueError('nonofficial NTE predownload article')
+    parser = PatchParser(); parser.feed(source)
+    title = clean(''.join(parser.title))
+    match = PRELOAD.fullmatch(title)
+    if not parser.lang_ja or title != listing_title or not match:
+        raise ValueError('NTE predownload identity mismatch')
+    version = match[1]
+    body = clean(''.join(parser.body))
+    name = re.search(r'Ver[.]' + re.escape(version) + r'「([^」]+)」のPC版事前ダウンロード', body)
+    windows = set(re.compile(WINDOW.pattern.replace('メンテナンス時間','アップデートメンテナンス日時')).findall(body))
+    if not name or len(windows) != 1:
+        raise ValueError('NTE predownload maintenance scope unverified')
+    year, month, day, sh, sm, eh, em = map(int, windows.pop())
+    start = dt.datetime(year, month, day, sh, sm, tzinfo=JST)
+    end = dt.datetime(year, month, day, eh, em, tzinfo=JST)
+    if end <= start:
+        raise ValueError('invalid NTE predownload maintenance interval')
+    return dict(version=version, release_name=name[1], region='JP', official_url=url,
+                announced_release_date=start.date().isoformat(),
+                scheduled_maintenance_start=start.isoformat(), scheduled_maintenance_end=end.isoformat(),
+                effective_from=None, evidence_kind='nte_official_predownload_schedule')
+
+
+def latest_preload(get):
+    listing = NewsParser(BROADCAST); listing.feed(get(BROADCAST))
+    rows = list(dict.fromkeys((url,title) for url,title in listing.rows if PRELOAD.fullmatch(title)))
+    if not rows:
+        return None
+    if len(rows)>8:
+        raise ValueError('unexpected NTE predownload article count')
+    items = [preload_details(get(url), title, url) for url,title in rows]
+    newest = max(items,key=lambda item:tuple(map(int,item['version'].split('.'))))
+    if sum(item['version']==newest['version'] for item in items)!=1:
+        raise ValueError('conflicting NTE predownload articles')
+    return newest
+
+def discover(*, now=None, get=fetch, get_broadcast=None):
     now = (now or dt.datetime.now(JST)).astimezone(JST)
+    if get_broadcast is None and get is fetch:
+        get_broadcast = fetch
     result = {
         'game': 'nte', 'status': 'unverified', 'checked_at': now.isoformat(),
         'read_only': True, 'changed': False, 'listing_url': NEWS,
@@ -189,8 +235,21 @@ def discover(*, now=None, get=fetch):
             result['status'] = 'current_estimate'
         elif pending and not released:
             result['status'] = 'preview'
+        preload = latest_preload(get_broadcast) if get_broadcast is not None else None
+        if preload:
+            key = tuple(map(int, preload['version'].split('.')))
+            if key in versions:
+                if any(preload[field] != versions[key][field] for field in ('release_name','announced_release_date','scheduled_maintenance_start','scheduled_maintenance_end')):
+                    raise ValueError('NTE predownload and patch dates conflict')
+            elif key > ordered[-1][0]:
+                if preload['announced_release_date'] <= ordered[-1][1]['announced_release_date']:
+                    raise ValueError('NTE predownload version date conflict')
+                result['next'] = dict(preload, status='preview')
+                if preload['announced_release_date'] <= now.date().isoformat():
+                    result.update(status='unverified',candidate=None)
+
     except (OSError, ValueError) as exc:
-        result['errors'].append(str(exc))
+        result.update(status='unverified', candidate=None, next=None, errors=[str(exc)])
     return result
 
 

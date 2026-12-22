@@ -115,12 +115,30 @@ function validVersion(row){
   const now=Date.now(),checked=Date.parse(row.checked_at),from=row.effective_from==null?0:Date.parse(row.effective_from),expires=row.expires_at==null?Infinity:Date.parse(row.expires_at);
   return checked<=now&&from<=now&&now<expires&&(!row.region||row.region==='JP');
 }
+function validDiscoveredVersion(row){
+  if(!row||row.region!=='JP'||row.version_kind!=='numeric'||!['current_estimate','availability_unconfirmed'].includes(row.status)||typeof row.version!=='string'||!/^\d{1,3}(?:\.\d{1,3}){1,3}$/.test(row.version)||row.effective_from!==null)return false;
+  if(typeof row.official_url!=='string'||!/^https:\/\//.test(row.official_url)||typeof row.checked_at!=='string'||!Number.isFinite(Date.parse(row.checked_at))||Date.parse(row.checked_at)>Date.now())return false;
+  if(typeof row.announced_release_date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(row.announced_release_date)||!(Date.parse(row.announced_release_date+'T00:00:00+09:00')<=Date.now()))return false;
+  return true;
+}
+function newerVersion(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false}
+function displayedVersion(row){
+  const confirmed=validVersion(row);
+  const estimate=row?.discovered_version;
+  if(validDiscoveredVersion(estimate)&&(!confirmed||(row.version_kind==='numeric'&&newerVersion(estimate.version,row.version))))return estimate;
+  return confirmed?row:null;
+}
 function versionLabel(row){
-  if(!validVersion(row)||row.status==='historical_candidate')return 'Ver.未確認';
+  row=displayedVersion(row);
+  if(!row||row.status==='historical_candidate')return 'Ver.未確認';
+  if(validDiscoveredVersion(row)){
+    const stale=Date.now()-Date.parse(row.checked_at)>3*86400000;
+    return 'Ver.'+row.version+(stale?'（前回取得・更新停止中）':row.status==='availability_unconfirmed'?'（開始確認待ち）':'（推定）');
+  }
   if(row.version_kind==='named')return row.release_name+(row.status==='scheduled'?'（公開予定）':'（公開告知・適用未確認）');
   return 'Ver.'+row.version;
 }
-function versionTitle(row){if(!validVersion(row))return 'バージョン未確認';const state=row.status==='scheduled'?'公開予定':row.status==='released_candidate'?'公開告知・適用未確認':'公式確認済み';const name=row.release_name?`固有名: ${row.release_name}`:'';const source=row.reference_source?`参考情報源: ${row.reference_source}`:'';return [`Ver.${row.version}`,name,row.announced_release_date?`公開日: ${row.announced_release_date}`:'',`状態: ${state}`,source].filter(Boolean).join(' | ')}
+function versionTitle(row){row=displayedVersion(row);if(!row)return 'バージョン未確認';const state=validDiscoveredVersion(row)?(Date.now()-Date.parse(row.checked_at)>3*86400000?'前回取得・更新停止中':row.status==='availability_unconfirmed'?'開始確認待ち':'公式告知から推定・実際の適用未確認'):row.status==='scheduled'?'公開予定':row.status==='released_candidate'?'公開告知・適用未確認':'公式確認済み';const name=row.release_name?`固有名: ${row.release_name}`:'';const source=row.reference_source?`参考情報源: ${row.reference_source}`:'';return [`Ver.${row.version}`,name,row.announced_release_date?`公開日: ${row.announced_release_date}`:'',`状態: ${state}`,`公式情報源: ${row.official_url}`,source].filter(Boolean).join(' | ')}
 if(document.createElement&&document.head&&document.head.appendChild){const uiStyle=document.createElement('style');uiStyle.textContent='.stage2-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.stage2-actions button{font-size:11px;padding:5px 9px}.game-version{font-size:10px;color:var(--muted);margin-left:3px}.bar{border-width:3px;top:4px;height:27px;padding:1px 6px}.hidden-event{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.hidden-event small{display:block;color:var(--muted);font-size:10px}';document.head.appendChild(uiStyle)}
 const $=id=>document.getElementById(id),day=86400000,fmt=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d),parse=s=>new Date(s+'T12:00:00+09:00'),plus=(s,n)=>fmt(new Date(parse(s).getTime()+n*day)),diff=(a,b)=>Math.round((parse(a)-parse(b))/day),today=()=>fmt(new Date());
 let prefs={};try{prefs=JSON.parse(localStorage.getItem('timelinePrefs')||'{}')}catch{}let start=prefs.start||plus(today(),-3),days=prefs.days===31?31:14,enabledGames=new Set(prefs.games||Object.keys(G)),enabledTypes=new Set(prefs.types||Object.keys(T)),hiddenEvents=new Set(Array.isArray(prefs.hiddenEvents)?prefs.hiddenEvents:[]),light=!!prefs.light,events=[];
@@ -541,6 +559,6 @@ function dedupeDisplayEvents(items){
   }
   return order.map(k=>selected.get(k));
 }
-async function loadVersions(){try{const r=await fetch('./versions_ja.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('version fetch failed');const rows=await r.json();if(!rows||Array.isArray(rows)||typeof rows!=='object')throw Error('invalid version data');for(const key of Object.keys(G)){if(validVersion(rows[key])){VERSION[key]=rows[key].version||null;VERSION_META[key]=rows[key]}}}catch(e){console.warn('Version data unavailable',e)}render()}
+async function loadVersions(){try{const r=await fetch('./versions_ja.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('version fetch failed');const rows=await r.json();if(!rows||Array.isArray(rows)||typeof rows!=='object')throw Error('invalid version data');for(const key of Object.keys(G)){if(displayedVersion(rows[key])){VERSION[key]=validVersion(rows[key])?rows[key].version||null:null;VERSION_META[key]=rows[key]}}}catch(e){console.warn('Version data unavailable',e)}render()}
 async function load(){let data=[];let labels={};try{const r=await fetch('./labels_ja.json?t='+Date.now(),{cache:'no-store'});if(r.ok)labels=await r.json()}catch(e){console.warn('Japanese labels unavailable',e)}try{let r=await fetch('./events.json?t='+Date.now(),{cache:'no-store'});if(r.ok){let j=await r.json();if(Array.isArray(j))data=j}}catch(e){console.warn(e)}publishedEventRows=data;let saved=[];try{saved=JSON.parse(localStorage.getItem('sevenGameEvents')||localStorage.getItem('fourGameEvents')||'[]')}catch{}let map=new Map();for(let e of [...saved,...data])if(e&&G[e.game]&&e.name&&/^\d{4}-\d\d-\d\d$/.test(e.start)&&(e.end==null||/^\d{4}-\d\d-\d\d$/.test(e.end)))map.set(e.id||`${e.game}:${e.name}:${e.start}`,e);events=dedupeDisplayEvents([...map.values()].map(e=>translatedEvent(e,labels))).map(calendarEvent);render()}render();load();loadVersions();
 </script></body></html>

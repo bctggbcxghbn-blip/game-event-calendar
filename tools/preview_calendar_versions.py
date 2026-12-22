@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from tools import discover_genshin_version, discover_nte_version, discover_wuwa_version
+from tools import discover_genshin_version, discover_nte_version, discover_wuwa_version, discover_hsr_version
 from tools import discover_zzz_version, update_versions
 
 JST = dt.timezone(dt.timedelta(hours=9))
@@ -21,7 +21,7 @@ SOURCES = {
             'www.hoyolab.com': r'/article/[0-9]+'},
     'zzz': {'store.steampowered.com': r'/news/app/4162040/view/[0-9]+',
             'zenless.hoyoverse.com': r'/ja-jp/news/[0-9]+'},
-    'nte': {'nte.perfectworld.com': r'/jp/article/news/gamenews/[0-9]{8}/[0-9]+\.html'},
+    'nte': {'nte.perfectworld.com': r'/jp/article/news/(?:gamenews|gamebroad)/[0-9]{8}/[0-9]+\.html'},
 }
 
 
@@ -259,7 +259,7 @@ def discover_all(now):
     handlers = {
         'genshin': lambda: discover_genshin_version.discover(today, now.isoformat()),
         'wuwa': lambda: discover_wuwa_version.discover(now),
-        'hsr': lambda: update_versions.discover_hsr_dry_run(today=today, timeout=8),
+        'hsr': lambda: discover_hsr_version.discover(now),
         'zzz': lambda: discover_zzz_version.discover(now),
         'nte': lambda: discover_nte_version.discover(now=now),
     }
