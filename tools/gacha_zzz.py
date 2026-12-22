@@ -16,6 +16,8 @@ CHANNEL = '296'
 TITLE = re.compile(r'Ver\.(\d+\.\d+)期間限定チャンネル(?:（(?:前半|後半)）)?')
 DATE = r'(20\d{2}/\d{2}/\d{2} \d{2}:\d{2})\s*（JST）'
 WINDOW = re.compile(r'今期のエージェントおよび音動機の変調期間は「(?:Ver\.(\d+\.\d+)アップデート後|' + DATE + r')\s*[～〜~]\s*' + DATE + r'」となります。')
+PREVIEW_TITLE = re.compile(r'Ver\.(\d+\.\d+)「[^」]+」特典速報')
+PREVIEW_FEATURE = re.compile(r'(?:(20\d{2})年)?(\d{1,2})月(\d{1,2})日より、[^。]{0,120}コラボエージェント「([^」]+)」も?「期間限定変調」に追加されます。')
 FEATURE = re.compile(r'イベント期間中、限定S級(エージェント|音動機)「([^「」]+)」の変調受信確率が大幅にアップ[！!]')
 
 
@@ -143,6 +145,38 @@ def parse_notice(row, now, launch):
     return rows
 
 
+def preview_rows(row, now):
+    """An explicit start date is evidence for a marker, never an end date."""
+    title = PREVIEW_TITLE.fullmatch(row['sTitle'].strip())
+    if not title:
+        return []
+    day = published(row).date()
+    rows = []
+    for paragraph in paragraphs(row):
+        for year, month, date, name in PREVIEW_FEATURE.findall(paragraph):
+            possible = []
+            for y in ([int(year)] if year else [day.year,day.year+1]):
+                try:
+                    start = day.replace(year=y,month=int(month),day=int(date))
+                except ValueError:
+                    continue
+                if 0 <= (start-day).days <= 90:
+                    possible.append(start)
+            if len(possible)!=1 or not name.strip():
+                raise ValueError('ambiguous ZZZ preview start date')
+            start=possible[0]
+            # Once the announced date has passed, retain the existing marker
+            # without refreshing its review date until a detailed notice arrives.
+            if start < now.date():
+                continue
+            stable=hashlib.sha256(f'エージェント|{name}|{start}'.encode()).hexdigest()[:20]
+            rows.append(dict(id='official-gacha-zzz-'+stable,game='zzz',kind='ガチャ（新規・復刻未確認）',name=name,
+                             start=start.isoformat(),end=None,official_url=JP_ARTICLE+str(row['iInfoId']),
+                             source_status='公式開始日確認済み・終了日未定',start_confirmation_pending=True,
+                             end_note='個別の終了日時は未発表'))
+    return rows
+
+
 def collect(now, get_list=listing, get_detail=detail):
     if now.tzinfo is None:
         raise ValueError('Timezone-aware now required')
@@ -153,9 +187,10 @@ def collect(now, get_list=listing, get_detail=detail):
     if not candidates:
         raise ValueError('No recent ZZZ banner notices')
     launches={}
+    news=get_list('295')
     def launch(version):
         if version not in launches:
-            launches[version]=release_day(version,now,get_list,get_detail)
+            launches[version]=release_day(version,now,lambda ch: news if ch=='295' else get_list(ch),get_detail)
         return launches[version]
     result={}
     for row in candidates:
@@ -174,4 +209,15 @@ def collect(now, get_list=listing, get_detail=detail):
             if previous and previous!=e:
                 raise ValueError('Conflicting ZZZ rows')
             result[e['id']]=e
+    for row in records(news,'295'):
+        if not PREVIEW_TITLE.fullmatch(row.get('sTitle','').strip()) or not now.date()-timedelta(days=90)<=published(row).date()<=now.date():
+            continue
+        if not any(PREVIEW_FEATURE.search(p) for p in paragraphs(row)):
+            continue
+        verified=verify_detail(row,'295',get_detail(row['iInfoId']))
+        for marker in preview_rows(verified,now):
+            # Prefer the detailed period, even when the official preview had no end.
+            if any(r['name']==marker['name'] and r['start']==marker['start'] for r in result.values()):
+                continue
+            result[marker['id']]=marker
     return list(result.values())

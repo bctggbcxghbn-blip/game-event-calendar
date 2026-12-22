@@ -29,6 +29,11 @@ class OfficialGachaIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'conflicting official'):
             g.reconcile([old],[banner()])
 
+    def test_marker_refinement_and_no_downgrade(self):
+        marker=banner('zzz','カフカ','marker',start='2027-01-01',end=None)
+        full=banner('zzz','カフカ','detailed',start='2027-01-01',end='2027-01-21')
+        self.assertEqual(g.reconcile([marker],[full]),[full])
+        self.assertEqual(g.reconcile([full],[marker]),[full])
     def test_independent_failure_preserves_previous_and_updates_other_game(self):
         old=banner()
         new=banner('zzz','ロビン','zzz-1')

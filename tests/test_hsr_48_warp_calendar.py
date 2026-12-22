@@ -89,6 +89,35 @@ for(const change of [
 ])assert.equal(hsrWarpPreview([{...banner,...change}],before)[0].warps.length,4);
 ''')
 
+    def test_official_pending_period_enriches_preview_without_claiming_launch(self):
+        self.run_js(r'''
+const row={...banner,name:'ロビン・夏空の歌',start_time:undefined,start_confirmation_pending:true,
+  end:'2027-01-13',end_time:'12:59',source_status:'HoYoLAB公式認証投稿・Asiaサーバー時刻をJST換算'};
+const weapon={...row,name:'立ち上がり高らかな歌を'};
+let groups=hsrWarpPreview([row,weapon],before);
+assert.match(groups[1].label,/2026-12-23開始予定/);
+assert.match(hsrWarpPreviewMarkup(groups),/終了 2027-01-13 12:59 JST/);
+assert.equal(groups[1].state,'開催予定');
+assert.equal(hsrWarpPreview([row,weapon],releaseClock)[1].state,'開催予定'); // no maintenance evidence
+assert.equal(hsrWarpPreview([row,weapon,official],releaseClock)[1].state,'開催確認待ち');
+const launched={...row,start_confirmation_pending:false,start_release_verified:true,
+  start_evidence_url:'https://www.hoyolab.com/article/801?lang=ja-jp'};
+assert.equal(hsrWarpPreview([launched],releaseClock)[1].warps.length,1);
+''')
+
+    def test_nte_preview_never_invents_individual_period(self):
+        self.run_js(r'''
+const games=new Set(['nte']), types=new Set(['gacha']);
+const markup=nteBannerPreviewMarkup([],'2026-12-22',games,types);
+assert.match(markup,/ニーシャ/);assert.match(markup,/エリ/);
+assert.match(markup,/個別ガチャの開始・終了日時は未確認/);
+assert.doesNotMatch(markup,/開催中/);
+const row={game:'nte',name:'ニーシャ',kind:'新キャラ',start:'2026-12-23',end:'2027-01-13',official_url:'https://nte.perfectworld.com/jp/article/news/gamenews/20261223/265999.html'};
+assert.doesNotMatch(nteBannerPreviewMarkup([row],'2026-12-23',games,types),/ニーシャ/);
+assert.equal(nteBannerPreviewMarkup([],'2026-12-22',new Set(),types),'');
+assert.equal(nteBannerPreviewMarkup([],'2027-02-15',games,types),'');
+''')
+
     def test_filters_and_stale_preview(self):
         self.run_js(r'''
 Date.now=()=>before;

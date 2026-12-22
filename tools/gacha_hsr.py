@@ -13,12 +13,13 @@ API = 'https://bbs-api-os.hoyolab.com/community/post/wapi/'
 UID = '172534910'
 JST = dt.timezone(dt.timedelta(hours=9))
 ASIA = dt.timezone(dt.timedelta(hours=8))
+RELEASE_TITLE = re.compile(r'^Ver\.(\d+\.\d+)「[^」]+」アップデートについて$')
 TITLE = re.compile(r'^Ver\.(\d+\.\d+)\s*イベント跳躍・その([12])$')
 DATE = r'\d{4}/\d{2}/\d{2}'
 CLOCK = r'\d{1,2}:\d{2}'
 PERIOD = re.compile(
     rf'跳躍の開催期間は\s*({DATE})\s*(?:Ver\.(\d+\.\d+)\s*アップデート後|({CLOCK}))'
-    rf'\s*[～〜~]\s*({DATE})\s*({CLOCK})\s*[（(]サーバー時間[）)](?:まで)?となります。'
+    rf'\s*[～〜~]\s*({DATE})\s*({CLOCK})\s*[（(](サーバー時間|JST|日本時間)[）)](?:まで)?(?:となります|です)。'
 )
 NAMES = re.compile(r'限定★5(キャラクター|光円錐)\s*((?:「[^」]+」\s*)+)')
 JP = re.compile(r'[ぁ-んァ-ヶ一-龯]')
@@ -70,11 +71,11 @@ def verified(entry):
             and post.get('lang') == 'ja-jp')
 
 
-def clock(date, time):
-    return dt.datetime.strptime(date+' '+time, '%Y/%m/%d %H:%M').replace(tzinfo=ASIA).astimezone(JST)
+def clock(date, time, zone='サーバー時間'):
+    return dt.datetime.strptime(date+' '+time, '%Y/%m/%d %H:%M').replace(tzinfo=ASIA if zone=='サーバー時間' else JST).astimezone(JST)
 
 
-def parse(post, now):
+def parse(post, now, release_confirmed=False):
     title = TITLE.fullmatch(post['subject'])
     if not title or not str(post['post_id']).isdigit():
         raise ValueError('not the Japanese Event Warp notice')
@@ -84,25 +85,27 @@ def parse(post, now):
     body = ' '.join(''.join(intro.parts).split())
     rows = []
     cursor = 0
-    for period in PERIOD.finditer(body):
+    periods = list(PERIOD.finditer(body))
+    if len(periods) != body.count('跳躍の開催期間は'):
+        raise ValueError('unparsed or conflicting warp period')
+    for period in periods:
         group = body[cursor:period.start()]
         cursor = period.end()
         names = list(NAMES.finditer(group))
         if not names or len(names) != len(re.findall(r'限定★5(?:キャラクター|光円錐)',group)):
             raise ValueError('ambiguous ★5 warp names')
-        date, update, time, end_date, end_time = period.groups()
+        date, update, time, end_date, end_time, zone = period.groups()
         start_date = dt.datetime.strptime(date, '%Y/%m/%d').date()
         if update and update != version:
             raise ValueError('version date mismatch')
-        start = clock(date,time) if time else None
-        end = clock(end_date,end_time)
+        start = clock(date,time,zone) if time else None
+        end = clock(end_date,end_time,zone)
         start_day = start.date() if start else start_date
         if start_day > end.date() or (start and start >= end):
             raise ValueError('invalid warp period')
-        # An update-relative start is not a confirmed exact clock. On release day
-        # leave the planned entry in the preview rather than call it active.
-        if not start and start_day >= now.date():
-            continue
+        # Keep official future dates, but never treat an estimated update time
+        # as proof of launch. The independent release bulletin is checked below.
+        pending = not start and (start_day > now.date() or not release_confirmed)
         if end.date() < now.date():
             continue
         for match in names:
@@ -112,7 +115,8 @@ def parse(post, now):
                 if len(name)>100 or not JP.search(name):
                     raise ValueError('invalid Japanese warp name')
                 row_end = end
-                status = 'HoYoLAB公式認証投稿・Asiaサーバー時刻をJST換算'
+                status = ('HoYoLAB公式認証投稿・Asiaサーバー時刻をJST換算' if zone=='サーバー時間'
+                          else 'HoYoLAB公式認証投稿・JST確認済み')
                 if version == '4.7' and str(post['post_id']) == '47618004' and name in PHASE2_47 and end.isoformat() == '2026-12-22T16:00:00+09:00':
                     # The publisher separately specifies the inclusive final minute.
                     row_end = end - dt.timedelta(minutes=1)
@@ -127,7 +131,9 @@ def parse(post, now):
                 if start:
                     row['start_time'] = start.strftime('%H:%M')
                 else:
-                    row['start_label'] = 'アップデート後'
+                    row['start_label'] = 'アップデート後（時刻未定）'
+                    if pending:
+                        row['start_confirmation_pending'] = True
                 if row_end != end:
                     row['evidence_urls'] = [PUBLISHER_47]
                 rows.append(row)
@@ -139,22 +145,41 @@ def parse(post, now):
 def collect(now):
     now = now.astimezone(JST)
     data = fetch('getNewsList',gids=6,type=1,page_size=50)
-    entries = [e for e in data.get('list',[]) if verified(e) and TITLE.fullmatch(e['post'].get('subject',''))]
+    published = [e for e in data.get('list',[]) if verified(e) and
+                 type(e['post'].get('created_at')) is int and e['post']['created_at'] <= now.timestamp()]
+    entries = [e for e in published if TITLE.fullmatch(e['post'].get('subject',''))]
     if not entries:
         raise ValueError('no verified Japanese Event Warp notices')
-    # Descending feed order, keep latest official notice for repeat-banner
-    # groups (the exact April/December dates remain tied to each notice).
+    # Keep both the latest and preceding version: a new preview must not hide
+    # banners that are still running in the previous version.
     rows = {}
     versions = list(dict.fromkeys(TITLE.fullmatch(e['post']['subject']).group(1) for e in entries))
+    versions = sorted(versions, key=lambda v: tuple(map(int,v.split('.'))), reverse=True)[:2]
+    releases = {}
+    for entry in published:
+        post = entry['post']
+        match = RELEASE_TITLE.fullmatch(post.get('subject',''))
+        if not match or match[1] not in versions:
+            continue
+        detail = fetch('getPostFull',post_id=post['post_id']).get('post',{})
+        if not verified(detail) or any(detail['post'].get(k)!=post.get(k) for k in ('post_id','subject','created_at')):
+            raise ValueError('official release detail mismatch')
+        intro = Intro(); intro.feed(detail['post']['content'])
+        if re.search(r'Ver\.'+re.escape(match[1])+r'「[^」]+」へようこそ[！!]', ''.join(intro.parts)):
+            releases[match[1]] = 'https://www.hoyolab.com/article/'+str(post['post_id'])+'?lang=ja-jp'
     for entry in entries:
-        if TITLE.fullmatch(entry['post']['subject']).group(1) != versions[0]:
+        version = TITLE.fullmatch(entry['post']['subject']).group(1)
+        if version not in versions:
             continue
         listed = entry['post']
         detail = fetch('getPostFull', post_id=listed['post_id']).get('post',{})
         if (not verified(detail) or detail['post'].get('post_id') != listed['post_id']
                 or detail['post'].get('subject') != listed['subject']):
             raise ValueError('official Warp detail mismatch')
-        for row in parse(detail['post'],now):
+        for row in parse(detail['post'],now,version in releases):
+            if version in releases and 'start_time' not in row and not row.get('start_confirmation_pending'):
+                row['start_release_verified'] = True
+                row['start_evidence_url'] = releases[version]
             old = rows.get(row['id'])
             if old is not None:
                 if any(old.get(k)!=row.get(k) for k in ('start','end','start_time','end_time')):

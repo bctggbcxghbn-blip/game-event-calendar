@@ -111,11 +111,16 @@ def reconcile(events, rows):
         if exact and any(e.get('game') != row['game'] for e in exact):
             raise ValueError('candidate ID collides with another game')
         candidates = [e for e in result if e.get('id') == row['id'] or matches(e,row)]
+        # A later detailed period supersedes an earlier start-only preview.
+        # Never downgrade already verified end dates to a start-only marker.
+        if row.get('end') is None and any(official_origin(old) and old.get('end') and old['start']==row['start'] for old in candidates):
+            continue
         # Do not silently override a separately verified official banner of the
         # same name but differing period. Wiki/feed rows can be corrected.
         for old in candidates:
             if (old.get('id') != row['id'] and official_origin(old)
-                    and (old['start'],old.get('end')) != (row['start'],row.get('end'))):
+                    and (old['start'],old.get('end')) != (row['start'],row.get('end'))
+                    and not (old.get('end') is None and old['start']==row['start'] and row.get('end') is not None)):
                 raise ValueError('conflicting official periods for '+row['name'])
         replacement = dict(row)
         # Keep an already verified clock only when its date agrees AND its source
