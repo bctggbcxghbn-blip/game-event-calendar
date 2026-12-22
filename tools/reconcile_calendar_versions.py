@@ -1,4 +1,4 @@
-"""Discover five JP versions; apply only affirmative, unexpired official release evidence."""
+"""Discover JP versions, retaining confirmed records and separately labelled estimates."""
 import argparse
 import datetime as dt
 import json
@@ -47,14 +47,116 @@ def confirmed_version(game, outcome, now):
     }
 
 
+# Estimates are separate metadata, never substitutes for a confirmed record.
+# Only source-specific parsers with version-bound evidence may contribute.
+ESTIMATE_KINDS = {
+    'genshin': {'official_release_article_and_maintenance_date'},
+    'wuwa': {'wuwa_maintenance_and_launch_announcement'},
+    'hsr': {'hsr_official_release_and_maintenance'},
+    'nte': {'jp_patch_notes_after_maintenance'},
+}
+PENDING_KINDS = {
+    'wuwa': {'wuwa_maintenance_and_launch_announcement'},
+    'hsr': {'hsr_official_maintenance', 'hsr_official_release_and_maintenance'},
+    'nte': {'jp_patch_notes_after_maintenance', 'nte_official_predownload_schedule'},
+}
+
+
+def discovered_version(game, outcome, now):
+    if (not isinstance(outcome, dict) or outcome.get('game') != game or outcome.get('errors')
+            or outcome.get('read_only') is not True or outcome.get('changed') is not False):
+        return None
+    observed = preview.exact_jst(outcome.get('checked_at'))
+    if observed is None or not now - dt.timedelta(minutes=30) <= observed <= now:
+        return None
+    present = now.astimezone(preview.JST)
+    pending = outcome.get('status') in ('undetermined', 'unverified', 'preview', 'maintenance')
+    row = outcome.get('next') if pending else outcome.get('candidate')
+    if not pending and outcome.get('status') != 'current_estimate':
+        return None
+    if (not isinstance(row, dict) or row.get('game', game) != game or row.get('region') != 'JP'
+            or not preview.key(row.get('version')) or row.get('effective_from') is not None):
+        return None
+    kind = row.get('evidence_kind')
+    if kind not in (PENDING_KINDS if pending else ESTIMATE_KINDS).get(game, set()):
+        return None
+    source = preview.official_source(game, row)
+    if not source:
+        return None
+    day = preview.calendar_date(row.get('release_date') or row.get('announced_release_date'))
+    start = preview.exact_jst(row.get('scheduled_maintenance_start'))
+    end = preview.exact_jst(row.get('scheduled_maintenance_end'))
+    extra = None
+    if game == 'wuwa':
+        extra = preview.official_source(game, {'official_url': row.get('launch_evidence_url')})
+        if not extra or extra == source or start is None or end is None or not dt.timedelta(0) < end-start <= dt.timedelta(days=1):
+            return None
+        day = end.date()
+    if game == 'hsr':
+        if start is None or day != start.date():
+            return None
+        if kind == 'hsr_official_release_and_maintenance':
+            extra = preview.official_source(game, {'official_url': row.get('maintenance_evidence_url')})
+            if not extra or extra == source:
+                return None
+    if game == 'nte' and (start is None or end is None or day != end.date()
+                         or not dt.timedelta(0) < end-start <= dt.timedelta(days=1)):
+        return None
+    if day is None or day > present.date():
+        return None
+    if pending:
+        # Never publish tomorrow's forecast as the current version. A notice
+        # on its release day can only be shown as awaiting confirmation.
+        if start is None or start > present:
+            return None
+    elif day >= present.date():
+        return None
+    return dict(version=row['version'], release_name=row.get('release_name'),
+                version_kind='numeric', status='availability_unconfirmed' if pending else 'current_estimate',
+                official_url=source, region='JP', checked_at=observed.isoformat(),
+                effective_from=None, announced_release_date=day.isoformat(),
+                evidence_kind=kind, evidence_urls=[source] + ([extra] if extra else []))
+
+
+def hint_label(row, now):
+    label = 'Ver.' + row['version']
+    checked = preview.exact_jst(row.get('checked_at'))
+    if checked is None or now-checked > dt.timedelta(days=3):
+        return label + '（前回取得・更新停止中）'
+    return label + ('（開始確認待ち）' if row['status'] == 'availability_unconfirmed' else '（推定）')
+
+
 def reconcile(saved, outcomes, now):
     report = preview.build_preview(saved, outcomes, now)
     proposed = dict(saved)
     for game in preview.GAMES:
         old = saved[game]
         decision = report['games'][game]
+        saved_hint = old.get('discovered_version')
+        if (isinstance(saved_hint, dict) and preview.key(saved_hint.get('version')) is not None
+                and saved_hint.get('status') in ('current_estimate', 'availability_unconfirmed')
+                and preview.official_source(game, saved_hint)
+                and (preview.saved_label(old, now) == 'Ver.未確認'
+                     or (preview.key(old.get('version')) is not None
+                         and preview.key(saved_hint['version']) > preview.key(old['version'])))):
+            decision.update(current_display=hint_label(saved_hint, now),
+                            display_if_applied=hint_label(saved_hint, now))
         candidate = confirmed_version(game, outcomes.get(game), now)
         if candidate is None:
+            hint = discovered_version(game, outcomes.get(game), now)
+            old_key = preview.key(old.get('version'))
+            previous = old.get('discovered_version')
+            previous_key = preview.key(previous.get('version')) if isinstance(previous, dict) else None
+            if (hint and old.get('manual_override') is not True and old.get('version_kind') == 'numeric'
+                    and old.get('region') == 'JP' and old.get('status') in ('official', 'unverified')
+                    and (old.get('version') is None or old_key is not None)
+                    and (old_key is None or preview.key(hint['version']) > old_key
+                         or (preview.key(hint['version']) == old_key and preview.saved_label(old, now) == 'Ver.未確認'))
+                    and (previous_key is None or preview.key(hint['version']) >= previous_key)):
+                proposed[game] = dict(old, discovered_version=hint)
+                decision.update(decision='estimated_metadata', reason='official_version_notice',
+                                display_if_applied=hint_label(hint, now), discovered_version=hint)
+                continue
             if decision['decision'] == 'preview_change':
                 decision.update(decision='keep', reason='availability_unconfirmed',
                                 display_if_applied=decision['current_display'])

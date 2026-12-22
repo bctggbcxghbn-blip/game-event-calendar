@@ -110,6 +110,7 @@ def discover(now=None, fetch=read_json):
                 if dates != {(end.month, end.day)}:
                     raise ValueError('launch announcement conflicts with schedule')
                 row['launch_evidence_url'] = ARTICLES + str(min(i for _, _, i in launches[version]))
+                row['evidence_kind'] = 'wuwa_maintenance_and_launch_announcement'
             windows.append((start, end))
             group = active if end <= now else future
             if version in active or version in future:
