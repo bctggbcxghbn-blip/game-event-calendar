@@ -617,6 +617,20 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: Import official Japanese gacha announcements
+        # Supplement independently; held sources preserve previously published rows.
+        timeout-minutes: 3
+        run: python -B -m tools.update_gacha_official --apply --report "${{ runner.temp }}/official-gacha-report.json"
+
+      - name: Upload official gacha source report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-gacha-report
+          path: ${{ runner.temp }}/official-gacha-report.json
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Apply verified Japanese labels automatically
         run: python tools/auto_labels_ja.py --apply
 

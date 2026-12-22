@@ -62,6 +62,19 @@ class CalendarSourceHealthTests(unittest.TestCase):
         health.freeze_failed_games(self.root,self.state)
         self.assertEqual(self.read('update_status.json')['stopped_games'],[])
 
+    def test_gacha_hold_does_not_rollback_other_events(self):
+        newer=[event('genshin','新原神'),event('wuwa','新鳴潮')]
+        self.write('events.json',newer)
+        self.write('official-gacha-report.json',{'games':{'genshin':{'status':'held'},
+                                                         'wuwa':{'status':'ready'}}})
+        health.freeze_failed_games(self.root,self.state)
+        self.assertEqual(self.read('events.json'),newer)
+        self.assertEqual(self.read('update_status.json'),
+                         {'schema':1,'stopped_games':[],'gacha_stopped_games':['genshin']})
+        self.write('official-gacha-report.json',{'games':{'genshin':{'status':'ready'}}})
+        health.freeze_failed_games(self.root,self.state)
+        self.assertEqual(self.read('update_status.json'),{'schema':1,'stopped_games':[]})
+
     def test_feed_failure_is_local_and_other_feed_runs(self):
         self.write('sources.json',{'feeds':[{'game':'wuwa','url':'https://example.test/w'},
                                           {'game':'genshin','url':'https://example.test/g'}]})
@@ -98,6 +111,12 @@ assert.match(calendarHealthText(ok,partial,now),/更新停止中：鳴潮/);
 assert.match(calendarHealthText(failed,partial,now),/^更新停止中｜定期更新/);
 assert.match(calendarHealthText(null,null,now),/確認できません/);
 assert.equal(calendarHealthText(ok,{schema:1,stopped_games:[]},now),'');
+assert.match(calendarHealthText(ok,{schema:1,stopped_games:[],gacha_stopped_games:['genshin']},now),/ガチャ情報の更新停止中：原神/);
+const mark={game:'endfield',kind:'新キャラガチャ',id:'official-gacha-endfield-abc',name:'ロッシ',start:'2026-12-16',end:null,open_end_checked_on:'2026-12-22',source_status:'公式開始日確認済み・終了日未定',end_note:'次回メンテ前',official_url:'https://endfield.gryphline.com/ja-jp/news/123'};
+assert.match(openEndGachaMarkup([mark],'2026-12-22',new Set(['endfield']),new Set(['gacha']),new Set()),/ロッシ/);
+assert.equal(openEndGachaMarkup([mark],'2026-12-25',new Set(['endfield']),new Set(['gacha']),new Set()),'');
+assert.equal(openEndGachaMarkup([mark],'2026-12-22',new Set(['endfield']),new Set(['gacha']),new Set([mark.id])),'');
+
 assert.match(calendarHealthText(ok,null,now+37*3600000),/更新遅延中/);
 (async()=>{
   Date.now=()=>now;
