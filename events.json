@@ -1933,9 +1933,13 @@
     "name": "終焉マトリクス",
     "start": "2026-11-19",
     "end": "2026-12-22",
-    "source_status": "日本語Wiki掲載（日時のタイムゾーン未確認・暫定）",
-    "time_zone": "unverified (wiki)",
-    "official_url": "https://wikiwiki.jp/w-w/%E7%B5%82%E7%84%89%E3%83%9E%E3%83%88%E3%83%AA%E3%82%AF%E3%82%B9"
+    "source_status": "終了は鳴潮公式告知（JST換算）・開始日はWiki掲載（時刻未確認）",
+    "time_zone": "Asia/Tokyo",
+    "official_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/5785",
+    "start_label": "開始日はWiki掲載・時刻未確認",
+    "end_time": "04:59",
+    "time_source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/5785",
+    "url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/5785"
   },
   {
     "id": "genshin-extra-47482557-15703e84",
@@ -2704,6 +2708,111 @@
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
   },
   {
+    "id": "activity-50bc85da589eee61814b",
+    "game": "wuwa",
+    "name": "Gifts of Wilderness",
+    "start": "2026-12-22",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-f9651a1f96906781f00f",
+    "game": "wuwa",
+    "name": "New Federation: An Invitation",
+    "start": "2026-12-22",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-a82695b3b3a330d67939",
+    "game": "wuwa",
+    "name": "Square Up: Game of Fate",
+    "start": "2026-12-22",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "wuwa-wiki-gacha-92df9cded569801e",
+    "game": "wuwa",
+    "name": "とこしえの明星",
+    "kind": "gacha",
+    "start": "2026-12-22",
+    "end": "2027-01-14",
+    "source_status": "日本語Wiki・日付のみ・要確認",
+    "time_zone": "unverified_date_only",
+    "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
+    "gacha_type": "weapon",
+    "phase": "4.0前"
+  },
+  {
+    "id": "wuwa-wiki-gacha-b32d4348673f3179",
+    "game": "wuwa",
+    "name": "アンナ",
+    "kind": "gacha",
+    "start": "2026-12-22",
+    "end": "2027-01-14",
+    "source_status": "日本語Wiki・日付のみ・要確認",
+    "time_zone": "unverified_date_only",
+    "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
+    "gacha_type": "character",
+    "phase": "4.0前"
+  },
+  {
+    "id": "wuwa-wiki-gacha-ed5e768a80e1fb86",
+    "game": "wuwa",
+    "name": "エイメス",
+    "kind": "gacha",
+    "start": "2026-12-22",
+    "end": "2027-01-14",
+    "source_status": "日本語Wiki・日付のみ・要確認",
+    "time_zone": "unverified_date_only",
+    "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
+    "gacha_type": "character",
+    "phase": "4.0前"
+  },
+  {
+    "id": "wuwa-wiki-gacha-4bd3505e2130c4d9",
+    "game": "wuwa",
+    "name": "スターキャリブレーター",
+    "kind": "gacha",
+    "start": "2026-12-22",
+    "end": "2027-01-14",
+    "source_status": "日本語Wiki・日付のみ・要確認",
+    "time_zone": "unverified_date_only",
+    "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
+    "gacha_type": "weapon",
+    "phase": "4.0前"
+  },
+  {
+    "id": "wuwa-wiki-gacha-d8aa1bbff90a56a4",
+    "game": "wuwa",
+    "name": "ナイトメア・デザイアー",
+    "kind": "gacha",
+    "start": "2026-12-22",
+    "end": "2027-01-14",
+    "source_status": "日本語Wiki・日付のみ・要確認",
+    "time_zone": "unverified_date_only",
+    "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
+    "gacha_type": "weapon",
+    "phase": "4.0前"
+  },
+  {
+    "id": "wuwa-wiki-gacha-3a74034823e71d6f",
+    "game": "wuwa",
+    "name": "モーニエ",
+    "kind": "gacha",
+    "start": "2026-12-22",
+    "end": "2027-01-14",
+    "source_status": "日本語Wiki・日付のみ・要確認",
+    "time_zone": "unverified_date_only",
+    "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
+    "gacha_type": "character",
+    "phase": "4.0前"
+  },
+  {
     "id": "genshin-extra-47893012-4f8829c6",
     "game": "genshin",
     "name": "Stygian Onslaught Event: Disturbance-affected Ley Line challenges",
@@ -2781,11 +2890,29 @@
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
   },
   {
+    "id": "activity-f6c9f0ee84b52f14f1c0",
+    "game": "wuwa",
+    "name": "Endstate Matrix (Cycle 3)",
+    "start": "2026-12-29",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
     "id": "activity-0fdde1188ecb900dd4be",
     "game": "genshin",
     "name": "Songs of the Wind and Flowers",
     "start": "2026-12-31",
     "end": "2027-01-18",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-12204b085f7b7844c625",
+    "game": "wuwa",
+    "name": "Traces of the Past",
+    "start": "2026-12-31",
+    "end": "2027-01-14",
     "kind": "イベント",
     "source_status": "外部API・要確認"
   },
@@ -2830,6 +2957,16 @@
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
   },
   {
+    "id": "activity-99740cdf93ddcb0b8fc2",
+    "game": "wuwa",
+    "name": "反響領域",
+    "start": "2027-01-07",
+    "end": "2027-01-14",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Echoing Realm"
+  },
+  {
     "id": "activity-6cc655bcbe07d8cadfbc",
     "game": "zzz",
     "name": "データ懸賞-模擬実戦",
@@ -2853,6 +2990,102 @@
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
   },
   {
+    "id": "activity-2c65ae592fbce3c74b4a",
+    "game": "wuwa",
+    "name": "Dream in the Shell",
+    "start": "2027-01-14",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-d60e4834de878061ebc1",
+    "game": "wuwa",
+    "name": "Sync Simulation",
+    "start": "2027-01-14",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "wuwa-wiki-gacha-7ad6dc43d919bf42",
+    "game": "wuwa",
+    "name": "ダーニャ",
+    "kind": "gacha",
+    "start": "2027-01-14",
+    "end": "2027-02-01",
+    "source_status": "日本語Wiki・日付のみ・要確認",
+    "time_zone": "unverified_date_only",
+    "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
+    "gacha_type": "character",
+    "phase": "4.0後"
+  },
+  {
+    "id": "wuwa-wiki-gacha-99c117e9e31c2867",
+    "game": "wuwa",
+    "name": "ミァウ",
+    "kind": "gacha",
+    "start": "2027-01-14",
+    "end": "2027-02-01",
+    "source_status": "日本語Wiki・日付のみ・要確認",
+    "time_zone": "unverified_date_only",
+    "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
+    "gacha_type": "weapon",
+    "phase": "4.0後"
+  },
+  {
+    "id": "wuwa-wiki-gacha-81d82b90596c4d90",
+    "game": "wuwa",
+    "name": "ルシェル",
+    "kind": "gacha",
+    "start": "2027-01-14",
+    "end": "2027-02-01",
+    "source_status": "日本語Wiki・日付のみ・要確認",
+    "time_zone": "unverified_date_only",
+    "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
+    "gacha_type": "character",
+    "phase": "4.0後"
+  },
+  {
+    "id": "wuwa-wiki-gacha-a1685752efc6827f",
+    "game": "wuwa",
+    "name": "偽物の矮星",
+    "kind": "gacha",
+    "start": "2027-01-14",
+    "end": "2027-02-01",
+    "source_status": "日本語Wiki・日付のみ・要確認",
+    "time_zone": "unverified_date_only",
+    "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
+    "gacha_type": "weapon",
+    "phase": "4.0後"
+  },
+  {
+    "id": "wuwa-wiki-gacha-a50eea573a450d45",
+    "game": "wuwa",
+    "name": "清宵",
+    "kind": "gacha",
+    "start": "2027-01-14",
+    "end": "2027-02-01",
+    "source_status": "日本語Wiki・日付のみ・要確認",
+    "time_zone": "unverified_date_only",
+    "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
+    "gacha_type": "character",
+    "phase": "4.0後"
+  },
+  {
+    "id": "wuwa-wiki-gacha-faf8240e64dbc4ce",
+    "game": "wuwa",
+    "name": "雲琅",
+    "kind": "gacha",
+    "start": "2027-01-14",
+    "end": "2027-02-01",
+    "source_status": "日本語Wiki・日付のみ・要確認",
+    "time_zone": "unverified_date_only",
+    "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
+    "gacha_type": "weapon",
+    "phase": "4.0後"
+  },
+  {
     "id": "zzz-predicted-deadly-20270115",
     "game": "zzz",
     "name": "【予測】危局強襲戦",
@@ -2873,5 +3106,24 @@
     "end": "2027-02-16",
     "kind": "イベント",
     "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-0a12c062928bc09d76be",
+    "game": "wuwa",
+    "name": "Beyond the Waves: Sierra Buffalo",
+    "start": "2027-01-21",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認"
+  },
+  {
+    "id": "activity-da3e02b0b31493120eec",
+    "game": "wuwa",
+    "name": "響き渡る音弦",
+    "start": "2027-01-25",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Chord Cleansing"
   }
 ]
