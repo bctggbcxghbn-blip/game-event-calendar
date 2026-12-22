@@ -19,6 +19,10 @@ SOURCES = [
 ]
 DATE = r'(20\d{2})/(\d{1,2})/(\d{1,2})\s+(\d{1,2}):(\d{2})'
 RANGE = re.compile(DATE+r'\s*[~～〜－–—-]\s*'+DATE)
+MATRIX_VERSION_PERIOD = re.compile(
+ r'「終焉マトリクス」第\d+周期「[^」]+」の開催期間は\s*'
+ r'Ver\.(\d+)\.(\d+)\s*[~～〜－–—-]\s*Ver\.(\d+)\.(\d+)\s*です。'
+)
 PATH=Path('events.json')
 class Plain(HTMLParser):
  def __init__(self): super().__init__(); self.parts=[]; self.skip=0
@@ -47,6 +51,14 @@ def extract(name,url,heading):
   if a>=b:continue
   matches.append((a,b,body[m.end():m.end()+55]))
  unique={(a,b) for a,b,_ in matches}
+ if not unique and name=='終焉マトリクス' and heading not in body:
+  # The overview can publish a cycle as versions only. Do not turn release
+  # estimates into dates, or treat arbitrary missing/ambiguous markup as safe.
+  windows=MATRIX_VERSION_PERIOD.findall(body)
+  if len(windows)==1:
+   start_major,start_minor,end_major,end_minor=map(int,windows[0])
+   if (start_major,start_minor)<=(end_major,end_minor):
+    return None
  if len(unique)!=1: raise ValueError(f'{heading}: expected one distinct period; got {len(unique)}')
  a,b=next(iter(unique))
  # Page status indicators are diagnostic only: never infer that dates are correct or current.
@@ -67,7 +79,11 @@ def main():
  candidates=[]
  try:
   for name,url,heading in SOURCES:
-   c,a,b,ended=extract(name,url,heading)
+   result=extract(name,url,heading)
+   if result is None:
+    print('HOLD VERSION ONLY:',name,'dates not stated; existing entries preserved')
+    continue
+   c,a,b,ended=result
    print(f'SOURCE: {name} | {a:%Y-%m-%d %H:%M} -> {b:%Y-%m-%d %H:%M} | WIKI TIMEZONE UNVERIFIED')
    if ended:print('REVIEW WARNING:',name,'wiki text contains 終了しました near period')
    candidates.append(c)
