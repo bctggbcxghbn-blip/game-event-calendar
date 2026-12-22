@@ -2603,6 +2603,16 @@
     "original_name": "Advanced Bounty: Area Patrol"
   },
   {
+    "id": "arknights-wiki-約束されざる地-復刻ライト版-サイドスト-リ-復刻-2026-12-16",
+    "game": "arknights",
+    "name": "約束されざる地 復刻ライト版(サイドストーリー/復刻)",
+    "kind": "イベント",
+    "start": "2026-12-16",
+    "end": "2026-12-26",
+    "official_url": "https://arknights.wikiru.jp/",
+    "source_status": "アークナイツ日本語Wiki"
+  },
+  {
     "id": "activity-af455dbfaadff06e8c56",
     "game": "genshin",
     "name": "\"Bequeathed Bounty\"",
@@ -2692,6 +2702,42 @@
     "kind": "チャレンジ",
     "source_status": "予測（14日周期から算出・公式個別日程未確認）",
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
+  },
+  {
+    "id": "genshin-extra-47893012-4f8829c6",
+    "game": "genshin",
+    "name": "Stygian Onslaught Event: Disturbance-affected Ley Line challenges",
+    "start": "2026-12-23",
+    "end": "2027-01-26",
+    "kind": "チャレンジ",
+    "source_status": "HoYoLAB公式・日付のみ（地域別時刻は未確定）",
+    "official_url": "https://www.hoyolab.com/article/47893012",
+    "url": "https://www.hoyolab.com/article/47893012"
+  },
+  {
+    "id": "hsr-maintenance-official-47893861",
+    "game": "hsr",
+    "name": "Ver.4.8 アップデートメンテナンス（終了予定）",
+    "start": "2026-12-23",
+    "end": "2026-12-23",
+    "start_time": "07:00",
+    "end_time": "12:00",
+    "time_zone": "Asia/Tokyo",
+    "kind": "メンテナンス",
+    "source_status": "公式記事・終了時刻は約5時間後の予定",
+    "official_url": "https://www.hoyolab.com/article/47893861",
+    "url": "https://www.hoyolab.com/article/47893861"
+  },
+  {
+    "id": "zzz-official-47893013-イベント",
+    "game": "zzz",
+    "name": "\"'En-Nah' Into Your Lap\" Event Details",
+    "start": "2026-12-23",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（サーバー時刻の地域差を考慮）",
+    "official_url": "https://www.hoyolab.com/article/47893013",
+    "url": "https://www.hoyolab.com/article/47893013"
   },
   {
     "id": "activity-8d8084f9d8d053a26022",
