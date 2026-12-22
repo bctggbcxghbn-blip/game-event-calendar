@@ -265,8 +265,11 @@ function detailText(item){
   const reference=item.source_status?.startsWith('日本語Wiki')?'\n情報元：'+item.source_status:'';
   const names=members.length>1?'\n対象：'+[...new Set(members.map(e=>e.game==='arknights'&&Number.isInteger(e.rarity)?'★'+e.rarity+' '+e.name:e.name))].join(' / '):'';
   const clipped=!!item.end&&(item.displayStart!==item.start||item.displayEnd!==item.end);
+  const original=item.original_name&&item.original_name!==item.name?'\n原題：'+item.original_name:'';
+  const jpName=/(公式日本語|日本語公式|HoYoLAB公式認証)/.test(item.source_status||'')&&(/\/(?:ja-jp|ja|jp)\//.test(item.official_url||'')||/[?&]lang=ja-jp(?:&|$)/.test(item.official_url||''));
+  const languageNote=!jpName&&/[A-Za-z]{3,}/.test(item.name||'')&&!/[\u3040-\u30ff\u3400-\u9fff]/.test(item.name||'')?'\n日本語名未確認（原題を表示）':'';
   const note=clipped?'\n※ カレンダー上の表示期間は、次の開催開始日に合わせて区切っています。':'';
-  return `${G[item.game][0]} / ${item.kind||'イベント'}${banner}${reference}${item.start_confirmation_pending?'\n開催予定（実際の開始未確認）':''}\n開始：${item.start} ${eventTime(item,'start')}\n終了：${item.end ? item.end+' '+eventTime(item,'end') : '未定（開始日のみ表示）'}${item.end_note?'\n終了条件：'+item.end_note:''}${names}${note}`;
+  return `${G[item.game][0]} / ${item.kind||'イベント'}${banner}${reference}${item.start_confirmation_pending?'\n開催予定（実際の開始未確認）':''}\n開始：${item.start} ${eventTime(item,'start')}\n終了：${item.end ? item.end+' '+eventTime(item,'end') : '未定（開始日のみ表示）'}${item.end_note?'\n終了条件：'+item.end_note:''}${names}${original}${languageNote}${note}`;
 }
 
 // Reviewed Japanese v4.8 announcement (same scope as PR #52).
@@ -535,13 +538,14 @@ function render(){
   if(focused?.game&&Object.hasOwn(G,focused.game))$('games').querySelector('[data-game="'+focused.game+'"]')?.focus({preventScroll:true});
   if(focused?.type&&Object.hasOwn(T,focused.type))$('filters').querySelector('[data-type="'+focused.type+'"]')?.focus({preventScroll:true});
 }
-$('prev').onclick=()=>{start=plus(start,-days);render()};$('next').onclick=()=>{start=plus(start,days);render()};$('today').onclick=()=>{start=plus(today(),-3);render()};$('two').onclick=()=>{days=14;render()};$('month').onclick=()=>{days=31;render()};$('theme').onclick=()=>{light=!light;render()};$('games').onclick=e=>{let b=e.target.closest('[data-game]');if(!b)return;let k=b.dataset.game;enabledGames.has(k)?enabledGames.delete(k):enabledGames.add(k);render()};$('filters').onclick=e=>{let b=e.target.closest('[data-type]');if(!b)return;let k=b.dataset.type;enabledTypes.has(k)?enabledTypes.delete(k):enabledTypes.add(k);render()};$('tracks').onclick=e=>{let b=e.target.closest('[data-id]');if(!b)return;let item=detailItems.get(b.dataset.id);if(!item)return;$('detailTitle').textContent=item.name;$('detailMeta').textContent=detailText(item);$('detailSource').innerHTML=(item.official_url||item.url)&&/^https:\/\//.test(item.official_url||item.url)?`<a href="${safe(item.official_url||item.url)}" target="_blank" rel="noopener noreferrer">情報元を開く ↗</a>`+ '<button id=\"hideCurrentEvent\">このイベントを非表示</button>':'<button id=\"hideCurrentEvent\">このイベントを非表示</button>';$('hideCurrentEvent').onclick=()=>hideEvent(item.id);$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();
+$('prev').onclick=()=>{start=plus(start,-days);render()};$('next').onclick=()=>{start=plus(start,days);render()};$('today').onclick=()=>{start=plus(today(),-3);render()};$('two').onclick=()=>{days=14;render()};$('month').onclick=()=>{days=31;render()};$('theme').onclick=()=>{light=!light;render()};$('games').onclick=e=>{let b=e.target.closest('[data-game]');if(!b)return;let k=b.dataset.game;enabledGames.has(k)?enabledGames.delete(k):enabledGames.add(k);render()};$('filters').onclick=e=>{let b=e.target.closest('[data-type]');if(!b)return;let k=b.dataset.type;enabledTypes.has(k)?enabledTypes.delete(k):enabledTypes.add(k);render()};$('tracks').onclick=e=>{let b=e.target.closest('[data-id]');if(!b)return;let item=detailItems.get(b.dataset.id);if(!item)return;$('detailTitle').textContent=item.name;$('detailMeta').textContent=detailText(item);$('detailSource').innerHTML=(item.official_url||item.url)&&/^https:\/\//.test(item.official_url||item.url)?`<a href="${safe(item.official_url||item.url)}" target="_blank" rel="noopener noreferrer">情報元を開く ↗</a>`+ '<button id=\"hideCurrentEvent\">このイベントを非表示</button>':'<button id=\"hideCurrentEvent\">このイベントを非表示</button>';if(item.name_source_url&&/^https:\/\//.test(item.name_source_url))$('detailSource').insertAdjacentHTML('afterbegin',`<a href="${safe(item.name_source_url)}" target="_blank" rel="noopener noreferrer">日本語名称の根拠 ↗</a> `);
+$('hideCurrentEvent').onclick=()=>hideEvent(item.id);$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();
 function translatedEvent(e, labels){
   const key = String(e.original_name || e.name || '');
   const fallback = String(e.name || '');
   const found = labels && labels[e.game] && (labels[e.game][key] || labels[e.game][fallback]);
   const name = found && typeof found.name === 'string' ? found.name.trim() : '';
-  return name ? {...e, name, original_name: e.original_name || fallback} : e;
+  return name ? {...e, name, original_name: e.original_name || fallback, ...(typeof found.source_url==='string'&&/^https:\/\//.test(found.source_url)?{name_source_url:found.source_url}:{})} : e;
 }
 // V54: collapse only identical translated-name/date entries, never merge different periods.
 function dedupeDisplayEvents(items){
