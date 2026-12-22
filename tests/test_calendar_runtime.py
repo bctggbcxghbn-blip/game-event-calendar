@@ -96,6 +96,14 @@ class RuntimeTests(unittest.TestCase):
             self.assertIn("-p '" + name + "'", workflow)
         self.assertLess(workflow.index('uses: actions/setup-node@'), workflow.index("-p 'test_endfield_unknown_end.py'"))
 
+    def test_update_schedule_three_times_daily_and_serialized(self):
+        workflow = (ROOT / '.github/workflows/update.yml').read_text(encoding='utf-8')
+        schedule = workflow.split('  schedule:\n', 1)[1].split('  workflow_dispatch:', 1)[0]
+        crons = [line.strip() for line in schedule.splitlines() if line.strip().startswith('- cron:')]
+        self.assertEqual(crons, ["- cron: '17 0,4,10 * * *'"])
+        self.assertIn('  workflow_dispatch:', workflow)
+        self.assertIn('concurrency:\n  group: game-events-update\n  cancel-in-progress: false', workflow)
+
     def test_verification_workflow_cannot_publish(self):
         workflow = (ROOT / '.github/workflows/verify-calendar.yml').read_text(encoding='utf-8')
         self.assertIn("- 'codex/verify-calendar-*'", workflow)

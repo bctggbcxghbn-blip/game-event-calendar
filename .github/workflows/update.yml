@@ -2,7 +2,8 @@ name: Update Game Events
  
 on:
   schedule:
-    - cron: '0 0 * * *'
+    # 09:17, 13:17 and 19:17 JST; avoid the start-of-hour scheduling rush.
+    - cron: '17 0,4,10 * * *'
   workflow_dispatch:
 
 permissions:
@@ -630,6 +631,12 @@ jobs:
           path: ${{ runner.temp }}/official-gacha-report.json
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Test reviewed limited-event coverage (offline)
+        run: python -m unittest discover -s tests -p 'test_reconcile_reviewed_events.py' -v
+
+      - name: Apply reviewed limited events and challenge classifications
+        run: python -m tools.reconcile_reviewed_events --apply
 
       - name: Apply verified Japanese labels automatically
         run: python -m tools.auto_labels_ja --apply --discover-official
