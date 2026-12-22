@@ -22,7 +22,7 @@ from urllib.parse import urlsplit
 from event_dates import valid_event_dates
 
 ROOT = Path(__file__).resolve().parents[1]
-GAMES = ('genshin', 'zzz', 'nte', 'endfield', 'wuwa', 'hsr')
+GAMES = ('genshin', 'zzz', 'nte', 'endfield', 'wuwa', 'hsr', 'arknights')
 HOSTS = {
     'genshin': ('genshin.hoyoverse.com', 'www.hoyolab.com'),
     'zzz': ('zenless.hoyoverse.com', 'www.hoyolab.com'),
@@ -30,6 +30,7 @@ HOSTS = {
     'endfield': ('endfield.gryphline.com',),
     'wuwa': ('wutheringwaves.kurogames.com',),
     'hsr': ('hsr.hoyoverse.com', 'www.hoyolab.com', 'prtimes.jp'),
+    'arknights': ('arknights.jp',),
 }
 JST = dt.timezone(dt.timedelta(hours=9))
 MAX_ROWS = 80
@@ -59,9 +60,20 @@ def family(row):
 def official_origin(row):
     try:
         p = urlsplit(row.get('official_url') or '')
+        if row.get('game')=='arknights':
+            return p.scheme=='https' and p.netloc=='arknights.jp' and re.fullmatch(r'/news/[1-9][0-9]*',p.path) is not None and not p.query and not p.fragment
         return p.scheme == 'https' and p.netloc in HOSTS.get(row.get('game'), ()) and bool(p.path.strip('/'))
     except ValueError:
         return False
+
+
+def permitted_rotation(row):
+    # Explicitly a reference, not an official publisher URL. Do not grant
+    # arbitrary Wiki sites the same authority as official notices.
+    from tools.gacha_arknights import WIKI,WIKI_STATUS
+    return (row.get('game')=='arknights' and row.get('url')==WIKI and not row.get('official_url')
+            and row.get('source_status')==WIKI_STATUS and row.get('banner_title') in ('常設スカウト','中堅スカウト')
+            and not row.get('start_time') and not row.get('end_time') and row.get('end') is not None)
 
 
 def validate(game, rows):
@@ -72,16 +84,16 @@ def validate(game, rows):
     for row in rows:
         if not isinstance(row, dict) or row.get('game') != game or not valid_event_dates(row):
             raise ValueError('invalid candidate game or date')
-        for name in ('id', 'kind', 'name', 'source_status', 'official_url'):
+        for name in ('id', 'kind', 'name', 'source_status'):
             if not isinstance(row.get(name), str) or not row[name].strip() or len(row[name]) > 250:
                 raise ValueError('invalid candidate field '+name)
-        if not gacha_kind(row['kind']) or not title_key(row['name']) or not official_origin(row):
+        if not gacha_kind(row['kind']) or not title_key(row['name']) or not (official_origin(row) or permitted_rotation(row)):
             raise ValueError('non-gacha or unverified source')
         for side in ('start', 'end'):
             value = row.get(side+'_time')
             if value is not None and not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?', str(value)):
                 raise ValueError('invalid candidate clock')
-        key = (title_key(row['name']),family(row),row['start'],row['end'])
+        key = (title_key(row['name']),family(row),row['start'],row['end'],row.get('banner_title') if game=='arknights' else None)
         if row['id'] in ids or key in keys:
             raise ValueError('duplicate official candidate')
         keys.add(key)
@@ -98,6 +110,8 @@ def matches(a, b):
     if (a.get('game') != b['game'] or not gacha_kind(a.get('kind'))
             or not a.get('start') or title_key(a.get('name')) != title_key(b['name'])):
         return False
+    if b['game']=='arknights' and a.get('banner_title') and b.get('banner_title') and a['banner_title']!=b['banner_title']:
+        return False
     f1, f2 = family(a), family(b)
     if f1 and f2 and f1 != f2:
         return False
@@ -111,6 +125,8 @@ def reconcile(events, rows):
         if exact and any(e.get('game') != row['game'] for e in exact):
             raise ValueError('candidate ID collides with another game')
         candidates = [e for e in result if e.get('id') == row['id'] or matches(e,row)]
+        if permitted_rotation(row) and any(official_origin(old) for old in candidates):
+            continue
         # A later detailed period supersedes an earlier start-only preview.
         # Never downgrade already verified end dates to a start-only marker.
         if row.get('end') is None and any(official_origin(old) and old.get('end') and old['start']==row['start'] for old in candidates):

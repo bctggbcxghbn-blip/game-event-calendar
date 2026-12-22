@@ -160,7 +160,7 @@ function displayItems(list){
     // Group only banners with exactly the same dates. Never truncate real dates.
     const periods=new Map();
     for(const e of items){
-      const key=e.start+'|'+effectiveEnd(e)+'|'+!!e.start_confirmation_pending;
+      const key=e.start+'|'+effectiveEnd(e)+'|'+!!e.start_confirmation_pending+(e.game==='arknights'?'|'+(e.banner_title||''):'');
       if(!periods.has(key))periods.set(key,[]);
       periods.get(key).push(e);
     }
@@ -243,10 +243,12 @@ function calendarEvent(e){
 }
 function detailText(item){
   const members=item.groupItems||[item];
-  const names=members.length>1?'\n対象：'+[...new Set(members.map(e=>e.name))].join(' / '):'';
+  const banner=item.banner_title?'\nスカウト：'+item.banner_title:'';
+  const reference=item.source_status?.startsWith('日本語Wiki')?'\n情報元：'+item.source_status:'';
+  const names=members.length>1?'\n対象：'+[...new Set(members.map(e=>e.game==='arknights'&&Number.isInteger(e.rarity)?'★'+e.rarity+' '+e.name:e.name))].join(' / '):'';
   const clipped=!!item.end&&(item.displayStart!==item.start||item.displayEnd!==item.end);
   const note=clipped?'\n※ カレンダー上の表示期間は、次の開催開始日に合わせて区切っています。':'';
-  return `${G[item.game][0]} / ${item.kind||'イベント'}${item.start_confirmation_pending?'\n開催予定（実際の開始未確認）':''}\n開始：${item.start} ${eventTime(item,'start')}\n終了：${item.end ? item.end+' '+eventTime(item,'end') : '未定（開始日のみ表示）'}${item.end_note?'\n終了条件：'+item.end_note:''}${names}${note}`;
+  return `${G[item.game][0]} / ${item.kind||'イベント'}${banner}${reference}${item.start_confirmation_pending?'\n開催予定（実際の開始未確認）':''}\n開始：${item.start} ${eventTime(item,'start')}\n終了：${item.end ? item.end+' '+eventTime(item,'end') : '未定（開始日のみ表示）'}${item.end_note?'\n終了条件：'+item.end_note:''}${names}${note}`;
 }
 
 // Reviewed Japanese v4.8 announcement (same scope as PR #52).
