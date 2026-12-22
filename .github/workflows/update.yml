@@ -632,7 +632,7 @@ jobs:
           retention-days: 14
 
       - name: Apply verified Japanese labels automatically
-        run: python tools/auto_labels_ja.py --apply
+        run: python -m tools.auto_labels_ja --apply --discover-official
 
       - name: Upload automatic Japanese label report
         if: always()
