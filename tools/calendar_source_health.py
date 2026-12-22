@@ -110,6 +110,16 @@ def freeze_failed_games(root, state):
     # Publish only coarse status (no command output, URLs or private details).
     # The same payload may go unchanged for days and must not force a deploy.
     payload = {'schema': 1, 'stopped_games': sorted(stopped)}
+    # A supplemental gacha collector must not roll back unrelated events.
+    # Report held gacha sources separately from whole-game failures.
+    gacha_report = state.parent / 'official-gacha-report.json'
+    if gacha_report.is_file():
+        report = json.loads(gacha_report.read_text(encoding='utf-8'))
+        held = sorted(game for game, entry in report.get('games', {}).items()
+                      if game in GAMES and isinstance(entry, dict)
+                      and entry.get('status') == 'held' and game not in stopped)
+        if held:
+            payload['gacha_stopped_games'] = held
     path = root / 'update_status.json'
     if not path.exists() or json.loads(path.read_bytes()) != payload:
         output_json(path, payload)

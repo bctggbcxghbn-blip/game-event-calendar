@@ -54,7 +54,7 @@
   .bar.segment,.game,.filter{border-color:ButtonText}
   .game.off,.filter.off{border-color:GrayText}
 }
-</style></head><body><main class="wrap" id="app"><header><h1>🗓️ イベントスケジュール</h1><div class="controls"><button id="theme" title="配色変更">🌗</button><button id="today">今日</button><button id="prev">◀</button><span id="period" class="period"></span><button id="next">▶</button><button id="two" class="active">2週</button><button id="month">月</button></div></header><div class="games" id="games"></div><div class="filters" id="filters"></div><details class="hsr-warp-preview" id="hsrWarpPreview" hidden open><summary>スタレ Ver.4.8 ガチャ予告</summary><div class="hsr-warp-content" id="hsrWarpContent"></div></details><details class="hsr-warp-preview" id="wuwaConvenePreview" hidden open><summary>鳴潮 Ver.4.0 新バージョン予告</summary><div class="hsr-warp-content" id="wuwaConveneContent"></div></details><p class="palette-key"><span><strong>左の色：</strong>ゲーム</span><span><strong>背景色：</strong>イベントの種類</span></p><section class="timeline" aria-label="イベントのタイムライン"><div class="canvas" id="canvas"><div class="dates" id="dates"></div><div id="tracks"></div><div id="todayline" class="todayline" hidden></div></div></section><div class="stats" id="stats"></div><p class="note">イベントバーを押すと詳細を表示します。表示設定はこのブラウザに保存されます。取得元のデータが「イベント」扱いの場合、ガチャ等への分類は未確定です。</p></main><dialog id="dlg"><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailSource"></p><div class="actions"><button id="close">閉じる</button></div></dialog><script>
+</style></head><body><main class="wrap" id="app"><header><h1>🗓️ イベントスケジュール</h1><div class="controls"><button id="theme" title="配色変更">🌗</button><button id="today">今日</button><button id="prev">◀</button><span id="period" class="period"></span><button id="next">▶</button><button id="two" class="active">2週</button><button id="month">月</button></div></header><div class="games" id="games"></div><div class="filters" id="filters"></div><details class="hsr-warp-preview" id="hsrWarpPreview" hidden open><summary>スタレ Ver.4.8 ガチャ予告</summary><div class="hsr-warp-content" id="hsrWarpContent"></div></details><details class="hsr-warp-preview" id="wuwaConvenePreview" hidden open><summary>鳴潮 Ver.4.0 新バージョン予告</summary><div class="hsr-warp-content" id="wuwaConveneContent"></div></details><details class="hsr-warp-preview" id="openEndGacha" hidden open><summary>終了日未定のガチャ</summary><div class="hsr-warp-content" id="openEndGachaContent"></div></details><p class="palette-key"><span><strong>左の色：</strong>ゲーム</span><span><strong>背景色：</strong>イベントの種類</span></p><section class="timeline" aria-label="イベントのタイムライン"><div class="canvas" id="canvas"><div class="dates" id="dates"></div><div id="tracks"></div><div id="todayline" class="todayline" hidden></div></div></section><div class="stats" id="stats"></div><p class="note">イベントバーを押すと詳細を表示します。表示設定はこのブラウザに保存されます。取得元のデータが「イベント」扱いの場合、ガチャ等への分類は未確定です。</p></main><dialog id="dlg"><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailSource"></p><div class="actions"><button id="close">閉じる</button></div></dialog><script>
 // V92: unknown-end events are start-date markers, not ongoing date ranges.
 const effectiveEnd=e=>e.end||e.start;
 const G={genshin:['原神','#70ba86'],wuwa:['鳴潮','#55c5cb'],hsr:['スタレ','#d2a76b'],zzz:['ゼンゼロ','#db85a7'],nte:['NTE','#ad9be9'],arknights:['アークナイツ','#8db4d5'],endfield:['エンドフィールド','#e39b75']};
@@ -75,6 +75,10 @@ function calendarHealthText(run,local,now){
     return '更新遅延中｜36時間以上、新しい更新結果がありません。';
   if(failed.length)
     return '更新停止中：'+failed.map(key=>G[key][0]).join('・')+'｜対象ゲームは前回のデータを表示しています。';
+  const gachaFailed=local?.schema===1&&Array.isArray(local.gacha_stopped_games)?
+    [...new Set(local.gacha_stopped_games)].filter(key=>typeof key==='string'&&Object.hasOwn(G,key)):[];
+  if(gachaFailed.length)
+    return 'ガチャ情報の更新停止中：'+gachaFailed.map(key=>G[key][0]).join('・')+'｜確認済みの情報を維持しています。';
   return verified&&run.conclusion==='success'?'':'更新状況を確認できません。';
 }
 async function loadCalendarHealth(){
@@ -412,6 +416,31 @@ function renderWuwaConvenePreview(){
     Date.parse(plus(fmt(new Date(now)),1)+'T00:00:00+09:00')-now);
 }
 
+function openEndGachaMarkup(rows,t,games,types,hidden){
+  if(!types.has('gacha')||!games.has('endfield'))return '';
+  const upcoming=rows.filter(e=>e.game==='endfield'&&type(e)==='gacha'&&e.end===null&&
+    /^official-gacha-endfield-[0-9a-f]+$/.test(e.id||'')&&
+    e.source_status==='公式開始日確認済み・終了日未定'&&
+    /^\d{4}-\d{2}-\d{2}$/.test(e.open_end_checked_on||'')&&e.open_end_checked_on<=t&&
+    !hidden.has(e.id));
+  if(!upcoming.length)return '';
+  // Only the most recently reviewed batch. This is a review freshness limit,
+  // not a guessed end date or an announcement that the banner is active.
+  const newest=upcoming.map(e=>e.open_end_checked_on).sort().at(-1);
+  if(newest<plus(t,-2))return '';
+  return '<p class="sub">公式確認日：'+safe(newest)+'｜終了日時未確定。開催中とは断定しません。</p>'+
+    upcoming.filter(e=>e.open_end_checked_on===newest).map(e=>{
+      const u=String(e.official_url||'');
+      const link=/^https:\/\/endfield\.gryphline\.com\/ja-jp\/news\/[0-9]+$/.test(u)?
+         ' <a href="'+safe(u)+'" target="_blank" rel="noopener noreferrer">公式告知 ↗</a>':'';
+      return '<div class="hsr-warp-group"><p><strong>'+safe(e.name)+'</strong></p><p>開始日：'+safe(e.start)+'｜'+safe(e.end_note||'終了日未定')+link+'</p></div>';
+    }).join('');
+}
+function renderOpenEndGacha(){
+  const panel=$('openEndGacha');if(!panel)return;
+  const markup=openEndGachaMarkup(events,today(),enabledGames,enabledTypes,hiddenEvents);
+  panel.hidden=!markup;$('openEndGachaContent').innerHTML=markup;
+}
 let detailItems=new Map();
 function render(){
   const focused=document.activeElement?.dataset;
@@ -433,6 +462,7 @@ function render(){
   $('filters').innerHTML='<span class="sub control-label">表示する種類</span>'+Object.entries(T).map(([k,v])=>`<button class="filter ${enabledTypes.has(k)?'':'off'}" data-type="${k}" aria-pressed="${enabledTypes.has(k)}" style="--c:${v[1]}"><span class="filter-mark" aria-hidden="true">${enabledTypes.has(k)?'✓':'−'}</span> ${v[0]}</button>`).join('');
   renderHsrWarpPreview();
   renderWuwaConvenePreview();
+  renderOpenEndGacha();
   $('canvas').style.setProperty('--days',days);
   $('dates').innerHTML=Array.from({length:days},(_,i)=>{let s=plus(start,i),d=parse(s),w=d.getDay();return `<div class="date ${w===0?'weekend':w===6?'sat':''} ${s===t?'today':''}">${'日月火水木金土'[w]}<b>${Number(s.slice(8))}</b></div>`}).join('');
   const visible=events.filter(e=>!hiddenEvents.has(e.id)&&enabledGames.has(e.game)&&enabledTypes.has(type(e))&&e.start<=end&&effectiveEnd(e)>=start);
