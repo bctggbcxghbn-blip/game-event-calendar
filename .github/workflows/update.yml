@@ -87,6 +87,9 @@ jobs:
       - name: Test Wuwa Wiki importer V45 (offline)
         run: python -m unittest discover -s games/wuwa -p 'test_wuwa_wiki_v45.py' -v
 
+      - name: Test Wuwa V29 shared unknown-end regression (offline)
+        run: python -m unittest discover -s tests -p 'test_wuwa_v48.py' -v
+
       - name: Import Wuwa automatically V23
         run: python -m tools.calendar_source_health run wuwa games/wuwa/wuwa_auto_runner_v23.py --apply
 
