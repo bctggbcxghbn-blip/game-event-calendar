@@ -2144,7 +2144,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_label": "バージョン開始後（時刻未定）",
     "end_note": "「特別スカウト」が3回開催されると終了します（「『かじ』とバッグとハチミツ！」からカウントする）",
-    "open_end_checked_on": "2026-12-23"
+    "open_end_checked_on": "2026-12-24"
   },
   {
     "id": "zzz-official-47537269-イベント",
@@ -2674,6 +2674,17 @@
     "end_time": "05:00"
   },
   {
+    "id": "zzz-official-47710159-イベント",
+    "game": "zzz",
+    "name": "\"Speak Your Mind Tea Party!\" Event Details",
+    "start": "2026-12-09",
+    "end": "2027-01-04",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（サーバー時刻の地域差を考慮）",
+    "official_url": "https://www.hoyolab.com/article/47710159",
+    "url": "https://www.hoyolab.com/article/47710159"
+  },
+  {
     "id": "activity-79c5f97dadf11ce0f6e0",
     "game": "zzz",
     "name": "おしゃべりはお茶会で！",
@@ -3031,7 +3042,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_time": "13:00",
     "end_note": "バージョンアップメンテナンス前",
-    "open_end_checked_on": "2026-12-23"
+    "open_end_checked_on": "2026-12-24"
   },
   {
     "id": "reviewed-event-endfield-war-echo-2026-12-16",
@@ -3076,7 +3087,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_time": "13:00",
     "end_note": "バージョンアップメンテナンス前",
-    "open_end_checked_on": "2026-12-23"
+    "open_end_checked_on": "2026-12-24"
   },
   {
     "id": "genshin-extra-47811352-4209d088",
@@ -3179,6 +3190,17 @@
     "kind": "イベント",
     "source_status": "外部API・要確認",
     "original_name": "Archon Quest \"The World She Loves\" Limited-Time Rewards"
+  },
+  {
+    "id": "zzz-official-47788146-イベント",
+    "game": "zzz",
+    "name": "\"Unbelievable Heart!\" Event Details",
+    "start": "2026-12-16",
+    "end": "2027-01-04",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（サーバー時刻の地域差を考慮）",
+    "official_url": "https://www.hoyolab.com/article/47788146",
+    "url": "https://www.hoyolab.com/article/47788146"
   },
   {
     "id": "activity-3f67e6335b3a7217f2d4",
@@ -3728,6 +3750,28 @@
     "url": "https://www.hoyolab.com/article/47893013"
   },
   {
+    "id": "zzz-official-47893246-イベント",
+    "game": "zzz",
+    "name": "\"Operation Maximum Decibels\" Event Details",
+    "start": "2026-12-23",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（サーバー時刻の地域差を考慮）",
+    "official_url": "https://www.hoyolab.com/article/47893246",
+    "url": "https://www.hoyolab.com/article/47893246"
+  },
+  {
+    "id": "zzz-official-47893134-イベント",
+    "game": "zzz",
+    "name": "\"Starbound Rendezvous\" Event Details",
+    "start": "2026-12-23",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（サーバー時刻の地域差を考慮）",
+    "official_url": "https://www.hoyolab.com/article/47893134",
+    "url": "https://www.hoyolab.com/article/47893134"
+  },
+  {
     "id": "activity-8d8084f9d8d053a26022",
     "game": "zzz",
     "name": "フルボリュームバトル！",
@@ -3856,7 +3900,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_confirmation_pending": true,
     "end_note": "個別の終了日時は未発表",
-    "open_end_checked_on": "2026-12-23"
+    "open_end_checked_on": "2026-12-24"
   },
   {
     "id": "activity-465c36a34bc5a2499b00",

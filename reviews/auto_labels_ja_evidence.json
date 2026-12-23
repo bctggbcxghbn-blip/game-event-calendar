@@ -1124,6 +1124,126 @@
           "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168282"
         }
       ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "\"Operation Maximum Decibels\" Event Details",
+      "japanese_name": "フルボリュームバトル！",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "\"Operation Maximum Decibels\" Event Details",
+          "japanese_name": "フルボリュームバトル！",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/168415",
+          "source_type": "official",
+          "reviewed_on": "2026-12-24",
+          "evidence_kind": "cms_same_id",
+          "source_id": "168415",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168415"
+        },
+        {
+          "game": "zzz",
+          "english_name": "Operation Maximum Decibels",
+          "japanese_name": "フルボリュームバトル！",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/168415",
+          "source_type": "official",
+          "reviewed_on": "2026-12-24",
+          "evidence_kind": "cms_same_id",
+          "source_id": "168415",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168415"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "\"Speak Your Mind Tea Party!\" Event Details",
+      "japanese_name": "おしゃべりはお茶会で！",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "\"Speak Your Mind Tea Party!\" Event Details",
+          "japanese_name": "おしゃべりはお茶会で！",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/167653",
+          "source_type": "official",
+          "reviewed_on": "2026-12-24",
+          "evidence_kind": "cms_same_id",
+          "source_id": "167653",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/167653"
+        },
+        {
+          "game": "zzz",
+          "english_name": "Speak Your Mind Tea Party!",
+          "japanese_name": "おしゃべりはお茶会で！",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/167653",
+          "source_type": "official",
+          "reviewed_on": "2026-12-24",
+          "evidence_kind": "cms_same_id",
+          "source_id": "167653",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/167653"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "\"Starbound Rendezvous\" Event Details",
+      "japanese_name": "星路を辿って、約束へ",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "\"Starbound Rendezvous\" Event Details",
+          "japanese_name": "星路を辿って、約束へ",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/168414",
+          "source_type": "official",
+          "reviewed_on": "2026-12-24",
+          "evidence_kind": "cms_same_id",
+          "source_id": "168414",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168414"
+        },
+        {
+          "game": "zzz",
+          "english_name": "Starbound Rendezvous",
+          "japanese_name": "星路を辿って、約束へ",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/168414",
+          "source_type": "official",
+          "reviewed_on": "2026-12-24",
+          "evidence_kind": "cms_same_id",
+          "source_id": "168414",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168414"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "\"Unbelievable Heart!\" Event Details",
+      "japanese_name": "胸の想いはマカフシギ！",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "\"Unbelievable Heart!\" Event Details",
+          "japanese_name": "胸の想いはマカフシギ！",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/168282",
+          "source_type": "official",
+          "reviewed_on": "2026-12-24",
+          "evidence_kind": "cms_same_id",
+          "source_id": "168282",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168282"
+        },
+        {
+          "game": "zzz",
+          "english_name": "Unbelievable Heart!",
+          "japanese_name": "胸の想いはマカフシギ！",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/168282",
+          "source_type": "official",
+          "reviewed_on": "2026-12-24",
+          "evidence_kind": "cms_same_id",
+          "source_id": "168282",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168282"
+        }
+      ]
     }
   ]
 }
