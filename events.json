@@ -2088,6 +2088,36 @@
     "url": "https://www.hoyolab.com/article/47546927"
   },
   {
+    "id": "reviewed-event-endfield-explore-login-2026-11-25",
+    "game": "endfield",
+    "name": "「気ままな探索」スタンプラリー",
+    "kind": "ログイン",
+    "start": "2026-11-25",
+    "end": "2026-12-23",
+    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_zone": "JST",
+    "source_status": "日本語公式告知・Asiaサーバー時刻をJST換算",
+    "end_time": "12:59",
+    "start_label": "バージョン開始後・時刻未確認"
+  },
+  {
+    "id": "reviewed-event-endfield-mushroom-guide-2026-11-25",
+    "game": "endfield",
+    "name": "キノコ！胞子！きんかく！",
+    "kind": "イベント",
+    "start": "2026-11-25",
+    "end": "2026-12-23",
+    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_zone": "JST",
+    "source_status": "日本語公式告知・Asiaサーバー時刻をJST換算",
+    "end_time": "13:00",
+    "start_label": "バージョン開始後・時刻未確認"
+  },
+  {
     "id": "official-gacha-endfield-b82c9760d3868cd6dcbf",
     "game": "endfield",
     "kind": "新キャラガチャ",
@@ -2220,11 +2250,27 @@
   {
     "id": "activity-d3f63c29183dc408922b",
     "game": "genshin",
-    "name": "Imaginarium Theater: Pyro / Hydro / Geo",
+    "name": "幻想シアター：炎／水／岩",
     "start": "2026-12-01",
     "end": "2027-01-01",
     "kind": "チャレンジ",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Imaginarium Theater: Pyro / Hydro / Geo"
+  },
+  {
+    "id": "reviewed-event-endfield-monument-2026-12-02",
+    "game": "endfield",
+    "name": "記念碑が示すもの・暴虐",
+    "kind": "チャレンジ",
+    "start": "2026-12-02",
+    "end": "2026-12-23",
+    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_zone": "JST",
+    "source_status": "日本語公式告知・Asiaサーバー時刻をJST換算",
+    "start_time": "13:00",
+    "end_time": "05:00"
   },
   {
     "id": "wiki-hsr-gacha-cff3b35f1538478133f5",
@@ -2323,51 +2369,6 @@
     "end_time": "15:59"
   },
   {
-    "id": "activity-2bfe745f9f43a32ddf4c",
-    "game": "zzz",
-    "name": "Enigma of the Labyrinth: Auction Tycoon",
-    "start": "2026-12-02",
-    "end": "2027-01-13",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-b6bdc4643bd28281af5d",
-    "game": "zzz",
-    "name": "Lost in a Theatrical Dream",
-    "start": "2026-12-02",
-    "end": "2027-01-12",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-3be2656ca7f9fd4d5d88",
-    "game": "zzz",
-    "name": "Opening Act: Enter the Knight",
-    "start": "2026-12-02",
-    "end": "2027-01-13",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-084fa125ffd5519cf3d4",
-    "game": "zzz",
-    "name": "Potential Hypothesis: Thundering Feather",
-    "start": "2026-12-02",
-    "end": "2027-01-13",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-883719bbdcf75e95017d",
-    "game": "zzz",
-    "name": "Special Visitor",
-    "start": "2026-12-02",
-    "end": "2027-02-24",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
     "id": "official-gacha-zzz-0915bc58e6c8119c03af",
     "game": "zzz",
     "kind": "ガチャ（新規・復刻未確認）",
@@ -2379,6 +2380,16 @@
     "official_url": "https://zenless.hoyoverse.com/ja-jp/news/167503",
     "source_status": "公式日本語告知・開始時刻不明",
     "start_evidence_url": "https://zenless.hoyoverse.com/ja-jp/news/167562"
+  },
+  {
+    "id": "activity-883719bbdcf75e95017d",
+    "game": "zzz",
+    "name": "スペシャルゲスト",
+    "start": "2026-12-02",
+    "end": "2027-02-24",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Special Visitor"
   },
   {
     "id": "zzz-maintenance-20261202",
@@ -2395,6 +2406,16 @@
     "url": "https://www.hoyolab.com/article/47606997"
   },
   {
+    "id": "activity-084fa125ffd5519cf3d4",
+    "game": "zzz",
+    "name": "ポテンシャル予行・大侠と淑女",
+    "start": "2026-12-02",
+    "end": "2027-01-13",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Potential Hypothesis: Thundering Feather"
+  },
+  {
     "id": "official-gacha-zzz-a5d44e3778b6b2bd0669",
     "game": "zzz",
     "kind": "ガチャ（新規・復刻未確認）",
@@ -2406,6 +2427,16 @@
     "official_url": "https://zenless.hoyoverse.com/ja-jp/news/167503",
     "source_status": "公式日本語告知・開始時刻不明",
     "start_evidence_url": "https://zenless.hoyoverse.com/ja-jp/news/167562"
+  },
+  {
+    "id": "activity-3be2656ca7f9fd4d5d88",
+    "game": "zzz",
+    "name": "創作上演会：ナイトの初陣",
+    "start": "2026-12-02",
+    "end": "2027-01-13",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Opening Act: Enter the Knight"
   },
   {
     "id": "official-gacha-zzz-1573ca0087bc143318b6",
@@ -2431,6 +2462,16 @@
     "original_name": "All-New Program"
   },
   {
+    "id": "activity-b6bdc4643bd28281af5d",
+    "game": "zzz",
+    "name": "泡沫の劇はいずこへ帰る",
+    "start": "2026-12-02",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Lost in a Theatrical Dream"
+  },
+  {
     "id": "official-gacha-zzz-f4202597b9561b6ddb60",
     "game": "zzz",
     "kind": "武器・装備ガチャ",
@@ -2442,6 +2483,16 @@
     "official_url": "https://zenless.hoyoverse.com/ja-jp/news/167503",
     "source_status": "公式日本語告知・開始時刻不明",
     "start_evidence_url": "https://zenless.hoyoverse.com/ja-jp/news/167562"
+  },
+  {
+    "id": "activity-2bfe745f9f43a32ddf4c",
+    "game": "zzz",
+    "name": "迷い路の謎：競売王への道",
+    "start": "2026-12-02",
+    "end": "2027-01-13",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Enigma of the Labyrinth: Auction Tycoon"
   },
   {
     "id": "activity-aac21e5be04b2086c727",
@@ -2608,13 +2659,29 @@
     "original_name": "Where the Wind Leads"
   },
   {
+    "id": "reviewed-event-endfield-supply-2026-12-09",
+    "game": "endfield",
+    "name": "理性補給（Asia）",
+    "kind": "イベント",
+    "start": "2026-12-09",
+    "end": "2026-12-16",
+    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_zone": "JST",
+    "source_status": "日本語公式告知・Asiaサーバー時刻をJST換算",
+    "start_time": "05:00",
+    "end_time": "05:00"
+  },
+  {
     "id": "activity-79c5f97dadf11ce0f6e0",
     "game": "zzz",
-    "name": "Speak Your Mind Tea Party!",
+    "name": "おしゃべりはお茶会で！",
     "start": "2026-12-09",
     "end": "2027-01-04",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Speak Your Mind Tea Party!"
   },
   {
     "id": "arknights-gacha-8a49f8d5e601ff655722",
@@ -2922,6 +2989,36 @@
     "source_status": "アークナイツ日本語Wiki"
   },
   {
+    "id": "reviewed-event-endfield-carrot-2026-12-16",
+    "game": "endfield",
+    "name": "『ラッキーキャロット』のわくわくゲーム",
+    "kind": "イベント",
+    "start": "2026-12-16",
+    "end": null,
+    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_zone": "JST",
+    "source_status": "公式開始日確認済み・終了日未定",
+    "start_time": "13:00",
+    "end_note": "バージョンアップメンテナンス前"
+  },
+  {
+    "id": "reviewed-event-endfield-mimino-reward-2026-12-16",
+    "game": "endfield",
+    "name": "ただいま着任であります！",
+    "kind": "イベント",
+    "start": "2026-12-16",
+    "end": null,
+    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_zone": "JST",
+    "source_status": "公式開始日確認済み・終了日未定",
+    "start_time": "13:00",
+    "end_note": "バージョンアップメンテナンス前"
+  },
+  {
     "id": "official-gacha-endfield-4f5bfc2a3387c34ce18b",
     "game": "endfield",
     "kind": "復刻キャラガチャ",
@@ -2937,6 +3034,36 @@
     "open_end_checked_on": "2026-12-23"
   },
   {
+    "id": "reviewed-event-endfield-war-echo-2026-12-16",
+    "game": "endfield",
+    "name": "戦争残響・警戒シーズン",
+    "kind": "チャレンジ",
+    "start": "2026-12-16",
+    "end": null,
+    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_zone": "JST",
+    "source_status": "公式開始日確認済み・終了日未定",
+    "start_time": "13:00",
+    "end_note": "バージョンアップメンテナンス前"
+  },
+  {
+    "id": "reviewed-event-endfield-arena-2026-12-16",
+    "game": "endfield",
+    "name": "方興！アリーナ！",
+    "kind": "チャレンジ",
+    "start": "2026-12-16",
+    "end": null,
+    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_zone": "JST",
+    "source_status": "公式開始日確認済み・終了日未定",
+    "start_time": "13:00",
+    "end_note": "バージョンアップメンテナンス前"
+  },
+  {
     "id": "official-gacha-endfield-0bb91f4172bf0b1d6771",
     "game": "endfield",
     "kind": "武器・装備ガチャ",
@@ -2950,42 +3077,6 @@
     "start_time": "13:00",
     "end_note": "バージョンアップメンテナンス前",
     "open_end_checked_on": "2026-12-23"
-  },
-  {
-    "id": "activity-af455dbfaadff06e8c56",
-    "game": "genshin",
-    "name": "\"Bequeathed Bounty\"",
-    "start": "2026-12-16",
-    "end": "2027-01-25",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-03e913f7bb813776bce6",
-    "game": "genshin",
-    "name": "\"Genius Invokation TCG\" The Forge Realm's Temper: Game of Wits",
-    "start": "2026-12-16",
-    "end": "2027-01-26",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-69cb252801afab016fe3",
-    "game": "genshin",
-    "name": "Archon Quest \"The World She Loves\" Limited-Time Rewards",
-    "start": "2026-12-16",
-    "end": "2027-01-26",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-1fe49ded60a08d695bfd",
-    "game": "genshin",
-    "name": "Spiral Abyss: Glistening Moon",
-    "start": "2026-12-16",
-    "end": "2027-01-16",
-    "kind": "チャレンジ",
-    "source_status": "外部API・要確認"
   },
   {
     "id": "genshin-extra-47811352-4209d088",
@@ -3010,6 +3101,16 @@
     "url": "https://www.hoyolab.com/article/47808675"
   },
   {
+    "id": "activity-03e913f7bb813776bce6",
+    "game": "genshin",
+    "name": "「七聖召喚」鋳境の研鑽：巧妙なる思考の戦い",
+    "start": "2026-12-16",
+    "end": "2027-01-26",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "\"Genius Invokation TCG\" The Forge Realm's Temper: Game of Wits"
+  },
+  {
     "id": "official-genshin-gacha-91688d61147de1b7541f",
     "game": "genshin",
     "kind": "ガチャ（新規・復刻未確認）",
@@ -3030,6 +3131,16 @@
     "source_status": "公式日本語告知・日付のみ・要確認"
   },
   {
+    "id": "activity-af455dbfaadff06e8c56",
+    "game": "genshin",
+    "name": "恵贈紀行",
+    "start": "2026-12-16",
+    "end": "2027-01-25",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "\"Bequeathed Bounty\""
+  },
+  {
     "id": "official-genshin-gacha-adf4afb71c863d5794c1",
     "game": "genshin",
     "kind": "武器・装備ガチャ",
@@ -3038,6 +3149,16 @@
     "end": "2027-01-05",
     "official_url": "https://genshin.hoyoverse.com/ja/news/detail/168308",
     "source_status": "公式日本語告知・日付のみ・要確認"
+  },
+  {
+    "id": "activity-1fe49ded60a08d695bfd",
+    "game": "genshin",
+    "name": "深境螺旋：霰光の月",
+    "start": "2026-12-16",
+    "end": "2027-01-16",
+    "kind": "チャレンジ",
+    "source_status": "外部API・要確認",
+    "original_name": "Spiral Abyss: Glistening Moon"
   },
   {
     "id": "official-genshin-gacha-eb7c11f76f29a712c608",
@@ -3050,13 +3171,24 @@
     "source_status": "公式日本語告知・日付のみ・要確認"
   },
   {
+    "id": "activity-69cb252801afab016fe3",
+    "game": "genshin",
+    "name": "魔神任務「彼女が愛する世界」期間限定報酬",
+    "start": "2026-12-16",
+    "end": "2027-01-26",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Archon Quest \"The World She Loves\" Limited-Time Rewards"
+  },
+  {
     "id": "activity-3f67e6335b3a7217f2d4",
     "game": "zzz",
-    "name": "Unbelievable Heart!",
+    "name": "胸の想いはマカフシギ！",
     "start": "2026-12-16",
     "end": "2027-01-04",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Unbelievable Heart!"
   },
   {
     "id": "arknights-gacha-15a562822b09b432a797",
@@ -3175,11 +3307,12 @@
   {
     "id": "activity-75214837ebe0689e1841",
     "game": "genshin",
-    "name": "A Study in Divergence",
+    "name": "相違探求の理",
     "start": "2026-12-18",
     "end": "2026-12-28",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "A Study in Divergence"
   },
   {
     "id": "zzz-predicted-deadly-20261218",
@@ -3344,13 +3477,34 @@
     "end_time": "12:59"
   },
   {
-    "id": "activity-40f04b9d67f6173641d4",
-    "game": "genshin",
-    "name": "Stygian Onslaught",
+    "id": "reviewed-event-arknights-explorer-beagle-2026-12-23",
+    "game": "arknights",
+    "name": "堕落者の黒流樹海・実践者名簿（ビーグル）",
+    "kind": "チャレンジ",
     "start": "2026-12-23",
-    "end": "2027-01-26",
+    "end": "2027-02-01",
+    "official_url": "https://arknights.jp/news/5365",
+    "url": "https://arknights.jp/news/5365",
+    "time_source_url": "https://arknights.jp/news/5365",
+    "time_zone": "JST",
+    "source_status": "日本語公式告知・JST",
+    "start_time": "21:30",
+    "end_time": "03:59"
+  },
+  {
+    "id": "reviewed-event-endfield-sorting-2026-12-23",
+    "game": "endfield",
+    "name": "仕分けの達人",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "start": "2026-12-23",
+    "end": null,
+    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_zone": "JST",
+    "source_status": "公式開始日確認済み・終了日未定",
+    "start_time": "13:00",
+    "end_note": "バージョンアップメンテナンス前"
   },
   {
     "id": "genshin-extra-47893012-4f8829c6",
@@ -3362,6 +3516,16 @@
     "source_status": "HoYoLAB公式・日付のみ（地域別時刻は未確定）",
     "official_url": "https://www.hoyolab.com/article/47893012",
     "url": "https://www.hoyolab.com/article/47893012"
+  },
+  {
+    "id": "activity-40f04b9d67f6173641d4",
+    "game": "genshin",
+    "name": "幽境の激戦",
+    "start": "2026-12-23",
+    "end": "2027-01-26",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Stygian Onslaught"
   },
   {
     "id": "activity-b357295ee4795f832604",
@@ -3566,20 +3730,22 @@
   {
     "id": "activity-8d8084f9d8d053a26022",
     "game": "zzz",
-    "name": "Operation Maximum Decibels",
+    "name": "フルボリュームバトル！",
     "start": "2026-12-23",
     "end": "2027-01-12",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Operation Maximum Decibels"
   },
   {
     "id": "activity-45eaebec8af34787157a",
     "game": "zzz",
-    "name": "Starbound Rendezvous",
+    "name": "星路を辿って、約束へ",
     "start": "2026-12-23",
     "end": "2027-01-12",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Starbound Rendezvous"
   },
   {
     "id": "activity-a125c4f2c9e68f61a821",
@@ -3623,13 +3789,29 @@
     "source_status": "外部API・要確認"
   },
   {
+    "id": "reviewed-event-endfield-supply-2026-12-31",
+    "game": "endfield",
+    "name": "理性補給（Asia）",
+    "kind": "イベント",
+    "start": "2026-12-31",
+    "end": "2027-01-07",
+    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
+    "time_zone": "JST",
+    "source_status": "日本語公式告知・Asiaサーバー時刻をJST換算",
+    "start_time": "05:00",
+    "end_time": "05:00"
+  },
+  {
     "id": "activity-0fdde1188ecb900dd4be",
     "game": "genshin",
-    "name": "Songs of the Wind and Flowers",
+    "name": "風の歌と花の名",
     "start": "2026-12-31",
     "end": "2027-01-18",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Songs of the Wind and Flowers"
   },
   {
     "id": "activity-12204b085f7b7844c625",
@@ -3643,29 +3825,12 @@
   {
     "id": "activity-f216e1fccdc045a34565",
     "game": "genshin",
-    "name": "Imaginarium Theater: Electro / Cryo / Anemo",
+    "name": "幻想シアター：雷／氷／風",
     "start": "2027-01-01",
     "end": "2027-02-01",
     "kind": "チャレンジ",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-465c36a34bc5a2499b00",
-    "game": "zzz",
-    "name": "Snap! Tracking Hot Topics!",
-    "start": "2027-01-01",
-    "end": "2027-01-12",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-37b1a026b26522ba901b",
-    "game": "zzz",
-    "name": "Surprises Are on the Way",
-    "start": "2027-01-01",
-    "end": "2027-01-12",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Imaginarium Theater: Electro / Cryo / Anemo"
   },
   {
     "id": "zzz-predicted-deadly-20270101",
@@ -3692,6 +3857,26 @@
     "start_confirmation_pending": true,
     "end_note": "個別の終了日時は未発表",
     "open_end_checked_on": "2026-12-23"
+  },
+  {
+    "id": "activity-465c36a34bc5a2499b00",
+    "game": "zzz",
+    "name": "パシャリ！特ダネ最前線！",
+    "start": "2027-01-01",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Snap! Tracking Hot Topics!"
+  },
+  {
+    "id": "activity-37b1a026b26522ba901b",
+    "game": "zzz",
+    "name": "プレゼントお届け中",
+    "start": "2027-01-01",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Surprises Are on the Way"
   },
   {
     "id": "activity-99740cdf93ddcb0b8fc2",
@@ -3856,11 +4041,12 @@
   {
     "id": "activity-33298000d0a7e78bce26",
     "game": "genshin",
-    "name": "Spiral Abyss: Crowning Moon",
+    "name": "深境螺旋：甲砕の月",
     "start": "2027-01-16",
     "end": "2027-02-16",
     "kind": "チャレンジ",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Spiral Abyss: Crowning Moon"
   },
   {
     "id": "activity-e58eb71997814abbfbfd",
@@ -3898,170 +4084,5 @@
     "kind": "イベント",
     "source_status": "外部API・要確認",
     "original_name": "Chord Cleansing"
-  },
-  {
-    "id": "reviewed-event-endfield-explore-login-2026-11-25",
-    "game": "endfield",
-    "name": "「気ままな探索」スタンプラリー",
-    "kind": "ログイン",
-    "start": "2026-11-25",
-    "end": "2026-12-23",
-    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_zone": "JST",
-    "source_status": "日本語公式告知・Asiaサーバー時刻をJST換算",
-    "end_time": "12:59",
-    "start_label": "バージョン開始後・時刻未確認"
-  },
-  {
-    "id": "reviewed-event-endfield-mushroom-guide-2026-11-25",
-    "game": "endfield",
-    "name": "キノコ！胞子！きんかく！",
-    "kind": "イベント",
-    "start": "2026-11-25",
-    "end": "2026-12-23",
-    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_zone": "JST",
-    "source_status": "日本語公式告知・Asiaサーバー時刻をJST換算",
-    "end_time": "13:00",
-    "start_label": "バージョン開始後・時刻未確認"
-  },
-  {
-    "id": "reviewed-event-endfield-supply-2026-12-09",
-    "game": "endfield",
-    "name": "理性補給（Asia）",
-    "kind": "イベント",
-    "start": "2026-12-09",
-    "end": "2026-12-16",
-    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_zone": "JST",
-    "source_status": "日本語公式告知・Asiaサーバー時刻をJST換算",
-    "start_time": "05:00",
-    "end_time": "05:00"
-  },
-  {
-    "id": "reviewed-event-endfield-supply-2026-12-31",
-    "game": "endfield",
-    "name": "理性補給（Asia）",
-    "kind": "イベント",
-    "start": "2026-12-31",
-    "end": "2027-01-07",
-    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_zone": "JST",
-    "source_status": "日本語公式告知・Asiaサーバー時刻をJST換算",
-    "start_time": "05:00",
-    "end_time": "05:00"
-  },
-  {
-    "id": "reviewed-event-endfield-monument-2026-12-02",
-    "game": "endfield",
-    "name": "記念碑が示すもの・暴虐",
-    "kind": "チャレンジ",
-    "start": "2026-12-02",
-    "end": "2026-12-23",
-    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_zone": "JST",
-    "source_status": "日本語公式告知・Asiaサーバー時刻をJST換算",
-    "start_time": "13:00",
-    "end_time": "05:00"
-  },
-  {
-    "id": "reviewed-event-endfield-arena-2026-12-16",
-    "game": "endfield",
-    "name": "方興！アリーナ！",
-    "kind": "チャレンジ",
-    "start": "2026-12-16",
-    "end": null,
-    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_zone": "JST",
-    "source_status": "公式開始日確認済み・終了日未定",
-    "start_time": "13:00",
-    "end_note": "バージョンアップメンテナンス前"
-  },
-  {
-    "id": "reviewed-event-endfield-war-echo-2026-12-16",
-    "game": "endfield",
-    "name": "戦争残響・警戒シーズン",
-    "kind": "チャレンジ",
-    "start": "2026-12-16",
-    "end": null,
-    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_zone": "JST",
-    "source_status": "公式開始日確認済み・終了日未定",
-    "start_time": "13:00",
-    "end_note": "バージョンアップメンテナンス前"
-  },
-  {
-    "id": "reviewed-event-endfield-carrot-2026-12-16",
-    "game": "endfield",
-    "name": "『ラッキーキャロット』のわくわくゲーム",
-    "kind": "イベント",
-    "start": "2026-12-16",
-    "end": null,
-    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_zone": "JST",
-    "source_status": "公式開始日確認済み・終了日未定",
-    "start_time": "13:00",
-    "end_note": "バージョンアップメンテナンス前"
-  },
-  {
-    "id": "reviewed-event-endfield-mimino-reward-2026-12-16",
-    "game": "endfield",
-    "name": "ただいま着任であります！",
-    "kind": "イベント",
-    "start": "2026-12-16",
-    "end": null,
-    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_zone": "JST",
-    "source_status": "公式開始日確認済み・終了日未定",
-    "start_time": "13:00",
-    "end_note": "バージョンアップメンテナンス前"
-  },
-  {
-    "id": "reviewed-event-endfield-sorting-2026-12-23",
-    "game": "endfield",
-    "name": "仕分けの達人",
-    "kind": "イベント",
-    "start": "2026-12-23",
-    "end": null,
-    "official_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_source_url": "https://endfield.gryphline.com/ja-jp/news/0740",
-    "time_zone": "JST",
-    "source_status": "公式開始日確認済み・終了日未定",
-    "start_time": "13:00",
-    "end_note": "バージョンアップメンテナンス前"
-  },
-  {
-    "id": "reviewed-event-arknights-explorer-beagle-2026-12-23",
-    "game": "arknights",
-    "name": "堕落者の黒流樹海・実践者名簿（ビーグル）",
-    "kind": "チャレンジ",
-    "start": "2026-12-23",
-    "end": "2027-02-01",
-    "official_url": "https://arknights.jp/news/5365",
-    "url": "https://arknights.jp/news/5365",
-    "time_source_url": "https://arknights.jp/news/5365",
-    "time_zone": "JST",
-    "source_status": "日本語公式告知・JST",
-    "start_time": "21:30",
-    "end_time": "03:59"
   }
 ]

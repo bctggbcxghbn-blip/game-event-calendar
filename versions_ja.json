@@ -16,7 +16,7 @@
       "status": "current_estimate",
       "official_url": "https://genshin.hoyoverse.com/ja/news/detail/168359",
       "region": "JP",
-      "checked_at": "2026-12-23T14:15:51.178567+09:00",
+      "checked_at": "2026-12-23T15:07:50.136055+09:00",
       "effective_from": null,
       "announced_release_date": "2026-12-16",
       "evidence_kind": "official_release_article_and_maintenance_date",
@@ -69,7 +69,7 @@
       "status": "availability_unconfirmed",
       "official_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
       "region": "JP",
-      "checked_at": "2026-12-23T14:15:51.178567+09:00",
+      "checked_at": "2026-12-23T15:07:50.136055+09:00",
       "effective_from": null,
       "announced_release_date": "2026-12-23",
       "evidence_kind": "hsr_official_release_and_maintenance",
@@ -114,7 +114,7 @@
       "status": "availability_unconfirmed",
       "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
       "region": "JP",
-      "checked_at": "2026-12-23T14:15:51.178567+09:00",
+      "checked_at": "2026-12-23T15:07:50.136055+09:00",
       "effective_from": null,
       "announced_release_date": "2026-12-23",
       "evidence_kind": "jp_patch_notes_after_maintenance",
@@ -140,7 +140,7 @@
     "version_kind": "named_reference",
     "status": "released_candidate",
     "official_url": "https://endfield.gryphline.com/ja-jp/news/7011",
-    "checked_at": "2026-12-23T05:15:55.705281+00:00",
+    "checked_at": "2026-12-23T06:07:54.831375+00:00",
     "effective_from": null,
     "expires_at": null,
     "region": "JP",
@@ -156,6 +156,6 @@
       "https://endfield.gryphline.com/ja-jp/news/9569"
     ],
     "reference_source": "https://bannerhistory.app/ja/endfield-pickup-formula",
-    "reference_checked_at": "2026-12-23T05:16:28.223118+00:00"
+    "reference_checked_at": "2026-12-23T06:08:25.311259+00:00"
   }
 }
