@@ -36,6 +36,1094 @@
           "evidence_kind": "source_record_pair"
         }
       ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "\"A Study in Divergence\" Event: Difference Check Challenge",
+      "japanese_name": "相違探求の理",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "\"A Study in Divergence\" Event: Difference Check Challenge",
+          "japanese_name": "相違探求の理",
+          "source_url": "https://www.hoyolab.com/article/47811355?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47811355",
+          "english_source_url": "https://www.hoyolab.com/article/47811355?lang=en-us"
+        },
+        {
+          "game": "genshin",
+          "english_name": "A Study in Divergence",
+          "japanese_name": "相違探求の理",
+          "source_url": "https://www.hoyolab.com/article/47811355?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47811355",
+          "english_source_url": "https://www.hoyolab.com/article/47811355?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "\"Bequeathed Bounty\"",
+      "japanese_name": "恵贈紀行",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Bequeathed Bounty",
+          "japanese_name": "恵贈紀行",
+          "source_url": "https://genshin.hoyoverse.com/ja/news/detail/168316",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same official preview numbered panel 11; matching BP reward images; English title exactly Bequeathed Bounty, JP 恵贈紀行.",
+          "english_source_url": "https://genshin.hoyoverse.com/en/news/detail/168316",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "\"Frames of Fierce Splendor\" Event: Photography Challenge",
+      "japanese_name": "凛影の記録",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "\"Frames of Fierce Splendor\" Event: Photography Challenge",
+          "japanese_name": "凛影の記録",
+          "source_url": "https://www.hoyolab.com/article/47558481?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47558481",
+          "english_source_url": "https://www.hoyolab.com/article/47558481?lang=en-us"
+        },
+        {
+          "game": "genshin",
+          "english_name": "Frames of Fierce Splendor",
+          "japanese_name": "凛影の記録",
+          "source_url": "https://www.hoyolab.com/article/47558481?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47558481",
+          "english_source_url": "https://www.hoyolab.com/article/47558481?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "\"Genius Invokation TCG\" Heated Battle Mode: Sprinting Stratagems",
+      "japanese_name": "「七聖召喚」熱闘モード：奇策！スピード勝負",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "\"Genius Invokation TCG\" Heated Battle Mode: Sprinting Stratagems",
+          "japanese_name": "「七聖召喚」熱闘モード：奇策！スピード勝負",
+          "source_url": "https://www.hoyolab.com/article/42818115?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Verified same ID official recurring event; name only, historical date not reused.",
+          "english_source_url": "https://www.hoyolab.com/article/42818115?lang=en-us",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "\"Genius Invokation TCG\" The Forge Realm's Temper: Game of Wits",
+      "japanese_name": "「七聖召喚」鋳境の研鑽：巧妙なる思考の戦い",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "\"Genius Invokation TCG\" The Forge Realm's Temper: Game of Wits",
+          "japanese_name": "「七聖召喚」鋳境の研鑽：巧妙なる思考の戦い",
+          "source_url": "https://www.hoyolab.com/article/47788143?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_list_same_id",
+          "source_id": "47788143",
+          "english_source_url": "https://www.hoyolab.com/article/47788143?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "\"Ley Line Overflow\" Event - Double Drops From Blossoms of Wealth and Blossoms of Revelation!",
+      "japanese_name": "地脈の奔流",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "\"Ley Line Overflow\" Event - Double Drops From Blossoms of Wealth and Blossoms of Revelation!",
+          "japanese_name": "地脈の奔流",
+          "source_url": "https://www.hoyolab.com/article/47654970?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47654970",
+          "english_source_url": "https://www.hoyolab.com/article/47654970?lang=en-us"
+        },
+        {
+          "game": "genshin",
+          "english_name": "Ley Line Overflow",
+          "japanese_name": "地脈の奔流",
+          "source_url": "https://www.hoyolab.com/article/47654970?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47654970",
+          "english_source_url": "https://www.hoyolab.com/article/47654970?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "\"Stress Block Smashing Project\" Event: Digging Challenge",
+      "japanese_name": "ブロックスマッシュ・リフレッシュ",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "\"Stress Block Smashing Project\" Event: Digging Challenge",
+          "japanese_name": "ブロックスマッシュ・リフレッシュ",
+          "source_url": "https://www.hoyolab.com/article/47482557?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47482557",
+          "english_source_url": "https://www.hoyolab.com/article/47482557?lang=en-us"
+        },
+        {
+          "game": "genshin",
+          "english_name": "Stress Block Smashing Project",
+          "japanese_name": "ブロックスマッシュ・リフレッシュ",
+          "source_url": "https://www.hoyolab.com/article/47482557?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47482557",
+          "english_source_url": "https://www.hoyolab.com/article/47482557?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "A Study in Divergence",
+      "japanese_name": "相違探求の理",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "A Study in Divergence",
+          "japanese_name": "相違探求の理",
+          "source_url": "https://www.hoyolab.com/article/47811355?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47811355",
+          "english_source_url": "https://www.hoyolab.com/article/47811355?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Archon Quest \"The World She Loves\" Limited-Time Rewards",
+      "japanese_name": "魔神任務「彼女が愛する世界」期間限定報酬",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Archon Quest \"The World She Loves\" Limited-Time Rewards",
+          "japanese_name": "魔神任務「彼女が愛する世界」期間限定報酬",
+          "source_url": "https://genshin.hoyoverse.com/ja/news/detail/168316",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same official preview panel 04 and same-ID official details 47788142 exhaustively identify limited-time mission rewards.",
+          "english_source_url": "https://genshin.hoyoverse.com/en/news/detail/168316",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Frames of Fierce Splendor",
+      "japanese_name": "凛影の記録",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Frames of Fierce Splendor",
+          "japanese_name": "凛影の記録",
+          "source_url": "https://www.hoyolab.com/article/47558481?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47558481",
+          "english_source_url": "https://www.hoyolab.com/article/47558481?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Imaginarium Theater: Electro / Cryo / Anemo",
+      "japanese_name": "幻想シアター：雷／氷／風",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Imaginarium Theater: Electro / Cryo / Anemo",
+          "japanese_name": "幻想シアター：雷／氷／風",
+          "source_url": "https://genshin.hoyoverse.com/ja/news/detail/168359",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same official 7.3 patch section IX, explicit opening Jan 1 and identical ordered elements.",
+          "english_source_url": "https://genshin.hoyoverse.com/en/news/detail/168359",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Imaginarium Theater: Pyro / Hydro / Geo",
+      "japanese_name": "幻想シアター：炎／水／岩",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Imaginarium Theater: Pyro / Hydro / Geo",
+          "japanese_name": "幻想シアター：炎／水／岩",
+          "source_url": "https://www.hoyolab.com/article/47306125?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same official 7.2 patch section IX, explicit opening Dec 1 and identical ordered elements.",
+          "english_source_url": "https://www.hoyolab.com/article/47306125?lang=en-us",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Ley Line Overflow",
+      "japanese_name": "地脈の奔流",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Ley Line Overflow",
+          "japanese_name": "地脈の奔流",
+          "source_url": "https://www.hoyolab.com/article/47654970?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47654970",
+          "english_source_url": "https://www.hoyolab.com/article/47654970?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Songs of the Wind and Flowers",
+      "japanese_name": "風の歌と花の名",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Songs of the Wind and Flowers",
+          "japanese_name": "風の歌と花の名",
+          "source_url": "https://genshin.hoyoverse.com/ja/news/detail/168316",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Reviewed external alias of official The Wind's Refrain, the Flower's Name; same theme and event period Dec31-Jan18, paired panel 07 with identical rewards and illustration; dates not modified.",
+          "english_source_url": "https://genshin.hoyoverse.com/en/news/detail/168316",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Spiral Abyss: Crowning Moon",
+      "japanese_name": "深境螺旋：甲砕の月",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Spiral Abyss: Crowning Moon",
+          "japanese_name": "深境螺旋：甲砕の月",
+          "source_url": "https://genshin.hoyoverse.com/ja/news/detail/168359",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same official 7.3 patch section X, Jan16 cycle and shield shockwave effect.",
+          "english_source_url": "https://genshin.hoyoverse.com/en/news/detail/168359",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Spiral Abyss: Glistening Moon",
+      "japanese_name": "深境螺旋：霰光の月",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Spiral Abyss: Glistening Moon",
+          "japanese_name": "深境螺旋：霰光の月",
+          "source_url": "https://www.hoyolab.com/article/47306125?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same official 7.2 patch section X, Dec16 cycle and 6-stack shockwave effect.",
+          "english_source_url": "https://www.hoyolab.com/article/47306125?lang=en-us",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Stress Block Smashing Project",
+      "japanese_name": "ブロックスマッシュ・リフレッシュ",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Stress Block Smashing Project",
+          "japanese_name": "ブロックスマッシュ・リフレッシュ",
+          "source_url": "https://www.hoyolab.com/article/47482557?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47482557",
+          "english_source_url": "https://www.hoyolab.com/article/47482557?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Stygian Onslaught",
+      "japanese_name": "幽境の激戦",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Stygian Onslaught",
+          "japanese_name": "幽境の激戦",
+          "source_url": "https://www.hoyolab.com/article/47893012?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_list_same_id",
+          "source_id": "47893012",
+          "english_source_url": "https://www.hoyolab.com/article/47893012?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "The \"Miliastra Wonderland: Moments to Treasure\" web event is now live for a limited time!",
+      "japanese_name": "Webイベント「幻境メモリアル」が期間限定で開催中です！",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "The \"Miliastra Wonderland: Moments to Treasure\" web event is now live for a limited time!",
+          "japanese_name": "Webイベント「幻境メモリアル」が期間限定で開催中です！",
+          "source_url": "https://www.hoyolab.com/article/47579095?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47579095",
+          "english_source_url": "https://www.hoyolab.com/article/47579095?lang=en-us"
+        },
+        {
+          "game": "genshin",
+          "english_name": "The \"Miliastra Wonderland: Moments to Treasure\" web event is now live for a limited time!",
+          "japanese_name": "Webイベント「幻境メモリアル」が期間限定で開催中です！",
+          "source_url": "https://genshin.hoyoverse.com/ja/news/detail/167477",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "cms_same_id",
+          "source_id": "167477",
+          "english_source_url": "https://genshin.hoyoverse.com/en/news/detail/167477"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "The new limited-time web event \"Long Night\" is now available",
+      "japanese_name": "Webイベント「長き夜」期間限定開催中！",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "The new limited-time web event \"Long Night\" is now available",
+          "japanese_name": "Webイベント「長き夜」期間限定開催中！",
+          "source_url": "https://www.hoyolab.com/article/47654973?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47654973",
+          "english_source_url": "https://www.hoyolab.com/article/47654973?lang=en-us"
+        },
+        {
+          "game": "genshin",
+          "english_name": "The new limited-time web event \"Long Night\" is now available",
+          "japanese_name": "Webイベント「長き夜」期間限定開催中！",
+          "source_url": "https://genshin.hoyoverse.com/ja/news/detail/167624",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "cms_same_id",
+          "source_id": "167624",
+          "english_source_url": "https://genshin.hoyoverse.com/en/news/detail/167624"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "The new limited-time web event \"Winter Nears Its End\" is now available",
+      "japanese_name": "Webイベント「終わりゆく厳冬」が期間限定で開催中",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "The new limited-time web event \"Winter Nears Its End\" is now available",
+          "japanese_name": "Webイベント「終わりゆく厳冬」が期間限定で開催中",
+          "source_url": "https://www.hoyolab.com/article/47811352?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47811352",
+          "english_source_url": "https://www.hoyolab.com/article/47811352?lang=en-us"
+        },
+        {
+          "game": "genshin",
+          "english_name": "The new limited-time web event \"Winter Nears Its End\" is now available",
+          "japanese_name": "Webイベント「終わりゆく厳冬」が期間限定で開催中",
+          "source_url": "https://genshin.hoyoverse.com/ja/news/detail/168361",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "cms_same_id",
+          "source_id": "168361",
+          "english_source_url": "https://genshin.hoyoverse.com/en/news/detail/168361"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Version 7.1 Event Wishes Notice - Phase II",
+      "japanese_name": "Ver.7.1イベント祈願のお知らせ 第2期",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Version 7.1 Event Wishes Notice - Phase II",
+          "japanese_name": "Ver.7.1イベント祈願のお知らせ　第2期",
+          "source_url": "https://www.hoyolab.com/article/47010361?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47010361",
+          "english_source_url": "https://www.hoyolab.com/article/47010361?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Version 7.1 Share HoYoverse Top-Up Center Event: Win Primogems, Phase 2",
+      "japanese_name": "Ver.7.1 HoYoverseチャージセンターをシェアして原石ゲット——第2弾",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Version 7.1 Share HoYoverse Top-Up Center Event: Win Primogems, Phase 2",
+          "japanese_name": "Ver.7.1 HoYoverseチャージセンターをシェアして原石ゲット——第2弾",
+          "source_url": "https://www.hoyolab.com/article/47066240?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47066240",
+          "english_source_url": "https://www.hoyolab.com/article/47066240?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Version 7.2 Event Wishes Notice - Phase II",
+      "japanese_name": "Ver.7.2イベント祈願のお知らせ 第2期",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Version 7.2 Event Wishes Notice - Phase II",
+          "japanese_name": "Ver.7.2イベント祈願のお知らせ 第2期",
+          "source_url": "https://www.hoyolab.com/article/47494924?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47494924",
+          "english_source_url": "https://www.hoyolab.com/article/47494924?lang=en-us"
+        },
+        {
+          "game": "genshin",
+          "english_name": "Version 7.2 Event Wishes Notice - Phase II",
+          "japanese_name": "Ver.7.2イベント祈願のお知らせ 第2期",
+          "source_url": "https://genshin.hoyoverse.com/ja/news/detail/167370",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "cms_same_id",
+          "source_id": "167370",
+          "english_source_url": "https://genshin.hoyoverse.com/en/news/detail/167370"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Version 7.2 Share HoYoverse Top-Up Center Event: Win Primogems, Phase 1",
+      "japanese_name": "Ver.7.2 HoYoverseチャージセンターをシェアして原石ゲット——第1弾",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Version 7.2 Share HoYoverse Top-Up Center Event: Win Primogems, Phase 1",
+          "japanese_name": "Ver.7.2 HoYoverseチャージセンターをシェアして原石ゲット——第1弾",
+          "source_url": "https://www.hoyolab.com/article/47307205?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47307205",
+          "english_source_url": "https://www.hoyolab.com/article/47307205?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Version 7.2 Share HoYoverse Top-Up Center Event: Win Primogems, Phase 2",
+      "japanese_name": "Ver.7.2 HoYoverseチャージセンターをシェアして原石ゲット——第2弾",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Version 7.2 Share HoYoverse Top-Up Center Event: Win Primogems, Phase 2",
+          "japanese_name": "Ver.7.2 HoYoverseチャージセンターをシェアして原石ゲット——第2弾",
+          "source_url": "https://www.hoyolab.com/article/47546927?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47546927",
+          "english_source_url": "https://www.hoyolab.com/article/47546927?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Version 7.2 Update Maintenance Preview（終了予定）",
+      "japanese_name": "Ver.7.2バージョンアップのお知らせ（終了予定）",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Version 7.2 Update Maintenance Preview",
+          "japanese_name": "Ver.7.2バージョンアップのお知らせ",
+          "source_url": "https://www.hoyolab.com/article/47283828?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47283828",
+          "english_source_url": "https://www.hoyolab.com/article/47283828?lang=en-us"
+        },
+        {
+          "game": "genshin",
+          "english_name": "Version 7.2 Update Maintenance Preview",
+          "japanese_name": "Ver.7.2バージョンアップのお知らせ",
+          "source_url": "https://genshin.hoyoverse.com/ja/news/detail/167131",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "cms_same_id",
+          "source_id": "167131",
+          "english_source_url": "https://genshin.hoyoverse.com/en/news/detail/167131"
+        }
+      ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Version 7.3 Share HoYoverse Top-Up Center Event: Win Primogems, Phase 1",
+      "japanese_name": "Ver.7.3 HoYoverseチャージセンターをシェアして原石ゲット——第1弾",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Version 7.3 Share HoYoverse Top-Up Center Event: Win Primogems, Phase 1",
+          "japanese_name": "Ver.7.3 HoYoverseチャージセンターをシェアして原石ゲット——第1弾",
+          "source_url": "https://www.hoyolab.com/article/47808675?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "47808675",
+          "english_source_url": "https://www.hoyolab.com/article/47808675?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "hsr",
+      "english_name": "Apocalyptic Shadow: Celestial Lupine",
+      "japanese_name": "末日の幻影・仙客天狼",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "hsr",
+          "english_name": "Apocalyptic Shadow: Celestial Lupine",
+          "japanese_name": "末日の幻影・仙客天狼",
+          "source_url": "https://www.hoyolab.com/article/46449452?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same official 4.5 update: Aug31 cycle and identical Weakness Break effect.",
+          "english_source_url": "https://www.hoyolab.com/article/46449452?lang=en-us",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "hsr",
+      "english_name": "Grab Your Opening Gifts",
+      "japanese_name": "つかめ、開幕の贈り物！",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "hsr",
+          "english_name": "Grab Your Opening Gifts",
+          "japanese_name": "つかめ、開幕の贈り物！",
+          "source_url": "https://www.hoyolab.com/article/47252072?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_list_same_id",
+          "source_id": "47252072",
+          "english_source_url": "https://www.hoyolab.com/article/47252072?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "hsr",
+      "english_name": "Planar Fissure",
+      "japanese_name": "次元界分裂",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "hsr",
+          "english_name": "Planar Fissure",
+          "japanese_name": "次元界分裂",
+          "source_url": "https://www.hoyolab.com/article/46003718?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_list_same_id",
+          "source_id": "46003718",
+          "english_source_url": "https://www.hoyolab.com/article/46003718?lang=en-us"
+        },
+        {
+          "game": "hsr",
+          "english_name": "Planar Fissure",
+          "japanese_name": "次元界分裂",
+          "source_url": "https://www.hoyolab.com/article/46592346?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_list_same_id",
+          "source_id": "46592346",
+          "english_source_url": "https://www.hoyolab.com/article/46592346?lang=en-us"
+        },
+        {
+          "game": "hsr",
+          "english_name": "Planar Fissure",
+          "japanese_name": "次元界分裂",
+          "source_url": "https://www.hoyolab.com/article/47043223?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_list_same_id",
+          "source_id": "47043223",
+          "english_source_url": "https://www.hoyolab.com/article/47043223?lang=en-us"
+        },
+        {
+          "game": "hsr",
+          "english_name": "Planar Fissure",
+          "japanese_name": "次元界分裂",
+          "source_url": "https://www.hoyolab.com/article/47526861?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "hoyolab_list_same_id",
+          "source_id": "47526861",
+          "english_source_url": "https://www.hoyolab.com/article/47526861?lang=en-us"
+        }
+      ]
+    },
+    {
+      "game": "wuwa",
+      "english_name": "Beyond the Waves: Sierra Buffalo",
+      "japanese_name": "潮騒探検・バッファロー山脈",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "wuwa",
+          "english_name": "Beyond the Waves: Sierra Buffalo",
+          "japanese_name": "潮騒探検・バッファロー山脈",
+          "source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6064",
+          "english_source_url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6037",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "official_parallel_patch_section",
+          "source_id": "6064",
+          "version": "4.0"
+        }
+      ]
+    },
+    {
+      "game": "wuwa",
+      "english_name": "Dream in the Shell",
+      "japanese_name": "殻に宿る夢",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "wuwa",
+          "english_name": "Dream in the Shell",
+          "japanese_name": "殻に宿る夢",
+          "source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6064",
+          "english_source_url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6037",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "official_parallel_patch_section",
+          "source_id": "6064",
+          "version": "4.0"
+        }
+      ]
+    },
+    {
+      "game": "wuwa",
+      "english_name": "Endstate Matrix (Cycle 3)",
+      "japanese_name": "終焉マトリクス・第3シーズン",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "wuwa",
+          "english_name": "Endstate Matrix (Cycle 3)",
+          "japanese_name": "終焉マトリクス・第3シーズン",
+          "source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6064",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same new challenges section, 3rd cycle, version 4.0–4.4; no dates guessed.",
+          "english_source_url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6037",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "wuwa",
+      "english_name": "Gifts of Wilderness",
+      "japanese_name": "荒野のプレゼント",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "wuwa",
+          "english_name": "Gifts of Wilderness",
+          "japanese_name": "荒野のプレゼント",
+          "source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6064",
+          "english_source_url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6037",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "official_parallel_patch_section",
+          "source_id": "6064",
+          "version": "4.0"
+        }
+      ]
+    },
+    {
+      "game": "wuwa",
+      "english_name": "New Federation: An Invitation",
+      "japanese_name": "ネオユニオン・幕開けの誘い",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "wuwa",
+          "english_name": "New Federation: An Invitation",
+          "japanese_name": "ネオユニオン・幕開けの誘い",
+          "source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6064",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same main quest limited-time reward, chapter V act I, 300 Astrites.",
+          "english_source_url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6037",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "wuwa",
+      "english_name": "Square Up: Game of Fate",
+      "japanese_name": "キューブデュエル：フェイト・ギャンビット",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "wuwa",
+          "english_name": "Square Up: Game of Fate",
+          "japanese_name": "キューブデュエル：フェイト・ギャンビット",
+          "source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6064",
+          "english_source_url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6037",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "official_parallel_patch_section",
+          "source_id": "6064",
+          "version": "4.0"
+        }
+      ]
+    },
+    {
+      "game": "wuwa",
+      "english_name": "Sync Simulation",
+      "japanese_name": "戦域の激突",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "wuwa",
+          "english_name": "Sync Simulation",
+          "japanese_name": "戦域の激突",
+          "source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6064",
+          "english_source_url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6037",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "official_parallel_patch_section",
+          "source_id": "6064",
+          "version": "4.0"
+        }
+      ]
+    },
+    {
+      "game": "wuwa",
+      "english_name": "Traces of the Past",
+      "japanese_name": "昔日の面影を辿って",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "wuwa",
+          "english_name": "Traces of the Past",
+          "japanese_name": "昔日の面影を辿って",
+          "source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6064",
+          "english_source_url": "https://wutheringwaves.kurogames.com/en/main/news/detail/6037",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "official_parallel_patch_section",
+          "source_id": "6064",
+          "version": "4.0"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "Enigma of the Labyrinth: Auction Tycoon",
+      "japanese_name": "迷い路の謎：競売王への道",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Enigma of the Labyrinth: Auction Tycoon",
+          "japanese_name": "迷い路の謎：競売王への道",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/167559",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same new gameplay section: 4-player auction mechanics, reward, and limited cycle.",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/167559",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "Lost in a Theatrical Dream",
+      "japanese_name": "泡沫の劇はいずこへ帰る",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Lost in a Theatrical Dream",
+          "japanese_name": "泡沫の劇はいずこへ帰る",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/167527",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "cms_same_id",
+          "source_id": "167527",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/167527"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "Opening Act: Enter the Knight",
+      "japanese_name": "創作上演会：ナイトの初陣",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Opening Act: Enter the Knight",
+          "japanese_name": "創作上演会：ナイトの初陣",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/167559",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same new gameplay section, four acts, Knight Crests and team relay.",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/167559",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "Operation Maximum Decibels",
+      "japanese_name": "フルボリュームバトル！",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Operation Maximum Decibels",
+          "japanese_name": "フルボリュームバトル！",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/168415",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "cms_same_id",
+          "source_id": "168415",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168415"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "Potential Hypothesis: Thundering Feather",
+      "japanese_name": "ポテンシャル予行・大侠と淑女",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Potential Hypothesis: Thundering Feather",
+          "japanese_name": "ポテンシャル予行・大侠と淑女",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/167536",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "cms_same_id",
+          "source_id": "167536",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/167536"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "Snap! Tracking Hot Topics!",
+      "japanese_name": "パシャリ！特ダネ最前線！",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Snap! Tracking Hot Topics!",
+          "japanese_name": "パシャリ！特ダネ最前線！",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/167559",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same new events section, position, event reward and period.",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/167559",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "Speak Your Mind Tea Party!",
+      "japanese_name": "おしゃべりはお茶会で！",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Speak Your Mind Tea Party!",
+          "japanese_name": "おしゃべりはお茶会で！",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/167653",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "cms_same_id",
+          "source_id": "167653",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/167653"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "Special Visitor",
+      "japanese_name": "スペシャルゲスト",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Special Visitor",
+          "japanese_name": "スペシャルゲスト",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/167532",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "cms_same_id",
+          "source_id": "167532",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/167532"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "Starbound Rendezvous",
+      "japanese_name": "星路を辿って、約束へ",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Starbound Rendezvous",
+          "japanese_name": "星路を辿って、約束へ",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/168414",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "cms_same_id",
+          "source_id": "168414",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168414"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "Surprises Are on the Way",
+      "japanese_name": "プレゼントお届け中",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Surprises Are on the Way",
+          "japanese_name": "プレゼントお届け中",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/167559",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same new events section, 7-day login rewards and period.",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/167559",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "Unbelievable Heart!",
+      "japanese_name": "胸の想いはマカフシギ！",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Unbelievable Heart!",
+          "japanese_name": "胸の想いはマカフシギ！",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/168282",
+          "source_type": "official",
+          "reviewed_on": "2026-12-23",
+          "evidence_kind": "cms_same_id",
+          "source_id": "168282",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168282"
+        }
+      ]
     }
   ]
 }
