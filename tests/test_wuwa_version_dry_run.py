@@ -37,6 +37,7 @@ class WuWaDryRunTests(unittest.TestCase):
         self.assertEqual(result['status'], 'current_estimate')
         self.assertEqual(result['candidate']['version'], '3.8')
         self.assertTrue(result['candidate']['launch_evidence_url'].endswith('/5747'))
+        self.assertEqual(result['candidate']['release_name'],'テスト')
         self.assertIsNone(result['candidate']['effective_from'])
         self.assertEqual(result['next']['version'], '4.0')
         self.assertEqual(result['next']['scheduled_maintenance_end'], '2026-12-22T12:00:00+09:00')

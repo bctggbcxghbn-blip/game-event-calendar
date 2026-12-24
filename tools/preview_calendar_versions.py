@@ -9,7 +9,7 @@ import re
 from urllib.parse import urlsplit
 
 from tools import discover_genshin_version, discover_nte_version, discover_wuwa_version, discover_hsr_version
-from tools import discover_zzz_version, update_versions
+from tools import discover_zzz_version, update_versions, discover_publisher_launch, discover_wuwa_launch
 
 JST = dt.timezone(dt.timedelta(hours=9))
 GAMES = ('genshin', 'wuwa', 'hsr', 'zzz', 'nte')
@@ -266,7 +266,12 @@ def discover_all(now):
 
     def run(game):
         try:
-            return game, handlers[game]()
+            outcome = handlers[game]()
+            if game in discover_publisher_launch.PUBLISHERS:
+                outcome = discover_publisher_launch.corroborate(game, outcome, now)
+            elif game == 'wuwa':
+                outcome = discover_wuwa_launch.corroborate(outcome, now)
+            return game, outcome
         except (TimeoutError, OSError, ValueError, TypeError, KeyError, AttributeError):
             return game, dict(game=game, read_only=True, changed=False, errors=['source_unavailable'])
 

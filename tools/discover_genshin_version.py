@@ -16,6 +16,9 @@ UPDATE = re.compile(r'Ver\.([0-9]+\.[0-9]+)バージョンアップのお知ら�
 MAINTENANCE = re.compile(
     r'〓メンテナンス時間〓\s*(20\d{2}/\d{1,2}/\d{1,2})\s+\d{1,2}:\d{2}\s*\(UTC\+8\)'
 )
+MAINTENANCE_TIME = re.compile(
+    r'〓メンテナンス時間〓\s*(20\d{2}/\d{1,2}/\d{1,2})\s+(\d{1,2}:\d{2})\s*\(UTC\+8\)'
+)
 PREVIEW_MAINTENANCE = re.compile(
     r'(20\d{2}/\d{1,2}/\d{1,2})\s+\d{1,2}:\d{2}\s*\(UTC\+8\)\s*より[^。]{0,60}メンテナンス'
 )
@@ -110,8 +113,6 @@ def discover(today, checked_at, fetch=_api):
         if len({(item[0], item[1], item[2], str(item[3].get('iInfoId'))) for item in latest_rows}) != 1:
             return refuse('conflicting_release_records')
         day, version, name, listed, title = latest_rows[0]
-        if day == today:
-            return refuse('release_day_availability_unconfirmed')
         if any(candidate_day > day for candidate_day, *_ in releases):
             return refuse('release_date_order_conflict')
         article_id = str(listed.get('iInfoId', ''))
@@ -121,7 +122,13 @@ def discover(today, checked_at, fetch=_api):
         if (str(detail.get('iInfoId', '')) != article_id or detail.get('sTitle') != title
                 or _article_day(detail) != day):
             return refuse('list_detail_mismatch')
-        if _maintenance_day(detail, MAINTENANCE) != day:
+        slots = set(MAINTENANCE_TIME.findall(_text(detail.get('sContent'))))
+        if len(slots) != 1:
+            return refuse('release_day_not_corroborated')
+        explicit_day, clock = slots.pop()
+        start = dt.datetime.strptime(explicit_day + ' ' + clock, '%Y/%m/%d %H:%M').replace(
+            tzinfo=dt.timezone(dt.timedelta(hours=8))).astimezone(JST)
+        if start.date() != day:
             return refuse('release_day_not_corroborated')
         previews = set()
         for announced_version, announcement in announcements:
@@ -137,13 +144,21 @@ def discover(today, checked_at, fetch=_api):
             announced_version, announced_day, preview_id = previews.pop()
             report['next'] = dict(version=announced_version, status='scheduled',
                                   maintenance_date=announced_day, official_url=f'{NEWS}/detail/{preview_id}')
-        report['status'] = 'current_estimate'
-        report['candidate'] = dict(
+        candidate = dict(
             game='genshin', version=version, release_name=name, version_kind='numeric',
             status='released_candidate', official_url=f'{NEWS}/detail/{article_id}',
             checked_at=checked_at, release_date=day.isoformat(), effective_from=None,
             expires_at=None, region='JP', evidence_kind='official_release_article_and_maintenance_date',
+            announced_release_date=day.isoformat(), scheduled_maintenance_start=start.isoformat(),
         )
+        if day == today:
+            # The patch bulletin can be released before the servers open.
+            # Retain the candidate as pending so separate launch proof may confirm.
+            if report['next'] is None:
+                report['next'] = dict(candidate,status='availability_unconfirmed')
+            report['status'] = 'unverified'
+        else:
+            report.update(status='current_estimate',candidate=candidate)
         return report
     except (OSError, ValueError, TypeError, AttributeError):
         return refuse('official_api_or_schema_error')

@@ -102,8 +102,12 @@ def collect(now):
     if not listing:
         raise ValueError('no NTE official notices')
     merged={}
+    releases=[]
     for url,title in listing.items():
-        for row in parse(fetch(url),title,url):
+        article_rows=parse(fetch(url),title,url)
+        if title.startswith('Ver.'):
+            releases.append((title,article_rows))
+        for row in article_rows:
             deadline=dt.datetime.fromisoformat(row['end']+'T'+row['end_time']).replace(tzinfo=JST)
             if deadline + dt.timedelta(minutes=1) <= local:
                 continue
@@ -115,4 +119,17 @@ def collect(now):
                 if row['official_url'] < prev['official_url']:
                     continue
             merged[key]=row
+    # Publisher phase-two previews never override a later, detailed official
+    # site announcement. Optional source failures hold only the preview.
+    if releases:
+        from tools.nte_publisher_gacha import supplement
+        title,front=max(releases,key=lambda x:tuple(map(int,re.match(r'Ver\.([0-9.]+)',x[0])[1].split('.'))))
+        try:
+            for row in supplement(title,front,local):
+                if not any(r['name']==row['name'] and r['kind']==row['kind']
+                           and r['start']<=row['end'] and row['start']<=r['end']
+                           for r in merged.values()):
+                    merged[row['id']]=row
+        except (ValueError,OSError,UnicodeError) as exc:
+            print('NTE publisher preview held:',str(exc)[:180])
     return sorted(merged.values(), key=lambda r:(r['start'],r['name'],r['id']))

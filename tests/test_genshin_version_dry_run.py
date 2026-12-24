@@ -60,7 +60,10 @@ class GenshinDryRunTests(unittest.TestCase):
         same_day = release(version='7.4', day='2026-12-17', article_id=168500)
         report = discover(TODAY, NOW, fixture(same_day, current))
         self.assertIsNone(report['candidate'])
-        self.assertIn('release_day_availability_unconfirmed', report['errors'])
+        self.assertEqual(report['status'],'unverified')
+        self.assertEqual(report['next']['status'],'availability_unconfirmed')
+        self.assertEqual(report['next']['version'],'7.4')
+        self.assertEqual(report['next']['scheduled_maintenance_start'],'2026-12-17T07:00:00+09:00')
 
     def test_mature_preview_without_confirmed_release_keeps_candidate_empty(self):
         report = discover(TODAY, NOW, fixture(release(), preview('2026/12/17')))

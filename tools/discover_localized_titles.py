@@ -188,7 +188,19 @@ def discover(events, needed, fetch=request_json, today=None):
         try:
             left,right=reader('en-us'),reader('ja-jp')
             pairs=join_records(game,left,right,link,kind.split(':')[0]+'_same_id',today)
-            return [p for p in pairs if (p['game'],p['english_name']) in needed],None
+            matched = [p for p in pairs if (p['game'],p['english_name']) in needed]
+            # Main HSR news channel also carries multilingual version update
+            # bodies; a single same-ID story can identify multiple events.
+            if game == 'hsr' and kind == 'hoyolab_list:1':
+                from tools.discover_hsr_labels import collect_from_listing
+                try:
+                    patch_errors=[]
+                    matched.extend(collect_from_listing(left,right,needed,today,fetch,API,verified_post,patch_errors))
+                    if patch_errors:
+                        return matched,dict(game=game,source='hoyolab_patch_section',reason='; '.join(patch_errors))
+                except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError) as exc:
+                    return matched,dict(game=game,source='hoyolab_patch_section',reason=str(exc))
+            return matched,None
         except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError) as exc:
             return [],dict(game=game,source=kind,reason=str(exc))
     with ThreadPoolExecutor(max_workers=8) as pool:

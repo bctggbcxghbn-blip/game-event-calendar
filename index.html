@@ -184,7 +184,7 @@ function displayItems(list){
     // Group only banners with exactly the same dates. Never truncate real dates.
     const periods=new Map();
     for(const e of items){
-      const key=e.start+'|'+effectiveEnd(e)+'|'+!!e.start_confirmation_pending+(e.game==='arknights'?'|'+(e.banner_title||''):'');
+      const key=e.start+'|'+(e.end??'unknown-end')+'|'+!!e.start_confirmation_pending+(e.game==='arknights'?'|'+(e.banner_title||''):'');
       if(!periods.has(key))periods.set(key,[]);
       periods.get(key).push(e);
     }
@@ -257,7 +257,20 @@ function timezoneOffset(zone){
   if(!match||Number(match[2])>14||Number(match[3]||0)>59||(Number(match[2])===14&&Number(match[3]||0)!==0))return null;
   return match[1]+match[2].padStart(2,'0')+':'+(match[3]||'00');
 }
-function eventTime(e,side){return eventMoment(e,side).time}
+// Keep same-date banners together, but do not borrow their first member's
+// clock. Compare each member after the normal date/time-zone conversion.
+function eventTiming(e,side){
+  const members=e.groupItems?.length?e.groupItems:[e];
+  const moments=members.map(member=>eventMoment(member,side));
+  const first=moments[0];
+  if(moments.every(m=>m.date===first.date&&m.time===first.time))return {time:first.time,details:''};
+  const unknown=moments.some(m=>!/^\d{2}:\d{2} JST$/.test(m.time));
+  const time=unknown?'対象別（時刻未確認あり）':'対象別（時刻が異なる）';
+  const details='\n'+(side==='start'?'開始':'終了')+'時刻（対象別）：'+members.map((member,i)=>
+    member.name+'：'+moments[i].time).join(' / ');
+  return {time,details};
+}
+function eventTime(e,side){return eventTiming(e,side).time}
 function needsReviewBadge(e){return e&&e.game==='hsr'&&e.source_status==='外部API・要確認'}
 function calendarEvent(e){
   if(e._calendarSourceDates)return e;
@@ -275,7 +288,9 @@ function detailText(item){
   const jpName=/(公式日本語|日本語公式|HoYoLAB公式認証)/.test(item.source_status||'')&&(/\/(?:ja-jp|ja|jp)\//.test(item.official_url||'')||/[?&]lang=ja-jp(?:&|$)/.test(item.official_url||''));
   const languageNote=!jpName&&/[A-Za-z]{3,}/.test(item.name||'')&&!/[\u3040-\u30ff\u3400-\u9fff]/.test(item.name||'')?'\n日本語名未確認（原題を表示）':'';
   const note=clipped?'\n※ カレンダー上の表示期間は、次の開催開始日に合わせて区切っています。':'';
-  return `${G[item.game][0]} / ${item.kind||'イベント'}${banner}${reference}${item.start_confirmation_pending?'\n開催予定（実際の開始未確認）':''}\n開始：${item.start} ${eventTime(item,'start')}\n終了：${item.end ? item.end+' '+eventTime(item,'end') : '未定（開始日のみ表示）'}${item.end_note?'\n終了条件：'+item.end_note:''}${names}${original}${languageNote}${note}`;
+  const startTiming=eventTiming(item,'start'),endTiming=eventTiming(item,'end');
+  const endNote=members.every(member=>member.end_note===item.end_note)?item.end_note:null;
+  return `${G[item.game][0]} / ${item.kind||'イベント'}${banner}${reference}${item.start_confirmation_pending?'\n開催予定（実際の開始未確認）':''}\n開始：${item.start} ${startTiming.time}\n終了：${item.end ? item.end+' '+endTiming.time : '未定（開始日のみ表示）'}${endNote?'\n終了条件：'+endNote:''}${startTiming.details}${endTiming.details}${names}${original}${languageNote}${note}`;
 }
 
 // Reviewed Japanese v4.8 announcement (same scope as PR #52).
