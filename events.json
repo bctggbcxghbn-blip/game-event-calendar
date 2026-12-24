@@ -2144,7 +2144,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_label": "バージョン開始後（時刻未定）",
     "end_note": "「特別スカウト」が3回開催されると終了します（「『かじ』とバッグとハチミツ！」からカウントする）",
-    "open_end_checked_on": "2026-12-24"
+    "open_end_checked_on": "2026-12-25"
   },
   {
     "id": "zzz-official-47537269-イベント",
@@ -3042,7 +3042,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_time": "13:00",
     "end_note": "バージョンアップメンテナンス前",
-    "open_end_checked_on": "2026-12-24"
+    "open_end_checked_on": "2026-12-25"
   },
   {
     "id": "reviewed-event-endfield-war-echo-2026-12-16",
@@ -3087,7 +3087,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_time": "13:00",
     "end_note": "バージョンアップメンテナンス前",
-    "open_end_checked_on": "2026-12-24"
+    "open_end_checked_on": "2026-12-25"
   },
   {
     "id": "genshin-extra-47811352-4209d088",
@@ -3866,6 +3866,16 @@
     "gacha_status": "新規・復刻未確認"
   },
   {
+    "id": "arknights-wiki-緋染めのビロ-ド-復刻ライト版-2026-12-26",
+    "game": "arknights",
+    "name": "緋染めのビロード 復刻ライト版",
+    "kind": "イベント",
+    "start": "2026-12-26",
+    "end": "2027-01-05",
+    "official_url": "https://arknights.wikiru.jp/",
+    "source_status": "アークナイツ日本語Wiki"
+  },
+  {
     "id": "activity-e7126df8342d75c6711d",
     "game": "hsr",
     "name": "Apocalyptic Shadow: Militant Celestial",
@@ -3953,7 +3963,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_confirmation_pending": true,
     "end_note": "個別の終了日時は未発表",
-    "open_end_checked_on": "2026-12-24"
+    "open_end_checked_on": "2026-12-25"
   },
   {
     "id": "activity-465c36a34bc5a2499b00",
