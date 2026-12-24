@@ -3350,33 +3350,6 @@
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
   },
   {
-    "id": "activity-50bc85da589eee61814b",
-    "game": "wuwa",
-    "name": "Gifts of Wilderness",
-    "start": "2026-12-22",
-    "end": "2027-02-01",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-f9651a1f96906781f00f",
-    "game": "wuwa",
-    "name": "New Federation: An Invitation",
-    "start": "2026-12-22",
-    "end": "2027-02-01",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-a82695b3b3a330d67939",
-    "game": "wuwa",
-    "name": "Square Up: Game of Fate",
-    "start": "2026-12-22",
-    "end": "2027-02-01",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
     "id": "wuwa-official-6034-152ba5624065d399",
     "game": "wuwa",
     "kind": "武器集音（イベント）",
@@ -3412,6 +3385,16 @@
     "source_status": "公式日本語告知・開始時刻未確定",
     "time_zone": "JST",
     "end_time": "10:59"
+  },
+  {
+    "id": "activity-a82695b3b3a330d67939",
+    "game": "wuwa",
+    "name": "キューブデュエル：フェイト・ギャンビット",
+    "start": "2026-12-22",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Square Up: Game of Fate"
   },
   {
     "id": "wuwa-official-5882-432fddb70d29682b",
@@ -3463,6 +3446,16 @@
     "phase": "4.0前"
   },
   {
+    "id": "activity-f9651a1f96906781f00f",
+    "game": "wuwa",
+    "name": "ネオユニオン・幕開けの誘い",
+    "start": "2026-12-22",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "New Federation: An Invitation"
+  },
+  {
     "id": "wuwa-official-6034-7e8dd92436da2b7b",
     "game": "wuwa",
     "kind": "共鳴者集音（イベント）",
@@ -3497,6 +3490,16 @@
     "source_status": "公式日本語告知・開始時刻未確定",
     "time_zone": "JST",
     "end_time": "12:59"
+  },
+  {
+    "id": "activity-50bc85da589eee61814b",
+    "game": "wuwa",
+    "name": "荒野のプレゼント",
+    "start": "2026-12-22",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Gifts of Wilderness"
   },
   {
     "id": "reviewed-event-arknights-explorer-beagle-2026-12-23",
@@ -3815,6 +3818,54 @@
     "url": "https://www.icy-veins.com/zenless-zone-zero/shiyu-defense-critical-node"
   },
   {
+    "id": "arknights-gacha-d27a8fce45558f3cc2ff",
+    "game": "arknights",
+    "kind": "イベントスカウトガチャ",
+    "name": "ウルフェナイト",
+    "banner_title": "訪れぬ幕切れ",
+    "start": "2026-12-26",
+    "end": "2027-01-09",
+    "rarity": 5,
+    "start_time": "16:00",
+    "end_time": "03:59",
+    "time_zone": "JST",
+    "official_url": "https://arknights.jp/news/5434",
+    "source_status": "日本語公式告知・JST",
+    "gacha_status": "新規・復刻未確認"
+  },
+  {
+    "id": "arknights-gacha-e5aec46a0a7d75b4fc8d",
+    "game": "arknights",
+    "kind": "イベントスカウトガチャ",
+    "name": "ティッピ",
+    "banner_title": "訪れぬ幕切れ",
+    "start": "2026-12-26",
+    "end": "2027-01-09",
+    "rarity": 5,
+    "start_time": "16:00",
+    "end_time": "03:59",
+    "time_zone": "JST",
+    "official_url": "https://arknights.jp/news/5434",
+    "source_status": "日本語公式告知・JST",
+    "gacha_status": "新規・復刻未確認"
+  },
+  {
+    "id": "arknights-gacha-50351108a31851e7c561",
+    "game": "arknights",
+    "kind": "イベントスカウトガチャ",
+    "name": "トラゴーディア",
+    "banner_title": "訪れぬ幕切れ",
+    "start": "2026-12-26",
+    "end": "2027-01-09",
+    "rarity": 6,
+    "start_time": "16:00",
+    "end_time": "03:59",
+    "time_zone": "JST",
+    "official_url": "https://arknights.jp/news/5434",
+    "source_status": "日本語公式告知・JST",
+    "gacha_status": "新規・復刻未確認"
+  },
+  {
     "id": "activity-e7126df8342d75c6711d",
     "game": "hsr",
     "name": "Apocalyptic Shadow: Militant Celestial",
@@ -3826,11 +3877,12 @@
   {
     "id": "activity-f6c9f0ee84b52f14f1c0",
     "game": "wuwa",
-    "name": "Endstate Matrix (Cycle 3)",
+    "name": "終焉マトリクス・第3シーズン",
     "start": "2026-12-29",
     "end": "2027-02-01",
     "kind": "チャレンジ",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Endstate Matrix (Cycle 3)"
   },
   {
     "id": "reviewed-event-endfield-supply-2026-12-31",
@@ -3860,11 +3912,12 @@
   {
     "id": "activity-12204b085f7b7844c625",
     "game": "wuwa",
-    "name": "Traces of the Past",
+    "name": "昔日の面影を辿って",
     "start": "2026-12-31",
     "end": "2027-01-14",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Traces of the Past"
   },
   {
     "id": "activity-f216e1fccdc045a34565",
@@ -3974,24 +4027,6 @@
     "source_status": "外部API・要確認"
   },
   {
-    "id": "activity-2c65ae592fbce3c74b4a",
-    "game": "wuwa",
-    "name": "Dream in the Shell",
-    "start": "2027-01-14",
-    "end": "2027-02-01",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-d60e4834de878061ebc1",
-    "game": "wuwa",
-    "name": "Sync Simulation",
-    "start": "2027-01-14",
-    "end": "2027-02-01",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
     "id": "wuwa-wiki-gacha-7ad6dc43d919bf42",
     "game": "wuwa",
     "name": "ダーニャ",
@@ -4042,6 +4077,26 @@
     "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
     "gacha_type": "weapon",
     "phase": "4.0後"
+  },
+  {
+    "id": "activity-d60e4834de878061ebc1",
+    "game": "wuwa",
+    "name": "戦域の激突",
+    "start": "2027-01-14",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Sync Simulation"
+  },
+  {
+    "id": "activity-2c65ae592fbce3c74b4a",
+    "game": "wuwa",
+    "name": "殻に宿る夢",
+    "start": "2027-01-14",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Dream in the Shell"
   },
   {
     "id": "wuwa-wiki-gacha-a50eea573a450d45",
@@ -4104,11 +4159,12 @@
   {
     "id": "activity-0a12c062928bc09d76be",
     "game": "wuwa",
-    "name": "Beyond the Waves: Sierra Buffalo",
+    "name": "潮騒探検・バッファロー山脈",
     "start": "2027-01-21",
     "end": "2027-02-01",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Beyond the Waves: Sierra Buffalo"
   },
   {
     "id": "activity-68adabfaa96d52bf31d5",
