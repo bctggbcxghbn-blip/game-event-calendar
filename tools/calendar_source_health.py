@@ -11,6 +11,8 @@ import tempfile
 GAMES = frozenset(('genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'endfield', 'arknights'))
 FILES = ('events.json', 'labels_ja.json', 'versions_ja.json')
 MAX_SOURCE_SECONDS = 120
+WIKI_DEFERRED = 75
+WUWA_WIKI_RUNNER = Path('games/wuwa/wuwa_wiki_runner_v46.py')
 
 
 def state_path():
@@ -37,7 +39,7 @@ def load_state(path):
 
 def init(root, state):
     baseline = {name: json.loads((root / name).read_bytes()) for name in FILES}
-    output_json(state, {'baseline': baseline, 'failed': {}})
+    output_json(state, {'baseline': baseline, 'failed': {}, 'wiki_held': []})
 
 
 def note_failure(state, game, source):
@@ -74,6 +76,19 @@ def run_source(root, state, game, command, timeout=MAX_SOURCE_SECONDS):
             rc = 124
     # Do not mask local/environment failures to start the reviewed command.
     if rc == 0:
+        return True
+    # Rate limiting is a narrowly scoped, validated no-write defer, not a
+    # whole-game failure. Keep earlier official imports and allow later sources.
+    if (game == 'wuwa' and rc == WIKI_DEFERRED and len(command) > 1
+            and (root / command[1]).resolve() == (root / WUWA_WIKI_RUNNER).resolve()
+            and all((root / name).is_file() and (root / name).read_bytes() == data
+                    for name, data in snapshot.items())):
+        status = load_state(state)
+        held = status.setdefault('wiki_held', [])
+        if game not in held:
+            held.append(game)
+        output_json(state, status)
+        print('::warning title=Calendar Wiki deferred::wuwa Wiki rate limited; official updates retained.', flush=True)
         return True
     for name, data in snapshot.items():
         p = root / name
@@ -120,6 +135,9 @@ def freeze_failed_games(root, state):
                       and entry.get('status') == 'held' and game not in stopped)
         if held:
             payload['gacha_stopped_games'] = held
+    wiki_held = sorted((set(saved.get('wiki_held', [])) & GAMES) - stopped)
+    if wiki_held:
+        payload['wiki_stopped_games'] = wiki_held
     path = root / 'update_status.json'
     if not path.exists() or json.loads(path.read_bytes()) != payload:
         output_json(path, payload)

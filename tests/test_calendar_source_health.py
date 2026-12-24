@@ -75,6 +75,51 @@ class CalendarSourceHealthTests(unittest.TestCase):
         health.freeze_failed_games(self.root,self.state)
         self.assertEqual(self.read('update_status.json'),{'schema':1,'stopped_games':[]})
 
+    def test_wuwa_wiki_verified_defer_retains_official_updates_and_recovers(self):
+        # Exercise real V46 and the production wrapper with an offline V44
+        # subprocess that emits the verified, no-write rate-limit report.
+        runner=self.root/health.WUWA_WIKI_RUNNER
+        runner.parent.mkdir(parents=True)
+        shutil.copy2(ROOT/health.WUWA_WIKI_RUNNER,runner)
+        child=runner.with_name('wuwa_wiki_auto_runner_v44.py')
+        child.write_text(
+            "import json; from pathlib import Path; "
+            "p=Path('.reports/wuwa-v44/report.json'); p.parent.mkdir(parents=True); "
+            "p.write_text(json.dumps({'status':'failed','exit_code':3,'rate_limits':1,"
+            "'errors':['STOP INDEX_ERROR HTTP_429 NO_WRITES']})); "
+            "print('RATE_LIMIT HTTP_429 page=index attempt=1'); "
+            "print('STOP INDEX_ERROR HTTP_429 NO_WRITES'); raise SystemExit(3)",
+            encoding='utf8')
+        newer=[self.old[0],self.old[1],dict(event('wuwa','公式新規'),id='new')]
+        self.write('events.json',newer)
+        self.write('versions_ja.json',{'wuwa':{'version':'4.0'}})
+        self.assertTrue(health.run_source(self.root,self.state,'wuwa',[sys.executable,str(runner)]))
+        self.assertEqual(health.load_state(self.state)['failed'],{})
+        self.assertTrue(health.run_source(self.root,self.state,'wuwa',[sys.executable,'-c',
+                         "from pathlib import Path;Path('later-source-ran').touch()"]))
+        self.assertTrue((self.root/'later-source-ran').is_file())
+        health.freeze_failed_games(self.root,self.state)
+        self.assertEqual(self.read('events.json'),newer)
+        self.assertEqual(self.read('versions_ja.json'),{'wuwa':{'version':'4.0'}})
+        self.assertEqual(self.read('update_status.json'),
+                         {'schema':1,'stopped_games':[],'wiki_stopped_games':['wuwa']})
+        health.init(self.root,self.state)
+        child.write_text("raise SystemExit(0)",encoding='utf8')
+        self.assertTrue(health.run_source(self.root,self.state,'wuwa',[sys.executable,str(runner)]))
+        health.freeze_failed_games(self.root,self.state)
+        self.assertEqual(self.read('update_status.json'),{'schema':1,'stopped_games':[]})
+
+    def test_wuwa_defer_with_writes_or_wrong_source_fails_closed(self):
+        runner=self.root/health.WUWA_WIKI_RUNNER
+        runner.parent.mkdir(parents=True)
+        runner.write_text("from pathlib import Path;Path('versions_ja.json').write_text('{}');raise SystemExit(75)")
+        self.assertFalse(health.run_source(self.root,self.state,'wuwa',[sys.executable,str(runner)]))
+        self.assertEqual(self.read('versions_ja.json'),{'wuwa':{'previous':True}})
+        health.freeze_failed_games(self.root,self.state)
+        self.assertEqual(self.read('update_status.json'),{'schema':1,'stopped_games':['wuwa']})
+        health.init(self.root,self.state)
+        self.assertFalse(health.run_source(self.root,self.state,'wuwa',[sys.executable,'-c','raise SystemExit(75)']))
+
     def test_feed_failure_is_local_and_other_feed_runs(self):
         self.write('sources.json',{'feeds':[{'game':'wuwa','url':'https://example.test/w'},
                                           {'game':'genshin','url':'https://example.test/g'}]})
@@ -112,6 +157,9 @@ assert.match(calendarHealthText(failed,partial,now),/^更新停止中｜定期�
 assert.match(calendarHealthText(null,null,now),/確認できません/);
 assert.equal(calendarHealthText(ok,{schema:1,stopped_games:[]},now),'');
 assert.match(calendarHealthText(ok,{schema:1,stopped_games:[],gacha_stopped_games:['genshin']},now),/ガチャ情報の更新停止中：原神/);
+assert.match(calendarHealthText(ok,{schema:1,stopped_games:[],wiki_stopped_games:['wuwa','__proto__']},now),/^Wiki情報の更新停止中：鳴潮.*公式情報/);
+assert.match(calendarHealthText(ok,{schema:1,stopped_games:['genshin'],wiki_stopped_games:['wuwa']},now),/更新停止中：原神.*Wiki情報の更新停止中：鳴潮/);
+assert.doesNotMatch(calendarHealthText(ok,{schema:1,stopped_games:['wuwa'],wiki_stopped_games:['wuwa']},now),/Wiki情報/);
 const mark={game:'endfield',kind:'新キャラガチャ',id:'official-gacha-endfield-abc',name:'ロッシ',start:'2026-12-16',end:null,open_end_checked_on:'2026-12-22',source_status:'公式開始日確認済み・終了日未定',end_note:'次回メンテ前',official_url:'https://endfield.gryphline.com/ja-jp/news/123'};
 assert.match(openEndGachaMarkup([mark],'2026-12-22',new Set(['endfield']),new Set(['gacha']),new Set()),/ロッシ/);
 assert.equal(openEndGachaMarkup([mark],'2026-12-25',new Set(['endfield']),new Set(['gacha']),new Set()),'');

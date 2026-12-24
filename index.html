@@ -73,12 +73,18 @@ function calendarHealthText(run,local,now){
     return '更新停止中｜定期更新が完了していません。最後に公開されたデータを表示しています。';
   if(verified&&now-created>UPDATE_OVERDUE_MS)
     return '更新遅延中｜36時間以上、新しい更新結果がありません。';
+  const notices=[];
   if(failed.length)
-    return '更新停止中：'+failed.map(key=>G[key][0]).join('・')+'｜対象ゲームは前回のデータを表示しています。';
+    notices.push('更新停止中：'+failed.map(key=>G[key][0]).join('・')+'｜対象ゲームは前回のデータを表示しています。');
   const gachaFailed=local?.schema===1&&Array.isArray(local.gacha_stopped_games)?
     [...new Set(local.gacha_stopped_games)].filter(key=>typeof key==='string'&&Object.hasOwn(G,key)):[];
   if(gachaFailed.length)
-    return 'ガチャ情報の更新停止中：'+gachaFailed.map(key=>G[key][0]).join('・')+'｜確認済みの情報を維持しています。';
+    notices.push('ガチャ情報の更新停止中：'+gachaFailed.map(key=>G[key][0]).join('・')+'｜確認済みの情報を維持しています。');
+  const wikiFailed=local?.schema===1&&Array.isArray(local.wiki_stopped_games)?
+    [...new Set(local.wiki_stopped_games)].filter(key=>typeof key==='string'&&Object.hasOwn(G,key)&&!failed.includes(key)):[];
+  if(wikiFailed.length)
+    notices.push('Wiki情報の更新停止中：'+wikiFailed.map(key=>G[key][0]).join('・')+'｜既存Wiki情報を維持し、公式情報は順次更新します。');
+  if(notices.length) return notices.join(' ／ ');
   return verified&&run.conclusion==='success'?'':'更新状況を確認できません。';
 }
 async function loadCalendarHealth(){
