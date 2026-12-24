@@ -73,9 +73,8 @@ def fetch(page, cache_dir, ttl_hours, fixture_dir=None, retries=2, pause=3):
         except urllib.error.HTTPError as exc:
             if exc.code == 429:
                 print('RATE_LIMIT HTTP_429 page=' + (page or '(top)') + ' attempt=' + str(attempt+1), flush=True)
-                if attempt < retries:
-                    time.sleep(pause * (2 ** attempt))
-                    continue
+                # Respect the server's rate limit: do not retry a throttled request
+                # within the same scheduled run (including Retry-After responses).
                 raise RuntimeError('HTTP_429: abort; stale cache never used for apply') from exc
             if exc.code in (500, 502, 503, 504) and attempt < retries:
                 time.sleep(pause * (2 ** attempt))
