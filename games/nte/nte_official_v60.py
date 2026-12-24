@@ -65,12 +65,22 @@ def merge(existing,incoming):
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--apply",action="store_true"); ap.add_argument("--path",type=Path,default=ROOT/"events.json"); ap.add_argument("--index-file",type=Path); ap.add_argument("--article-file",type=Path); args=ap.parse_args()
-    index=args.index_file.read_text(encoding="utf-8") if args.index_file else urlopen(Request(INDEX,headers={"User-Agent":"GameEventCalendar/1.0"}),timeout=15).read().decode("utf-8","replace")
-    versions=discover_versions(index)
-    if not versions: print("NTE V60: no official version notice found; no changes"); return 0
-    latest=versions[0]; article=args.article_file.read_text(encoding="utf-8") if args.article_file else urlopen(Request(latest["url"],headers={"User-Agent":"GameEventCalendar/1.0"}),timeout=15).read().decode("utf-8","replace")
-    year=int(re.search(r"(20\d{2})",latest["url"]).group(1)); incoming=dated_events(article,latest["url"],latest["version"],year); data=json.loads(args.path.read_text(encoding="utf-8")); result=merge(data,incoming)
-    print(f"NTE V60: Ver.{latest['version']} dated_events={len(incoming)} total={len(data)}->{len(result)}")
+    import sys
+    sys.path.insert(0,str(ROOT))
+    from tools.discover_nte_version import NEWS, NewsParser, TITLE, fetch
+    from tools.nte_official_events import discover_events, merge_reviewed
+    index=args.index_file.read_text(encoding="utf-8") if args.index_file else fetch(NEWS)
+    listing=NewsParser(); listing.feed(index)
+    versions=list(dict.fromkeys((url,title) for url,title in listing.rows if TITLE.fullmatch(title)))
+    if not versions: raise ValueError("NTE V60: no verified Japanese full version notice")
+    latest=max(versions,key=lambda x:tuple(map(int,TITLE.fullmatch(x[1])[1].split("."))))
+    version=TITLE.fullmatch(latest[1])[1]
+    if sum(TITLE.fullmatch(title)[1]==version for _,title in versions)!=1:
+        raise ValueError("conflicting NTE latest version articles")
+    article=args.article_file.read_text(encoding="utf-8") if args.article_file else fetch(latest[0])
+    incoming=discover_events(article,latest[1],latest[0])
+    data=json.loads(args.path.read_text(encoding="utf-8")); result=merge_reviewed(data,incoming)
+    print(f"NTE V60: Ver.{version} dated_events={len(incoming)} total={len(data)}->{len(result)}")
     if args.apply and result!=data: args.path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8"); print("APPLIED")
     return 0
 if __name__ == "__main__": raise SystemExit(main())

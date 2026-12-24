@@ -60,6 +60,9 @@ def family(row):
 def official_origin(row):
     try:
         p = urlsplit(row.get('official_url') or '')
+        if row.get('game')=='nte' and p.netloc in ('prtimes.com','prtimes.jp'):
+            from tools.nte_publisher_gacha import is_preview_source
+            return is_preview_source(row)
         if row.get('game')=='arknights':
             return p.scheme=='https' and p.netloc=='arknights.jp' and re.fullmatch(r'/news/[1-9][0-9]*',p.path) is not None and not p.query and not p.fragment
         return p.scheme == 'https' and p.netloc in HOSTS.get(row.get('game'), ()) and bool(p.path.strip('/'))
@@ -125,6 +128,11 @@ def reconcile(events, rows):
         if exact and any(e.get('game') != row['game'] for e in exact):
             raise ValueError('candidate ID collides with another game')
         candidates = [e for e in result if e.get('id') == row['id'] or matches(e,row)]
+        if row.get('game')=='nte':
+            from tools.nte_publisher_gacha import is_preview_source
+            if is_preview_source(row) and any(official_origin(old) and not is_preview_source(old)
+                                               for old in candidates):
+                continue
         if permitted_rotation(row) and any(official_origin(old) for old in candidates):
             continue
         # A later detailed period supersedes an earlier start-only preview.
@@ -136,13 +144,15 @@ def reconcile(events, rows):
         for old in candidates:
             if (old.get('id') != row['id'] and official_origin(old)
                     and (old['start'],old.get('end')) != (row['start'],row.get('end'))
+                    and not (row.get('game')=='nte' and is_preview_source(old)
+                             and not is_preview_source(row))
                     and not (old.get('end') is None and old['start']==row['start'] and row.get('end') is not None)):
                 raise ValueError('conflicting official periods for '+row['name'])
         replacement = dict(row)
         # Keep an already verified clock only when its date agrees AND its source
         # is an official publisher; never borrow clocks from Wiki estimates.
         for old in candidates:
-            if not official_origin(old):
+            if not official_origin(old) or (row.get('game')=='nte' and is_preview_source(old)):
                 continue
             for side in ('start','end'):
                 key = side+'_time'

@@ -8,6 +8,7 @@ import re
 import tempfile
 
 from tools import preview_calendar_versions as preview
+from tools import discover_publisher_launch, discover_wuwa_launch
 
 
 def confirmed_version(game, outcome, now):
@@ -18,11 +19,82 @@ def confirmed_version(game, outcome, now):
     row = outcome.get('candidate')
     if (not isinstance(row, dict) or row.get('game', game) != game or row.get('region') != 'JP'
             or preview.key(row.get('version')) is None
-            or row.get('evidence_kind') != 'explicit_official_available'):
+            or row.get('evidence_kind') not in ('explicit_official_available', 'publisher_confirmed_launch', discover_wuwa_launch.KIND)):
         return None
     url = preview.official_source(game, row)
-    # Only ZZZ presently has a reviewed affirmative evidence adapter. Do not
-    # accept a generic date guess from the others until their proof is added.
+    if row['evidence_kind'] == 'publisher_confirmed_launch':
+        if game not in discover_publisher_launch.PUBLISHERS or not url or row.get('status') != 'official':
+            return None
+        proof = discover_publisher_launch.article_url(game, row.get('source_url'))
+        observed = preview.exact_jst(row.get('availability_confirmed_at'))
+        published = preview.exact_jst(row.get('publisher_published_at'))
+        start = preview.exact_jst(row.get('scheduled_maintenance_start'))
+        end = preview.exact_jst(row.get('scheduled_maintenance_end')) if game == 'nte' else start
+        day = preview.calendar_date(row.get('announced_release_date'))
+        if (not proof or not observed or not published or not start or not end or not day
+                or not isinstance(row.get('release_name'), str) or not row['release_name'].strip()
+                or row.get('effective_from') is not None or row.get('playable_from') is not None
+                or not now - dt.timedelta(minutes=30) <= observed <= now
+                or day != published.date() or day != start.date() or day != end.date()
+                or not start <= end <= published <= observed):
+            return None
+        # The independent official patch/maintenance article must identify the
+        # same version and day; only the publisher announcement proves launch.
+        evidence = [url]
+        if game == 'hsr':
+            maintenance = preview.official_source(game, {'official_url': row.get('maintenance_evidence_url')})
+            if (not maintenance or maintenance == url
+                    or not re.fullmatch(r'https://www[.]hoyolab[.]com/article/[0-9]+[?]lang=ja-jp', maintenance)
+                    or not re.fullmatch(r'https://www[.]hoyolab[.]com/article/[0-9]+[?]lang=ja-jp', url)):
+                return None
+            evidence.append(maintenance)
+        elif game == 'nte':
+            if not re.fullmatch(r'https://nte[.]perfectworld[.]com/jp/article/news/gamenews/[0-9]{8}/[0-9]+[.]html', url):
+                return None
+        elif game == 'genshin':
+            if not re.fullmatch(r'https://genshin[.]hoyoverse[.]com/ja/news/detail/[0-9]+', url):
+                return None
+        else:
+            return None
+        evidence.append(proof)
+        return dict(version=row['version'], release_name=row['release_name'], version_kind='numeric',
+                    status='official', official_url=url, region='JP',
+                    checked_at=observed.isoformat(), effective_from=observed.isoformat(),
+                    expires_at=None, playable_from=None, availability_confirmed_at=observed.isoformat(),
+                    announced_release_date=day.isoformat(), publisher_published_at=published.isoformat(),
+                    evidence_kind=row['evidence_kind'], evidence_urls=evidence)
+    if row['evidence_kind'] == discover_wuwa_launch.KIND:
+        if game != 'wuwa' or not url or row.get('status') != 'official':
+            return None
+        extra = row.get('launch_evidence_url')
+        proof = row.get('source_url')
+        day = preview.calendar_date(row.get('announced_release_date'))
+        observed = preview.exact_jst(row.get('availability_confirmed_at'))
+        published = preview.exact_jst(row.get('publisher_published_at'))
+        start = preview.exact_jst(row.get('scheduled_maintenance_start'))
+        end = preview.exact_jst(row.get('scheduled_maintenance_end'))
+        if (not isinstance(extra,str) or not discover_wuwa_launch.CMS_URL.fullmatch(extra)
+                or not discover_wuwa_launch.CMS_URL.fullmatch(url) or extra == url
+                or not isinstance(proof,str) or not proof.startswith(discover_wuwa_launch.WATCH)
+                or not discover_wuwa_launch.VIDEO.fullmatch(proof[len(discover_wuwa_launch.WATCH):])
+                or not day or not observed or not published or not start or not end
+                or not isinstance(row.get('release_name'),str) or not row['release_name'].strip()
+                or row.get('effective_from') is not None or row.get('playable_from') is not None
+                or not now - dt.timedelta(minutes=30) <= observed <= now
+                or not dt.timedelta(0) < end - start <= dt.timedelta(days=1)
+                or not day == end.date() == published.date()
+                or not end <= published <= observed):
+            return None
+        reviewed = discover_wuwa_launch.REVIEWED.get((row['version'],row['release_name'],day.isoformat()))
+        if reviewed and proof != discover_wuwa_launch.WATCH + reviewed[0]:
+            return None
+        return dict(version=row['version'],release_name=row['release_name'],version_kind='numeric',
+                    status='official',official_url=url,region='JP',
+                    checked_at=observed.isoformat(),effective_from=observed.isoformat(),
+                    expires_at=None,playable_from=None,availability_confirmed_at=observed.isoformat(),
+                    announced_release_date=day.isoformat(),publisher_published_at=published.isoformat(),
+                    evidence_kind=row['evidence_kind'],evidence_urls=[url,extra,proof])
+    # Preserve the existing ZZZ affirmative evidence contract.
     if (game != 'zzz' or not isinstance(url, str)
             or re.fullmatch(r'https://zenless\.hoyoverse\.com/ja-jp/news/[1-9][0-9]{5,9}', url) is None
             or not isinstance(row.get('source_url'), str)
@@ -56,6 +128,7 @@ ESTIMATE_KINDS = {
     'nte': {'jp_patch_notes_after_maintenance'},
 }
 PENDING_KINDS = {
+    'genshin': {'official_release_article_and_maintenance_date'},
     'wuwa': {'wuwa_maintenance_and_launch_announcement'},
     'hsr': {'hsr_official_maintenance', 'hsr_official_release_and_maintenance'},
     'nte': {'jp_patch_notes_after_maintenance', 'nte_official_predownload_schedule'},
@@ -167,6 +240,10 @@ def reconcile(saved, outcomes, now):
                 or old.get('region') != 'JP' or old.get('status') not in ('official', 'unverified')
                 or (old.get('version') is not None and old_version is None)):
             decision.update(reason='saved_override_or_unknown_schema')
+        elif (candidate.get('evidence_kind') in ('publisher_confirmed_launch', discover_wuwa_launch.KIND) and isinstance(saved_hint, dict)
+              and preview.key(saved_hint.get('version')) is not None
+              and preview.key(saved_hint['version']) > new_version):
+            decision.update(reason='newer_discovered_version')
         elif old_version is not None and new_version <= old_version:
             decision.update(reason='older_candidate' if new_version < old_version else 'same_version')
         else:

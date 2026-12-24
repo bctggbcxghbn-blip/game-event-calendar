@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 BASE = 'https://hw-media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/json/G152/jp/'
 ARTICLES = 'https://wutheringwaves.kurogames.com/jp/main/news/detail/'
 TITLE = re.compile(r'『鳴潮』\s*Ver\.?\s*(\d+\.\d+(?:\.\d+)?)\s*メンテナンスのお知らせ', re.I)
-LAUNCH = re.compile(r'Ver\.?\s*(\d+\.\d+(?:\.\d+)?)「[^」]+」が、\s*(\d{1,2})月(\d{1,2})日に配信開始!')
+LAUNCH = re.compile(r'Ver\.?\s*(\d+\.\d+(?:\.\d+)?)「([^」]{1,120})」が、\s*(\d{1,2})月(\d{1,2})日に配信開始!')
 STAMP = r'(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*(\d{1,2}):(\d{2})'
 WINDOW = re.compile(
     r'メンテナンス日時\s*:\s*' + STAMP + r'\s*[~〜～–－-]\s*' + STAMP
@@ -41,7 +41,7 @@ def read_json(path, opener=urlopen):
     return obj
 
 
-def select_notices(feed, now):
+def select_notices(feed, now, include_names=False):
     articles = feed['article']
     if not isinstance(articles, list):
         raise ValueError('expected article list')
@@ -59,7 +59,10 @@ def select_notices(feed, now):
         if publication.date() > now.date():
             continue
         if launch:
-            launches.setdefault(launch[1], set()).add((int(launch[2]), int(launch[3]), aid))
+            evidence = (int(launch[3]), int(launch[4]), aid)
+            if include_names:
+                evidence += (launch[2],)
+            launches.setdefault(launch[1], set()).add(evidence)
             continue
         record = (publication, match[1], title)
         if aid in notices and notices[aid] != record:
@@ -96,7 +99,7 @@ def discover(now=None, fetch=read_json):
     result = {'game': 'wuwa', 'status': 'undetermined', 'candidate': None, 'next': None,
               'checked_at': now.isoformat(), 'read_only': True, 'changed': False, 'errors': []}
     try:
-        notices, launches = select_notices(fetch('MainMenu.json'), now)
+        notices, launches = select_notices(fetch('MainMenu.json'), now, include_names=True)
         if not notices:
             raise ValueError('no version notices in official feed')
         active, future = {}, {}
@@ -106,10 +109,15 @@ def discover(now=None, fetch=read_json):
             start = dt.datetime.fromisoformat(row['scheduled_maintenance_start'])
             end = dt.datetime.fromisoformat(row['scheduled_maintenance_end'])
             if version in launches:
-                dates = {(month, day) for month, day, _ in launches[version]}
+                dates = {(month, day) for month, day, _, _ in launches[version]}
                 if dates != {(end.month, end.day)}:
                     raise ValueError('launch announcement conflicts with schedule')
-                row['launch_evidence_url'] = ARTICLES + str(min(i for _, _, i in launches[version]))
+                names = {name for _, _, _, name in launches[version]}
+                if len(names) != 1:
+                    raise ValueError('conflicting release names')
+                row['release_name'] = names.pop()
+                row['announced_release_date'] = end.date().isoformat()
+                row['launch_evidence_url'] = ARTICLES + str(min(i for _, _, i, _ in launches[version]))
                 row['evidence_kind'] = 'wuwa_maintenance_and_launch_announcement'
             windows.append((start, end))
             group = active if end <= now else future

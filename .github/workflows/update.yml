@@ -641,6 +641,9 @@ jobs:
       - name: Apply reviewed limited events and challenge classifications
         run: python -m tools.reconcile_reviewed_events --apply
 
+      - name: Apply reviewed WuWa 4.0 official memo dates
+        run: python -B -m tools.reconcile_wuwa_40_memo --apply
+
       - name: Apply verified Japanese labels automatically
         run: python -m tools.auto_labels_ja --apply --discover-official
 
