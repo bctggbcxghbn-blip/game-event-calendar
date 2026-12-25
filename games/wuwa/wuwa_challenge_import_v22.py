@@ -11,6 +11,12 @@ import json
 from pathlib import Path
 import re
 import urllib.request
+import urllib.error
+
+if __name__ == "__main__":
+ import wiki_rate_limit
+else:
+ from games.wuwa import wiki_rate_limit
 
 SOURCES = [
  ('逆境深塔','https://wikiwiki.jp/w-w/%E9%80%86%E5%A2%83%E6%B7%B1%E5%A1%94','現在の実験周期'),
@@ -36,10 +42,16 @@ class Plain(HTMLParser):
   if not self.skip:self.parts.append(d)
 
 def extract(name,url,heading):
+ wiki_rate_limit.check(wiki_rate_limit.CACHE_DIR, name)
  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; CalendarImporter/1.0)'})
- with urllib.request.urlopen(req,timeout=25) as response:
-  if response.status!=200: raise ValueError('HTTP '+str(response.status))
-  raw=response.read(2000000).decode('utf-8','replace')
+ try:
+  with urllib.request.urlopen(req,timeout=25) as response:
+   if response.status!=200: raise ValueError('HTTP '+str(response.status))
+   raw=response.read(2000000).decode('utf-8','replace')
+ except urllib.error.HTTPError as exc:
+  if exc.code==429:
+   wiki_rate_limit.observe(wiki_rate_limit.CACHE_DIR, name, exc.headers)
+  raise
  p=Plain();p.feed(raw);body=re.sub(r'\s+',' ',html.unescape(''.join(p.parts)))
  matches=[]
  for h in re.finditer(re.escape(heading),body):
