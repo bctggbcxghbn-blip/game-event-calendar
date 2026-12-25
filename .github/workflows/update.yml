@@ -90,22 +90,35 @@ jobs:
       - name: Test Wuwa V29 shared unknown-end regression (offline)
         run: python -m unittest discover -s tests -p 'test_wuwa_v48.py' -v
 
+      - name: Test Wuwa Wiki shared cooldown (offline)
+        run: python -m unittest discover -s tests -p 'test_wuwa_wiki_cooldown.py' -v
+
+      - name: Restore Wuwa Wiki cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/wuwa-wiki
+          key: wuwa-wiki-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            wuwa-wiki-${{ runner.os }}-
+
       - name: Import Wuwa automatically V23
         run: python -m tools.calendar_source_health run wuwa games/wuwa/wuwa_auto_runner_v23.py --apply
 
       - name: Import Wuwa gacha V29
         run: python -m tools.calendar_source_health run wuwa games/wuwa/wuwa_dynamic_gacha_import_v29.py --apply
 
-      - name: Restore Wuwa Wiki cache
-        uses: actions/cache@v4
-        with:
-          path: .cache/wuwa-wiki
-          key: wuwa-wiki-${{ runner.os }}-${{ github.run_id }}
-          restore-keys: |
-            wuwa-wiki-${{ runner.os }}-
-
       - name: Import Wuwa Wiki auto V46
         run: python -m tools.calendar_source_health run wuwa games/wuwa/wuwa_wiki_runner_v46.py --apply
+
+      - name: Upload Wuwa Wiki source report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wuwa-v44
+          path: .reports/wuwa-v44/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
 
 
       - name: Import Endfield Danqingdu V72

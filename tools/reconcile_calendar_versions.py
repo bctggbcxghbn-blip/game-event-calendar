@@ -75,8 +75,10 @@ def confirmed_version(game, outcome, now):
         end = preview.exact_jst(row.get('scheduled_maintenance_end'))
         if (not isinstance(extra,str) or not discover_wuwa_launch.CMS_URL.fullmatch(extra)
                 or not discover_wuwa_launch.CMS_URL.fullmatch(url) or extra == url
-                or not isinstance(proof,str) or not proof.startswith(discover_wuwa_launch.WATCH)
-                or not discover_wuwa_launch.VIDEO.fullmatch(proof[len(discover_wuwa_launch.WATCH):])
+                or not isinstance(proof,str)
+                or not (proof == discover_wuwa_launch.X_POST
+                        or (proof.startswith(discover_wuwa_launch.WATCH)
+                            and discover_wuwa_launch.VIDEO.fullmatch(proof[len(discover_wuwa_launch.WATCH):])))
                 or not day or not observed or not published or not start or not end
                 or not isinstance(row.get('release_name'),str) or not row['release_name'].strip()
                 or row.get('effective_from') is not None or row.get('playable_from') is not None
@@ -86,14 +88,30 @@ def confirmed_version(game, outcome, now):
                 or not end <= published <= observed):
             return None
         reviewed = discover_wuwa_launch.REVIEWED.get((row['version'],row['release_name'],day.isoformat()))
-        if reviewed and proof != discover_wuwa_launch.WATCH + reviewed[0]:
+        if reviewed and proof not in {discover_wuwa_launch.WATCH + reviewed[0],
+                                      discover_wuwa_launch.WATCH + discover_wuwa_launch.REVIEWED_JP[(row['version'],row['release_name'],day.isoformat())][0],
+                                      discover_wuwa_launch.X_POST}:
             return None
-        return dict(version=row['version'],release_name=row['release_name'],version_kind='numeric',
-                    status='official',official_url=url,region='JP',
-                    checked_at=observed.isoformat(),effective_from=observed.isoformat(),
-                    expires_at=None,playable_from=None,availability_confirmed_at=observed.isoformat(),
-                    announced_release_date=day.isoformat(),publisher_published_at=published.isoformat(),
-                    evidence_kind=row['evidence_kind'],evidence_urls=[url,extra,proof])
+        if proof == discover_wuwa_launch.X_POST and ((row['version'],row['release_name'],day.isoformat()) != discover_wuwa_launch.X_KEY
+                or published != discover_wuwa_launch.X_PUBLISHED):
+            return None
+        record = dict(version=row['version'],release_name=row['release_name'],version_kind='numeric',
+                      status='official',official_url=url,region='JP',
+                      checked_at=observed.isoformat(),effective_from=observed.isoformat(),
+                      expires_at=None,playable_from=None,availability_confirmed_at=observed.isoformat(),
+                      announced_release_date=day.isoformat(),publisher_published_at=published.isoformat(),
+                      evidence_kind=row['evidence_kind'],evidence_urls=[url,extra,proof])
+        if row.get('publisher_proof_mode') is not None or row.get('publisher_reviewed_at') is not None:
+            retained = discover_wuwa_launch.RETAINED.get((row['version'],row['release_name'],day.isoformat()))
+            if (row.get('publisher_proof_mode') != 'reviewed_historical'
+                    or row.get('publisher_reviewed_at') != discover_wuwa_launch.REVIEWED_AT
+                    or preview.exact_jst(discover_wuwa_launch.REVIEWED_AT) > observed
+                    or not retained
+                    or (url, extra, start.isoformat(), end.isoformat(), proof, published.isoformat()) != retained):
+                return None
+            record.update(publisher_proof_mode=row['publisher_proof_mode'],
+                          publisher_reviewed_at=row['publisher_reviewed_at'])
+        return record
     # Preserve the existing ZZZ affirmative evidence contract.
     if (game != 'zzz' or not isinstance(url, str)
             or re.fullmatch(r'https://zenless\.hoyoverse\.com/ja-jp/news/[1-9][0-9]{5,9}', url) is None

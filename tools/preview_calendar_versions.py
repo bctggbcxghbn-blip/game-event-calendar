@@ -179,6 +179,8 @@ def summarize(game, saved, result, now):
     if (not isinstance(result, dict) or result.get('game') != game
             or result.get('read_only') is not True or result.get('changed') is not False):
         return row
+    if game == 'wuwa' and isinstance(result.get('publisher_launch_diagnostics'), list):
+        row['publisher_launch_diagnostics'] = result['publisher_launch_diagnostics']
     state = result.get('status')
     if result.get('errors'):
         row['reason'] = 'source_error_or_conflict'

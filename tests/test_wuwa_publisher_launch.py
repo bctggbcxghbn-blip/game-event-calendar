@@ -53,15 +53,15 @@ class WuWaPublisherLaunch(unittest.TestCase):
                           ('title','Wuthering Waves Version 3.8 Opening Cinematics'),
                           ('shortDescription','New chapter is coming soon!')]:
             bad=copy.deepcopy(meta);bad['videoDetails'][key]=value
-            self.assertEqual(launch.corroborate(outcome,NOW,{url:as_page(bad)}.__getitem__),outcome)
+            self.assertEqual(launch.corroborate(outcome,NOW,{url:as_page(bad)}.__getitem__)['status'],outcome['status'])
         for key,value in [('canonicalUrl','https://example.com'),('isUnlisted',True),
                           ('publishDate','2026-12-21T18:00:00-08:00')]:
             bad=copy.deepcopy(meta);bad['microformat']['playerMicroformatRenderer'][key]=value
-            self.assertEqual(launch.corroborate(outcome,NOW,{url:as_page(bad)}.__getitem__),outcome)
+            self.assertEqual(launch.corroborate(outcome,NOW,{url:as_page(bad)}.__getitem__)['status'],outcome['status'])
         self.assertEqual(launch.corroborate(outcome,dt.datetime(2026,12,22,11,tzinfo=launch.JST),
                                           {url:as_page(meta)}.__getitem__),outcome)
         self.assertEqual(launch.corroborate(outcome,dt.datetime(2026,12,22,12,30,tzinfo=launch.JST),
-                                          {url:as_page(meta)}.__getitem__),outcome)
+                                          {url:as_page(meta)}.__getitem__)['status'],outcome['status'])
 
     def test_generic_future_version_requires_exact_title_and_body(self):
         outcome,_,_=fixture()
@@ -82,7 +82,7 @@ class WuWaPublisherLaunch(unittest.TestCase):
         self.assertEqual(result['status'],'current')
         for bad in [atom.replace('is now live!','arrives soon!'), atom.replace(launch.CHANNEL, 'UCwrong'),
                     atom.replace('2026-12-22T04:00:02Z','2026-12-23T04:00:02Z')]:
-            self.assertEqual(launch.corroborate(outcome,NOW,{launch.FEED:bad}.__getitem__),outcome)
+            self.assertEqual(launch.corroborate(outcome,NOW,{launch.FEED:bad}.__getitem__)['status'],outcome['status'])
 
     def test_invalid_proof_or_newer_hint_not_promoted(self):
         outcome,url,meta=fixture()
@@ -102,3 +102,84 @@ class WuWaPublisherLaunch(unittest.TestCase):
         result=launch.corroborate(outcome,NOW,unavailable)
         self.assertEqual(result['candidate'],outcome['candidate'])
         self.assertEqual(result['status'],'current_estimate')
+
+    def test_second_live_jp_video_and_diagnostics(self):
+        outcome, url, meta = fixture()
+        vid, title, wording = launch.REVIEWED_JP[('4.0',outcome['candidate']['release_name'],'2026-12-22')]
+        jp_url = launch.WATCH + vid
+        meta['videoDetails'].update(videoId=vid,title=title,channelId=launch.JP_CHANNEL,shortDescription=wording)
+        meta['microformat']['playerMicroformatRenderer'].update(canonicalUrl=jp_url,externalVideoId=vid,
+            ownerChannelName=launch.JP_OWNER,publishDate='2026-12-21T20:00:07-08:00')
+        def fetch(target):
+            if target == url:
+                raise OSError('blocked')
+            return as_page(meta)
+        result=launch.corroborate(outcome,NOW,fetch)
+        self.assertEqual(result['status'],'current')
+        saved,report=sync.reconcile(BASE,{'wuwa':result},NOW)
+        self.assertEqual(saved['wuwa']['evidence_urls'][-1],jp_url)
+        self.assertEqual(report['games']['wuwa']['publisher_launch_diagnostics'],
+                         [{'source':'reviewed_en_video','result':'fetch_failed'},
+                          {'source':'reviewed_jp_video','result':'verified'}])
+        self.assertNotIn('publisher_proof_mode',saved['wuwa'])
+
+    def test_historical_review_only_on_exact_tuple_and_no_mismatch(self):
+        outcome,url,meta=fixture()
+        now=dt.datetime(2026,12,26,1,tzinfo=launch.JST)
+        def unavailable(_): raise OSError('offline')
+        result=launch.corroborate(outcome,now,unavailable)
+        saved,report=sync.reconcile(BASE,{'wuwa':result},now)
+        record=saved['wuwa']
+        self.assertEqual(record['status'],'official')
+        self.assertEqual(record['publisher_proof_mode'],'reviewed_historical')
+        self.assertEqual(record['publisher_reviewed_at'],launch.REVIEWED_AT)
+        self.assertIsNone(record['playable_from'])
+        self.assertEqual(record['publisher_published_at'],'2026-12-22T13:00:07+09:00')
+        self.assertEqual(report['games']['wuwa']['publisher_launch_diagnostics'][-1]['result'],'reviewed')
+        for changes in [dict(release_name='他の名前'),dict(official_url='https://wutheringwaves.kurogames.com/jp/main/news/detail/9999'),
+                        dict(scheduled_maintenance_start='2026-12-22T06:00:00+09:00')]:
+            different=dict(outcome,candidate=dict(outcome['candidate'],**changes))
+            self.assertEqual(launch.corroborate(different,now,unavailable)['status'],'current_estimate')
+        bad=copy.deepcopy(meta)
+        bad['videoDetails']['title']='Wrong Version'
+        self.assertEqual(launch.corroborate(outcome,now,lambda _:as_page(bad))['status'],'current_estimate')
+        wrong=dict(result,candidate=dict(result['candidate'],publisher_published_at='2026-12-22T13:00:08+09:00'))
+        self.assertEqual(sync.reconcile(BASE,{'wuwa':wrong},now)[0],BASE)
+
+    def test_schema_failure_distinct_from_transport_and_mismatch(self):
+        outcome,url,meta=fixture()
+        result=launch.corroborate(outcome,NOW,lambda _: '<html>consent wall</html>')
+        self.assertEqual(result['publisher_launch_error'],'schema_unavailable')
+        self.assertEqual(len(result['publisher_launch_diagnostics']),3)
+        bad=copy.deepcopy(meta);bad['videoDetails']['channelId']='different'
+        result=launch.corroborate(outcome,NOW,lambda _:as_page(bad))
+        self.assertEqual(result['publisher_launch_error'],'evidence_mismatch')
+        self.assertEqual(len(result['publisher_launch_diagnostics']),1)
+
+    def test_official_x_post_live_fallback_and_mismatch(self):
+        outcome,url,_=fixture()
+        now=dt.datetime(2026,12,26,1,tzinfo=launch.JST)
+        payload=dict(url=launch.X_POST,author_name='Wuthering Waves',
+                     author_url='https://x.com/Wuthering_Waves',provider_name='X',provider_url='https://x.com',
+                     html='<blockquote class="twitter-tweet"><p lang="en">'+launch.X_WORDING+
+                     ' Log in.</p>— Wuthering Waves <a href="'+launch.X_DATE_LINK+'">December 22, 2026</a></blockquote>')
+        def fetch(target):
+            if target!=launch.X_EMBED:
+                raise OSError('offline')
+            return json.dumps(payload)
+        result=launch.corroborate(outcome,now,fetch)
+        record=sync.reconcile(BASE,{'wuwa':result},now)[0]['wuwa']
+        self.assertEqual(record['evidence_urls'][-1],launch.X_POST)
+        self.assertEqual(record['publisher_published_at'],launch.X_PUBLISHED.isoformat())
+        self.assertEqual(result['publisher_launch_diagnostics'][-1]['result'],'verified')
+        self.assertIsNone(record['playable_from'])
+        for changes in [dict(author_url='https://x.com/fake'),dict(url='https://x.com/fake/status/1'),
+                        dict(html=payload['html'].replace('is now live','is coming soon')),
+                        dict(html=payload['html'].replace('December 22','December 23'))]:
+            bad=dict(payload,**changes)
+            def changed(target):
+                if target!=launch.X_EMBED: raise OSError('offline')
+                return json.dumps(bad)
+            rejected=launch.corroborate(outcome,now,changed)
+            self.assertEqual(rejected['status'],'current_estimate')
+            self.assertEqual(rejected['publisher_launch_error'],'evidence_mismatch')

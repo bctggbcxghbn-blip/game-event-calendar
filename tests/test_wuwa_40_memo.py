@@ -54,11 +54,12 @@ class WuWa40MemoTests(unittest.TestCase):
             self.assertEqual(row['official_url'], memo.MEMO)
             self.assertEqual(row['date_source_url'], memo.MEMO_IMAGE)
             self.assertEqual(row['date_source_sha256'], memo.MEMO_SHA256)
-            self.assertEqual(row['source_status'], memo.STATUS)
-            self.assertEqual(row['time_zone'], 'unverified_date_only')
-            for key in ('start_time', 'end_time', 'time_source_url',
-                        'start_label', 'end_label', 'reward_deadline'):
+            for key in ('start_time', 'start_label', 'end_label', 'reward_deadline'):
                 self.assertNotIn(key, row)
+        self.assertEqual(after[0]['source_status'], memo.STATUS)
+        self.assertEqual(after[0]['time_zone'], 'unverified_date_only')
+        self.assertNotIn('end_time', after[0])
+        self.assertNotIn('time_source_url', after[0])
         self.assertEqual(after[0]['name_source_url'], memo.MEMO)
         for row, (_, name, typ, kind) in zip(after[1:3], memo.BANNERS):
             self.assertEqual(row['name'], name)
@@ -66,7 +67,28 @@ class WuWa40MemoTests(unittest.TestCase):
             self.assertEqual(row['gacha_type'], typ)
             self.assertEqual((row['start'], row['end']), (memo.BANNER_START, memo.BANNER_END))
             self.assertEqual(row['name_source_url'], memo.CONTENT)
+            self.assertEqual(row['source_status'], memo.BANNER_STATUS)
+            self.assertEqual(row['time_zone'], 'JST')
+            self.assertEqual(row['end_time'], '10:59')
+            self.assertEqual(row['time_source_url'], memo.BANNER_TIME_URLS[name])
         self.assertEqual(memo.reconcile(after), (after, []))
+
+    def test_existing_memo_rows_gain_only_reviewed_banner_clocks(self):
+        rows = sample()
+        before, _ = memo.reconcile(rows)
+        previous = copy.deepcopy(before)
+        for r in previous[1:3]:
+            r.update(source_status=memo.STATUS, time_zone='unverified_date_only')
+            del r['end_time']
+            del r['time_source_url']
+        actual, changes = memo.reconcile(previous)
+        self.assertEqual(actual, before)
+        self.assertEqual(len(changes), 2)
+        for fields in (dict(end_time='11:00'), dict(start_time='12:00'),
+                       dict(date_source_sha256='different'), dict(official_url=memo.CONTENT)):
+            changed = copy.deepcopy(previous)
+            changed[1].update(fields)
+            self.assertEqual(memo.reconcile(changed)[0][1], changed[1])
 
     def test_accepts_english_alias_and_date_already_corrected_by_feed(self):
         rows = sample()
@@ -150,10 +172,11 @@ class WuWa40MemoTests(unittest.TestCase):
             self.assertIn(b'mode=apply; changes=0', second.stdout)
 
     @unittest.skipUnless(shutil.which('node'), 'Node unavailable')
-    def test_browser_uses_phase_not_old_season_alias_and_has_no_clock(self):
+    def test_browser_uses_phase_not_old_season_alias_and_exact_banner_cutoffs(self):
         html = (ROOT / 'index.html').read_text(encoding='utf8')
         start = html.index('function translatedEvent(e, labels)')
-        script = html[start:html.index('// V54:', start)]
+        fmt_line = next(line for line in html.splitlines() if line.startswith('const $=id=>') and 'fmt=d=>' in line)
+        script = fmt_line + '\n' + html[start:html.index('// V54:', start)]
         start = html.index('function eventMoment(e,side)')
         script += html[start:html.index('function eventTime(', start)]
         script += """
@@ -173,7 +196,7 @@ console.log(JSON.stringify(rows.map(r => {
                                       {'date': memo.MATRIX_END, 'time': '時刻未確認'}])
         for row, (_, name, _, _) in zip(rendered[1:], memo.BANNERS):
             self.assertEqual(row, [name, {'date': memo.BANNER_START, 'time': '時刻未確認'},
-                                   {'date': memo.BANNER_END, 'time': '時刻未確認'}])
+                                   {'date': memo.BANNER_END, 'time': '10:59 JST'}])
 
 
 if __name__ == '__main__':

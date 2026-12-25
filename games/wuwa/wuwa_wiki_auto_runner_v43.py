@@ -17,6 +17,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+if __name__ == "__main__":
+    import wiki_rate_limit
+else:
+    from games.wuwa import wiki_rate_limit
+
 HERE = Path(__file__).resolve().parent
 BASE = 'https://wikiwiki.jp/w-w/'
 VERSION = re.compile(r'^Ver(\d+)\.(\d+)$')
@@ -55,6 +60,7 @@ def fetch(page, cache_dir, ttl_hours, fixture_dir=None, retries=2, pause=3):
         if not fixture.exists():
             raise FileNotFoundError('missing fixture ' + str(fixture))
         return fixture.read_text(encoding='utf-8'), 'FIXTURE'
+    wiki_rate_limit.check(cache_dir, page)
     if target.exists() and time.time() - target.stat().st_mtime <= ttl_hours * 3600:
         return target.read_text(encoding='utf-8'), 'CACHE_HIT'
     url = BASE + urllib.parse.quote(page, safe='/')
@@ -72,10 +78,7 @@ def fetch(page, cache_dir, ttl_hours, fixture_dir=None, retries=2, pause=3):
             return raw, 'FETCH_OK'
         except urllib.error.HTTPError as exc:
             if exc.code == 429:
-                print('RATE_LIMIT HTTP_429 page=' + (page or '(top)') + ' attempt=' + str(attempt+1), flush=True)
-                # Respect the server's rate limit: do not retry a throttled request
-                # within the same scheduled run (including Retry-After responses).
-                raise RuntimeError('HTTP_429: abort; stale cache never used for apply') from exc
+                wiki_rate_limit.observe(cache_dir, page, exc.headers)
             if exc.code in (500, 502, 503, 504) and attempt < retries:
                 time.sleep(pause * (2 ** attempt))
                 continue

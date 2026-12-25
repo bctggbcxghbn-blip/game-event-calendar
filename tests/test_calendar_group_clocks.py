@@ -76,12 +76,8 @@ const segments=displayItems(rows.map(calendarEvent)).flatMap(lane=>lane.segments
 assert.equal(segments.length,1);
 const item=segments[0], text=detailText(item);
 assert.match(text,/開始：2026-12-22 時刻未確認/);
-assert.match(text,/終了：2027-01-14 対象別（時刻未確認あり）/);
-assert.match(text,/とこしえの明星：10:59 JST/);
-assert.match(text,/アンナ：時刻未確認/);
-assert.match(text,/ナイトメア・デザイアー：時刻未確認/);
-assert.doesNotMatch(text,/(?:アンナ|ナイトメア・デザイアー)：10:59 JST/);
-assert.doesNotMatch(text,/終了：2027-01-14 10:59 JST/);
+assert.match(text,/終了：2027-01-14 10:59 JST/);
+assert.doesNotMatch(text,/対象別/);
 """
 
 
@@ -99,7 +95,7 @@ class CalendarGroupClockTests(unittest.TestCase):
     def test_group_clock_summary_and_individual_mixed_clocks(self):
         self.run_js(ASSERTIONS)
 
-    def test_reviewed_wuwa_memo_date_only_banners_remain_clockless_in_group(self):
+    def test_reviewed_wuwa_memo_banners_show_end_clock_only_in_group(self):
         # Reconstruct the real memo-backed rows independently of live JSON, so
         # this regression keeps working when the current banners expire.
         old_rows = [

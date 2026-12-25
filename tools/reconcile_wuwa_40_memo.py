@@ -1,6 +1,6 @@
 """Reconcile exact reviewed WuWa 4.0 memo dates. Preview by default.
 
-The Japanese publisher's event memo is a date-only image, not a clock source.
+The event memo is date-only; two exact publisher posts supply banner cutoffs.
 See reviews/wuwa-40-memo-dates-20261225.md for the review and exclusions.
 """
 from __future__ import annotations
@@ -29,6 +29,15 @@ BANNERS = (
     ('wuwa-wiki-gacha-b32d4348673f3179', 'アンナ', 'character', '共鳴者集音（イベント）'),
     ('wuwa-wiki-gacha-d8aa1bbff90a56a4', 'ナイトメア・デザイアー', 'weapon', '武器集音（イベント）'),
 )
+# Exact individual Japanese official X posts, reviewed via X's own oEmbed
+# API (not a third-party mirror). The date memo remains the source for the
+# calendar start date; the posts say only "after the update", not a clock.
+BANNER_TIME_URLS = {
+    'アンナ': 'https://x.com/WW_JP_Official/status/2134846324835066085',
+    'ナイトメア・デザイアー': 'https://x.com/WW_JP_Official/status/2134847576595959854',
+}
+BANNER_END_CLOCK = '10:59'
+BANNER_STATUS = '公式日本語告知・開始時刻未確定'
 STATUS = '公式日本語告知・日付のみ（時刻未確認）'
 WIKI_STATUS = '日本語Wiki・日付のみ・要確認'
 
@@ -67,7 +76,7 @@ def promote(row, *, name, kind, end, name_source):
 
 
 def reconcile(rows):
-    """Only correct matching stale records; never add, delete or guess times."""
+    """Only correct exact reviewed records; never add, delete or guess times."""
     if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
         raise ValueError('Expected a list of calendar events')
     ids = [row.get('id') for row in rows]
@@ -115,16 +124,32 @@ def reconcile(rows):
             continue
         i = matches[0]
         row = rows[i]
-        if (row.get('id') != event_id or row.get('kind') != 'gacha'
+        if (row.get('id') != event_id
                 or row.get('name') != name or row.get('gacha_type') != banner_type
                 or row.get('phase') != '4.0前'
                 or row.get('original_name') is not None
                 or (row['start'], row['end']) != (BANNER_START, BANNER_END)
-                or row.get('source_url') != WIKI or row.get('source_status') != WIKI_STATUS
-                or has_other_evidence(row)):
+                or row.get('source_url') != WIKI):
             continue
-        result[i] = promote(row, name=name, kind=kind, end=BANNER_END, name_source=CONTENT)
-        log.append(f'UPDATE: {name} | {BANNER_START} → {BANNER_END} (date only)')
+        if (row.get('kind') == 'gacha' and row.get('source_status') == WIKI_STATUS
+                and not has_other_evidence(row)):
+            reviewed = promote(row, name=name, kind=kind, end=BANNER_END, name_source=CONTENT)
+        elif (row.get('kind') == kind and row.get('source_status') == STATUS
+                and row.get('official_url') == MEMO and row.get('url') == MEMO
+                and row.get('name_source_url') == CONTENT
+                and row.get('date_source_url') == MEMO_IMAGE
+                and row.get('date_source_sha256') == MEMO_SHA256
+                and row.get('time_zone') == 'unverified_date_only'
+                and not any(row.get(field) is not None for field in CLOCK_FIELDS)
+                and not row.get('start_confirmation_pending')):
+            reviewed = row
+        else:
+            # Hold unrelated, competing, or newer clock evidence exactly.
+            continue
+        result[i] = dict(reviewed, source_status=BANNER_STATUS,
+                         end_time=BANNER_END_CLOCK, time_zone='JST',
+                         time_source_url=BANNER_TIME_URLS[name])
+        log.append(f'UPDATE: {name} | {BANNER_START} → {BANNER_END} {BANNER_END_CLOCK} JST')
 
     return result, log
 
