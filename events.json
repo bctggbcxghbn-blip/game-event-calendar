@@ -3365,14 +3365,19 @@
     "id": "wuwa-wiki-gacha-b32d4348673f3179",
     "game": "wuwa",
     "name": "アンナ",
-    "kind": "gacha",
+    "kind": "共鳴者集音（イベント）",
     "start": "2026-12-22",
     "end": "2027-01-14",
-    "source_status": "日本語Wiki・日付のみ・要確認",
+    "source_status": "公式日本語告知・日付のみ（時刻未確認）",
     "time_zone": "unverified_date_only",
     "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
     "gacha_type": "character",
-    "phase": "4.0前"
+    "phase": "4.0前",
+    "official_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6028",
+    "url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6028",
+    "name_source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6064",
+    "date_source_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/2nyrlfmz53qxl8t6ue-1797670704591.jpg",
+    "date_source_sha256": "eb06e7a7a57fa8a3fc3b81f2dcf393fdc9bb302ec2a29ebf4cf683f18fce895f"
   },
   {
     "id": "wuwa-official-6034-203511bfd025eaab",
@@ -3436,14 +3441,19 @@
     "id": "wuwa-wiki-gacha-d8aa1bbff90a56a4",
     "game": "wuwa",
     "name": "ナイトメア・デザイアー",
-    "kind": "gacha",
+    "kind": "武器集音（イベント）",
     "start": "2026-12-22",
     "end": "2027-01-14",
-    "source_status": "日本語Wiki・日付のみ・要確認",
+    "source_status": "公式日本語告知・日付のみ（時刻未確認）",
     "time_zone": "unverified_date_only",
     "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
     "gacha_type": "weapon",
-    "phase": "4.0前"
+    "phase": "4.0前",
+    "official_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6028",
+    "url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6028",
+    "name_source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6064",
+    "date_source_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/2nyrlfmz53qxl8t6ue-1797670704591.jpg",
+    "date_source_sha256": "eb06e7a7a57fa8a3fc3b81f2dcf393fdc9bb302ec2a29ebf4cf683f18fce895f"
   },
   {
     "id": "activity-f9651a1f96906781f00f",
@@ -3562,15 +3572,6 @@
     "source_status": "外部API・要確認"
   },
   {
-    "id": "activity-ae1dcf584b2306dbc8d1",
-    "game": "hsr",
-    "name": "Anomaly Arbitration: Glee and Gloom",
-    "start": "2026-12-23",
-    "end": "2027-02-01",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
     "id": "activity-70486defea63cbdbb220",
     "game": "hsr",
     "name": "Intersecting Melodies",
@@ -3664,6 +3665,17 @@
     "start_evidence_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
   },
   {
+    "id": "activity-ae1dcf584b2306dbc8d1",
+    "game": "hsr",
+    "name": "異相の仲裁・喜笑と悲泣",
+    "start": "2026-12-23",
+    "end": "2027-02-01",
+    "kind": "チャレンジ",
+    "source_status": "外部API・要確認",
+    "original_name": "Anomaly Arbitration: Glee and Gloom",
+    "name_source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
+  },
+  {
     "id": "hsr-official-gacha-9034be098156d0fbda7851ea",
     "game": "hsr",
     "kind": "武器・装備ガチャ",
@@ -3694,6 +3706,34 @@
     "start_evidence_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
   },
   {
+    "id": "nte-official-event-160f45786766a2fd9ad3",
+    "game": "nte",
+    "kind": "ログイン",
+    "name": "7Daysボーナス",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+    "source_version": "1.6",
+    "start": "2026-12-23",
+    "end": "2027-02-03",
+    "time_zone": "JST",
+    "end_time": "06:59",
+    "source_status": "公式日本語告知・JST（開始時刻未確定）",
+    "start_label": "アップデート後（時刻未確定）"
+  },
+  {
+    "id": "nte-official-event-7b48b8c691d36e266b85",
+    "game": "nte",
+    "kind": "イベント",
+    "name": "Ver.1.6 ハンター褒章",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+    "source_version": "1.6",
+    "start": "2026-12-23",
+    "end": "2027-02-03",
+    "time_zone": "JST",
+    "end_time": "00:59",
+    "source_status": "公式日本語告知・JST（開始時刻未確定）",
+    "start_label": "アップデート後（時刻未確定）"
+  },
+  {
     "id": "nte-official-gacha-9794a9e0eaba3584caaf",
     "game": "nte",
     "kind": "新武器・装備",
@@ -3704,6 +3744,20 @@
     "source_status": "公式日本語告知・JST（開始時刻未確定）",
     "end_time": "06:59",
     "time_zone": "JST"
+  },
+  {
+    "id": "nte-official-event-66e6e563277d0703a691",
+    "game": "nte",
+    "kind": "イベント",
+    "name": "アクア・ヴェール（割引）",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+    "source_version": "1.6",
+    "start": "2026-12-23",
+    "end": "2027-02-03",
+    "time_zone": "JST",
+    "end_time": "06:59",
+    "source_status": "公式日本語告知・JST（開始時刻未確定）",
+    "start_label": "アップデート後（時刻未確定）"
   },
   {
     "id": "nte-official-gacha-9a0c734a4136be02c435",
@@ -3718,6 +3772,20 @@
     "time_zone": "JST"
   },
   {
+    "id": "nte-official-event-147894380a1cb45896f8",
+    "game": "nte",
+    "kind": "イベント",
+    "name": "キャンプ周遊記",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+    "source_version": "1.6",
+    "start": "2026-12-23",
+    "end": "2027-02-03",
+    "time_zone": "JST",
+    "end_time": "06:59",
+    "source_status": "公式日本語告知・JST（開始時刻未確定）",
+    "start_label": "アップデート後（時刻未確定）"
+  },
+  {
     "id": "nte-official-gacha-e14841922aca3f59e9e5",
     "game": "nte",
     "kind": "新キャラ",
@@ -3730,6 +3798,20 @@
     "time_zone": "JST"
   },
   {
+    "id": "nte-official-event-ef09f425525b6ca9f45d",
+    "game": "nte",
+    "kind": "イベント",
+    "name": "ポップトイ特別提供",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+    "source_version": "1.6",
+    "start": "2026-12-23",
+    "end": "2027-02-03",
+    "time_zone": "JST",
+    "end_time": "06:59",
+    "source_status": "公式日本語告知・JST（開始時刻未確定）",
+    "start_label": "アップデート後（時刻未確定）"
+  },
+  {
     "id": "nte-official-gacha-03ed4b4b2a27ef307438",
     "game": "nte",
     "kind": "復刻武器・装備",
@@ -3740,6 +3822,76 @@
     "source_status": "公式日本語告知・JST（開始時刻未確定）",
     "end_time": "06:59",
     "time_zone": "JST"
+  },
+  {
+    "id": "nte-official-event-b0a1f8893f74d81e0419",
+    "game": "nte",
+    "kind": "イベント",
+    "name": "旅路ギフトイベント",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+    "source_version": "1.6",
+    "start": "2026-12-23",
+    "end": "2027-01-13",
+    "time_zone": "JST",
+    "end_time": "06:59",
+    "source_status": "公式日本語告知・JST（開始時刻未確定）",
+    "start_label": "アップデート後（時刻未確定）"
+  },
+  {
+    "id": "nte-official-event-660a36211f262f87015a",
+    "game": "nte",
+    "kind": "イベント",
+    "name": "気まぐれギフトイベント",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+    "source_version": "1.6",
+    "start": "2026-12-23",
+    "end": "2027-01-13",
+    "time_zone": "JST",
+    "end_time": "06:59",
+    "source_status": "公式日本語告知・JST（開始時刻未確定）",
+    "start_label": "アップデート後（時刻未確定）"
+  },
+  {
+    "id": "nte-official-event-2ae62474c594cb7324c4",
+    "game": "nte",
+    "kind": "イベント",
+    "name": "異象盤上戦",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+    "source_version": "1.6",
+    "start": "2026-12-23",
+    "end": "2027-02-03",
+    "time_zone": "JST",
+    "end_time": "06:59",
+    "source_status": "公式日本語告知・JST（開始時刻未確定）",
+    "start_label": "アップデート後（時刻未確定）"
+  },
+  {
+    "id": "nte-official-event-5f35bbb16de8e0c9b27e",
+    "game": "nte",
+    "kind": "イベント",
+    "name": "白ゆきポンポン（割引）",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+    "source_version": "1.6",
+    "start": "2026-12-23",
+    "end": "2027-02-03",
+    "time_zone": "JST",
+    "end_time": "06:59",
+    "source_status": "公式日本語告知・JST（開始時刻未確定）",
+    "start_label": "アップデート後（時刻未確定）"
+  },
+  {
+    "id": "nte-official-event-29c45a0812c9dc57c171",
+    "game": "nte",
+    "kind": "イベント",
+    "name": "過ぎし日のセピア",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+    "source_version": "1.6",
+    "start": "2026-12-23",
+    "end": "2027-02-03",
+    "time_zone": "JST",
+    "end_time": "06:59",
+    "source_status": "公式日本語告知・JST（開始時刻未確定）",
+    "start_label": "アップデート後（時刻未確定）"
   },
   {
     "id": "zzz-official-47893013-イベント",
@@ -3878,21 +4030,47 @@
   {
     "id": "activity-e7126df8342d75c6711d",
     "game": "hsr",
-    "name": "Apocalyptic Shadow: Militant Celestial",
+    "name": "末日の幻影・兵鋒仙客",
     "start": "2026-12-28",
     "end": "2027-02-08",
+    "kind": "チャレンジ",
+    "source_status": "HoYoLAB公式認証投稿・Asiaサーバー時刻をJST換算",
+    "start_time": "05:00",
+    "end_time": "04:59",
+    "time_zone": "Asia/Tokyo",
+    "official_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+    "url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+    "time_source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+    "original_name": "Apocalyptic Shadow: Militant Celestial"
+  },
+  {
+    "id": "nte-official-event-47ce1707a91dee538908",
+    "game": "nte",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "name": "スタミナブースト",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+    "source_version": "1.6",
+    "start": "2026-12-28",
+    "end": "2027-01-11",
+    "source_status": "公式日本語告知・サーバー日付（JST未確認）",
+    "end_label": "04:59（サーバー時間・JST未確認）",
+    "start_label": "05:00（サーバー時間・JST未確認）"
   },
   {
     "id": "activity-f6c9f0ee84b52f14f1c0",
     "game": "wuwa",
-    "name": "終焉マトリクス・第3シーズン",
+    "name": "終焉マトリクス「心に光を、悪夢に終焉を」",
     "start": "2026-12-29",
-    "end": "2027-02-01",
+    "end": "2027-02-02",
     "kind": "チャレンジ",
-    "source_status": "外部API・要確認",
-    "original_name": "Endstate Matrix (Cycle 3)"
+    "source_status": "公式日本語告知・日付のみ（時刻未確認）",
+    "official_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6028",
+    "url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6028",
+    "name_source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6028",
+    "date_source_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/2nyrlfmz53qxl8t6ue-1797670704591.jpg",
+    "date_source_sha256": "eb06e7a7a57fa8a3fc3b81f2dcf393fdc9bb302ec2a29ebf4cf683f18fce895f",
+    "time_zone": "unverified_date_only",
+    "reference_original_name": "Endstate Matrix (Cycle 3)"
   },
   {
     "id": "reviewed-event-endfield-supply-2026-12-31",
@@ -3918,6 +4096,20 @@
     "kind": "イベント",
     "source_status": "外部API・要確認",
     "original_name": "Songs of the Wind and Flowers"
+  },
+  {
+    "id": "nte-official-event-1039850ab1c0a93aa9d0",
+    "game": "nte",
+    "kind": "イベント",
+    "name": "零の相棒",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+    "source_version": "1.6",
+    "start": "2026-12-31",
+    "end": "2027-02-03",
+    "time_zone": "JST",
+    "end_time": "06:59",
+    "source_status": "公式日本語告知・JST確認済み",
+    "start_time": "06:00"
   },
   {
     "id": "activity-12204b085f7b7844c625",
@@ -4021,11 +4213,18 @@
   {
     "id": "activity-85442e4c4570a36c3d36",
     "game": "hsr",
-    "name": "Pure Fiction: Painted Mortal Realm",
+    "name": "虚構叙事・筆先より出ずる景色",
     "start": "2027-01-11",
     "end": "2027-02-22",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "kind": "チャレンジ",
+    "source_status": "HoYoLAB公式認証投稿・Asiaサーバー時刻をJST換算",
+    "start_time": "05:00",
+    "end_time": "04:59",
+    "time_zone": "Asia/Tokyo",
+    "official_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+    "url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+    "time_source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+    "original_name": "Pure Fiction: Painted Mortal Realm"
   },
   {
     "id": "activity-ac68029b8daed071e9ba",
@@ -4035,6 +4234,42 @@
     "end": "2027-02-01",
     "kind": "イベント",
     "source_status": "外部API・要確認"
+  },
+  {
+    "id": "nte-official-gacha-eff9cad1fb86d5068c1c",
+    "game": "nte",
+    "kind": "新キャラ",
+    "name": "エリ",
+    "start": "2027-01-13",
+    "end": "2027-02-03",
+    "official_url": "https://prtimes.com/main/html/rd/p/000000039.000146166.html",
+    "source_status": "運営元日本語プレスリリース・開催確認待ち",
+    "start_confirmation_pending": true,
+    "start_label": "アップデート後（時刻未確定）",
+    "evidence_urls": [
+      "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+      "https://prcdn.freetls.fastly.net/release_image/146166/39/146166-39-23c28b213ebbf52ba6859e1acbc0f023-3840x2160.jpg"
+    ],
+    "end_time": "06:59",
+    "time_zone": "JST"
+  },
+  {
+    "id": "nte-official-gacha-ffe3f0187ed8ea24d4d1",
+    "game": "nte",
+    "kind": "復刻キャラ",
+    "name": "残虹",
+    "start": "2027-01-13",
+    "end": "2027-02-03",
+    "official_url": "https://prtimes.com/main/html/rd/p/000000039.000146166.html",
+    "source_status": "運営元日本語プレスリリース・開催確認待ち",
+    "start_confirmation_pending": true,
+    "start_label": "アップデート後（時刻未確定）",
+    "evidence_urls": [
+      "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+      "https://prcdn.freetls.fastly.net/release_image/146166/39/146166-39-23c28b213ebbf52ba6859e1acbc0f023-3840x2160.jpg"
+    ],
+    "end_time": "06:59",
+    "time_zone": "JST"
   },
   {
     "id": "wuwa-wiki-gacha-7ad6dc43d919bf42",
@@ -4179,11 +4414,18 @@
   {
     "id": "activity-68adabfaa96d52bf31d5",
     "game": "hsr",
-    "name": "Memory of Chaos: Lotus of Afterlife",
+    "name": "混沌の記憶・往生蓮華",
     "start": "2027-01-25",
     "end": "2027-03-08",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "kind": "チャレンジ",
+    "source_status": "HoYoLAB公式認証投稿・Asiaサーバー時刻をJST換算",
+    "start_time": "05:00",
+    "end_time": "04:59",
+    "time_zone": "Asia/Tokyo",
+    "official_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+    "url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+    "time_source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+    "original_name": "Memory of Chaos: Lotus of Afterlife"
   },
   {
     "id": "activity-da3e02b0b31493120eec",

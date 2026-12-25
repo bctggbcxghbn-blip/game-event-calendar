@@ -168,6 +168,10 @@
     "Version 7.3 Share HoYoverse Top-Up Center Event: Win Primogems, Phase 1": {
       "name": "Ver.7.3 HoYoverseチャージセンターをシェアして原石ゲット——第1弾",
       "source_url": "https://www.hoyolab.com/article/47808675?lang=ja-jp"
+    },
+    "\"The Hunt Begins!\"": {
+      "name": "さあ、狩りの時間だ。",
+      "source_url": "https://genshin.hoyoverse.com/ja/news/detail/165597"
     }
   },
   "wuwa": {
@@ -356,6 +360,38 @@
     "Planar Fissure": {
       "name": "次元界分裂",
       "source_url": "https://www.hoyolab.com/article/46003718?lang=ja-jp"
+    },
+    "\"En-nah\" Arcadia Symphony!": {
+      "name": "「ンナナ」楽園シンフォニー！",
+      "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
+    },
+    "Anomaly Arbitration: Glee and Gloom": {
+      "name": "異相の仲裁・喜笑と悲泣",
+      "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
+    },
+    "Apocalyptic Shadow: Militant Celestial": {
+      "name": "末日の幻影・兵鋒仙客",
+      "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
+    },
+    "Containment Starts With a Roll": {
+      "name": "収容はサイコロから",
+      "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
+    },
+    "Intersecting Melodies": {
+      "name": "交わる旋律",
+      "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
+    },
+    "Memory of Chaos: Lotus of Afterlife": {
+      "name": "混沌の記憶・往生蓮華",
+      "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
+    },
+    "Pure Fiction: Painted Mortal Realm": {
+      "name": "虚構叙事・筆先より出ずる景色",
+      "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
+    },
+    "Ready to Move Out": {
+      "name": "旅の支度",
+      "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
     }
   },
   "endfield": {

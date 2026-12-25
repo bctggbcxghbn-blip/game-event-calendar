@@ -1244,6 +1244,207 @@
           "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168282"
         }
       ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "\"The Hunt Begins!\"",
+      "japanese_name": "さあ、狩りの時間だ。",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "\"The Hunt Begins!\"",
+          "japanese_name": "さあ、狩りの時間だ。",
+          "source_url": "https://genshin.hoyoverse.com/ja/news/detail/165597",
+          "source_type": "official",
+          "reviewed_on": "2026-12-25",
+          "notes": "同一公式CMS記事ID165597・公開日時2026-08-10 12:10:00の英日画像パネル02を目視確認。アリョーシャの招待・同一イラスト・名称が一致。画像のみの告知のため個別レビュー。名称のみ、期間は変更しない。",
+          "english_source_url": "https://genshin.hoyoverse.com/en/news/detail/165597",
+          "evidence_file": "reviews/v60_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "hsr",
+      "english_name": "\"En-nah\" Arcadia Symphony!",
+      "japanese_name": "「ンナナ」楽園シンフォニー！",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "hsr",
+          "english_name": "\"En-nah\" Arcadia Symphony!",
+          "japanese_name": "「ンナナ」楽園シンフォニー！",
+          "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-25",
+          "notes": "同一HoYoLAB記事ID・認証公式投稿者UID・公開日時と対応するイベント節の順序/期間または高難度テーマを照合。名称のみ。",
+          "english_source_url": "https://www.hoyolab.com/article/47911800?lang=en-us",
+          "evidence_file": "reviews/v60_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "hsr",
+      "english_name": "Anomaly Arbitration: Glee and Gloom",
+      "japanese_name": "異相の仲裁・喜笑と悲泣",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "hsr",
+          "english_name": "Anomaly Arbitration: Glee and Gloom",
+          "japanese_name": "異相の仲裁・喜笑と悲泣",
+          "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-25",
+          "notes": "同一HoYoLAB記事ID・認証公式投稿者UID・公開日時と対応するイベント節の順序/期間または高難度テーマを照合。名称のみ。",
+          "english_source_url": "https://www.hoyolab.com/article/47911800?lang=en-us",
+          "evidence_file": "reviews/v60_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "hsr",
+      "english_name": "Apocalyptic Shadow: Militant Celestial",
+      "japanese_name": "末日の幻影・兵鋒仙客",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "hsr",
+          "english_name": "Apocalyptic Shadow: Militant Celestial",
+          "japanese_name": "末日の幻影・兵鋒仙客",
+          "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-25",
+          "notes": "同一HoYoLAB記事ID・認証公式投稿者UID・公開日時と対応するイベント節の順序/期間または高難度テーマを照合。名称のみ。",
+          "english_source_url": "https://www.hoyolab.com/article/47911800?lang=en-us",
+          "evidence_file": "reviews/v60_verified_translations.csv"
+        },
+        {
+          "game": "hsr",
+          "english_name": "Apocalyptic Shadow: Militant Celestial",
+          "japanese_name": "末日の幻影・兵鋒仙客",
+          "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-25",
+          "evidence_event_id": "activity-e7126df8342d75c6711d",
+          "evidence_kind": "source_record_pair"
+        }
+      ]
+    },
+    {
+      "game": "hsr",
+      "english_name": "Containment Starts With a Roll",
+      "japanese_name": "収容はサイコロから",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "hsr",
+          "english_name": "Containment Starts With a Roll",
+          "japanese_name": "収容はサイコロから",
+          "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-25",
+          "notes": "同一HoYoLAB記事ID・認証公式投稿者UID・公開日時と対応するイベント節の順序/期間または高難度テーマを照合。名称のみ。",
+          "english_source_url": "https://www.hoyolab.com/article/47911800?lang=en-us",
+          "evidence_file": "reviews/v60_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "hsr",
+      "english_name": "Intersecting Melodies",
+      "japanese_name": "交わる旋律",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "hsr",
+          "english_name": "Intersecting Melodies",
+          "japanese_name": "交わる旋律",
+          "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-25",
+          "notes": "同一HoYoLAB記事ID・認証公式投稿者UID・公開日時と対応するイベント節の順序/期間または高難度テーマを照合。名称のみ。",
+          "english_source_url": "https://www.hoyolab.com/article/47911800?lang=en-us",
+          "evidence_file": "reviews/v60_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "hsr",
+      "english_name": "Memory of Chaos: Lotus of Afterlife",
+      "japanese_name": "混沌の記憶・往生蓮華",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "hsr",
+          "english_name": "Memory of Chaos: Lotus of Afterlife",
+          "japanese_name": "混沌の記憶・往生蓮華",
+          "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-25",
+          "notes": "同一HoYoLAB記事ID・認証公式投稿者UID・公開日時と対応するイベント節の順序/期間または高難度テーマを照合。名称のみ。",
+          "english_source_url": "https://www.hoyolab.com/article/47911800?lang=en-us",
+          "evidence_file": "reviews/v60_verified_translations.csv"
+        },
+        {
+          "game": "hsr",
+          "english_name": "Memory of Chaos: Lotus of Afterlife",
+          "japanese_name": "混沌の記憶・往生蓮華",
+          "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-25",
+          "evidence_event_id": "activity-68adabfaa96d52bf31d5",
+          "evidence_kind": "source_record_pair"
+        }
+      ]
+    },
+    {
+      "game": "hsr",
+      "english_name": "Pure Fiction: Painted Mortal Realm",
+      "japanese_name": "虚構叙事・筆先より出ずる景色",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "hsr",
+          "english_name": "Pure Fiction: Painted Mortal Realm",
+          "japanese_name": "虚構叙事・筆先より出ずる景色",
+          "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-25",
+          "notes": "同一HoYoLAB記事ID・認証公式投稿者UID・公開日時と対応するイベント節の順序/期間または高難度テーマを照合。名称のみ。",
+          "english_source_url": "https://www.hoyolab.com/article/47911800?lang=en-us",
+          "evidence_file": "reviews/v60_verified_translations.csv"
+        },
+        {
+          "game": "hsr",
+          "english_name": "Pure Fiction: Painted Mortal Realm",
+          "japanese_name": "虚構叙事・筆先より出ずる景色",
+          "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-25",
+          "evidence_event_id": "activity-85442e4c4570a36c3d36",
+          "evidence_kind": "source_record_pair"
+        }
+      ]
+    },
+    {
+      "game": "hsr",
+      "english_name": "Ready to Move Out",
+      "japanese_name": "旅の支度",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "hsr",
+          "english_name": "Ready to Move Out",
+          "japanese_name": "旅の支度",
+          "source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-25",
+          "notes": "同一HoYoLAB記事ID・認証公式投稿者UID・公開日時と対応するイベント節の順序/期間または高難度テーマを照合。名称のみ。",
+          "english_source_url": "https://www.hoyolab.com/article/47911800?lang=en-us",
+          "evidence_file": "reviews/v60_verified_translations.csv"
+        }
+      ]
     }
   ]
 }

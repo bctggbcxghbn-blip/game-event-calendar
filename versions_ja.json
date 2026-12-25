@@ -1,29 +1,23 @@
 {
   "genshin": {
-    "version": null,
-    "release_name": null,
+    "version": "7.3",
+    "release_name": "彼女が愛する世界",
     "version_kind": "numeric",
-    "status": "unverified",
-    "official_url": null,
-    "checked_at": null,
-    "effective_from": null,
-    "expires_at": null,
+    "status": "official",
+    "official_url": "https://genshin.hoyoverse.com/ja/news/detail/168359",
     "region": "JP",
-    "discovered_version": {
-      "version": "7.3",
-      "release_name": "彼女が愛する世界",
-      "version_kind": "numeric",
-      "status": "current_estimate",
-      "official_url": "https://genshin.hoyoverse.com/ja/news/detail/168359",
-      "region": "JP",
-      "checked_at": "2026-12-25T02:21:05.634861+09:00",
-      "effective_from": null,
-      "announced_release_date": "2026-12-16",
-      "evidence_kind": "official_release_article_and_maintenance_date",
-      "evidence_urls": [
-        "https://genshin.hoyoverse.com/ja/news/detail/168359"
-      ]
-    }
+    "checked_at": "2026-12-25T15:08:41.743745+09:00",
+    "effective_from": "2026-12-25T15:08:41.743745+09:00",
+    "expires_at": null,
+    "playable_from": null,
+    "availability_confirmed_at": "2026-12-25T15:08:41.743745+09:00",
+    "announced_release_date": "2026-12-16",
+    "publisher_published_at": "2026-12-16T12:00:02+09:00",
+    "evidence_kind": "publisher_confirmed_launch",
+    "evidence_urls": [
+      "https://genshin.hoyoverse.com/ja/news/detail/168359",
+      "https://prtimes.com/main/html/rd/p/000000482.000096124.html"
+    ]
   },
   "wuwa": {
     "version": null,
@@ -37,12 +31,12 @@
     "region": "JP",
     "discovered_version": {
       "version": "4.0",
-      "release_name": null,
+      "release_name": "夕映えの郷、消えぬ傷跡",
       "version_kind": "numeric",
       "status": "current_estimate",
       "official_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/5928",
       "region": "JP",
-      "checked_at": "2026-12-25T02:21:05.634861+09:00",
+      "checked_at": "2026-12-25T15:08:41.743745+09:00",
       "effective_from": null,
       "announced_release_date": "2026-12-22",
       "evidence_kind": "wuwa_maintenance_and_launch_announcement",
@@ -53,31 +47,25 @@
     }
   },
   "hsr": {
-    "version": null,
-    "release_name": null,
+    "version": "4.8",
+    "release_name": "フィルムから来た旅人",
     "version_kind": "numeric",
-    "status": "unverified",
-    "official_url": null,
-    "checked_at": null,
-    "effective_from": null,
-    "expires_at": null,
+    "status": "official",
+    "official_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
     "region": "JP",
-    "discovered_version": {
-      "version": "4.8",
-      "release_name": "フィルムから来た旅人",
-      "version_kind": "numeric",
-      "status": "current_estimate",
-      "official_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
-      "region": "JP",
-      "checked_at": "2026-12-25T02:21:05.634861+09:00",
-      "effective_from": null,
-      "announced_release_date": "2026-12-23",
-      "evidence_kind": "hsr_official_release_and_maintenance",
-      "evidence_urls": [
-        "https://www.hoyolab.com/article/47911800?lang=ja-jp",
-        "https://www.hoyolab.com/article/47893861?lang=ja-jp"
-      ]
-    }
+    "checked_at": "2026-12-25T15:08:41.743745+09:00",
+    "effective_from": "2026-12-25T15:08:41.743745+09:00",
+    "expires_at": null,
+    "playable_from": null,
+    "availability_confirmed_at": "2026-12-25T15:08:41.743745+09:00",
+    "announced_release_date": "2026-12-23",
+    "publisher_published_at": "2026-12-23T13:00:02+09:00",
+    "evidence_kind": "publisher_confirmed_launch",
+    "evidence_urls": [
+      "https://www.hoyolab.com/article/47911800?lang=ja-jp",
+      "https://www.hoyolab.com/article/47893861?lang=ja-jp",
+      "https://prtimes.com/main/html/rd/p/000000484.000096124.html"
+    ]
   },
   "zzz": {
     "version": "3.4",
@@ -98,30 +86,24 @@
     ]
   },
   "nte": {
-    "version": null,
-    "release_name": null,
+    "version": "1.6",
+    "release_name": "緋き願いの終曲",
     "version_kind": "numeric",
-    "status": "unverified",
-    "official_url": null,
-    "checked_at": null,
-    "effective_from": null,
-    "expires_at": null,
+    "status": "official",
+    "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
     "region": "JP",
-    "discovered_version": {
-      "version": "1.6",
-      "release_name": "緋き願いの終曲",
-      "version_kind": "numeric",
-      "status": "current_estimate",
-      "official_url": "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
-      "region": "JP",
-      "checked_at": "2026-12-25T02:21:05.634861+09:00",
-      "effective_from": null,
-      "announced_release_date": "2026-12-23",
-      "evidence_kind": "jp_patch_notes_after_maintenance",
-      "evidence_urls": [
-        "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html"
-      ]
-    }
+    "checked_at": "2026-12-25T15:08:41.743745+09:00",
+    "effective_from": "2026-12-25T15:08:41.743745+09:00",
+    "expires_at": null,
+    "playable_from": null,
+    "availability_confirmed_at": "2026-12-25T15:08:41.743745+09:00",
+    "announced_release_date": "2026-12-23",
+    "publisher_published_at": "2026-12-23T12:00:02+09:00",
+    "evidence_kind": "publisher_confirmed_launch",
+    "evidence_urls": [
+      "https://nte.perfectworld.com/jp/article/news/gamenews/20261221/265737.html",
+      "https://prtimes.com/main/html/rd/p/000000039.000146166.html"
+    ]
   },
   "arknights": {
     "version": null,
@@ -140,7 +122,7 @@
     "version_kind": "named_reference",
     "status": "released_candidate",
     "official_url": "https://endfield.gryphline.com/ja-jp/news/7011",
-    "checked_at": "2026-12-24T17:21:09.642445+00:00",
+    "checked_at": "2026-12-25T06:08:45.978474+00:00",
     "effective_from": null,
     "expires_at": null,
     "region": "JP",
@@ -156,6 +138,6 @@
       "https://endfield.gryphline.com/ja-jp/news/9569"
     ],
     "reference_source": "https://bannerhistory.app/ja/endfield-pickup-formula",
-    "reference_checked_at": "2026-12-24T17:21:39.152488+00:00"
+    "reference_checked_at": "2026-12-25T06:09:20.600484+00:00"
   }
 }
