@@ -12,11 +12,12 @@
   {
     "id": "activity-504009b0060b3c149b40",
     "game": "genshin",
-    "name": "\"The Hunt Begins!\"",
+    "name": "さあ、狩りの時間だ。",
     "start": "2026-08-10",
     "end": "2027-07-14",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "\"The Hunt Begins!\""
   },
   {
     "id": "activity-4708b5d24ce34ea04569",
@@ -2144,7 +2145,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_label": "バージョン開始後（時刻未定）",
     "end_note": "「特別スカウト」が3回開催されると終了します（「『かじ』とバッグとハチミツ！」からカウントする）",
-    "open_end_checked_on": "2026-12-25"
+    "open_end_checked_on": "2026-12-26"
   },
   {
     "id": "zzz-official-47537269-イベント",
@@ -3042,7 +3043,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_time": "13:00",
     "end_note": "バージョンアップメンテナンス前",
-    "open_end_checked_on": "2026-12-25"
+    "open_end_checked_on": "2026-12-26"
   },
   {
     "id": "reviewed-event-endfield-war-echo-2026-12-16",
@@ -3087,7 +3088,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_time": "13:00",
     "end_note": "バージョンアップメンテナンス前",
-    "open_end_checked_on": "2026-12-25"
+    "open_end_checked_on": "2026-12-26"
   },
   {
     "id": "genshin-extra-47811352-4209d088",
@@ -4155,7 +4156,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_confirmation_pending": true,
     "end_note": "個別の終了日時は未発表",
-    "open_end_checked_on": "2026-12-25"
+    "open_end_checked_on": "2026-12-26"
   },
   {
     "id": "activity-465c36a34bc5a2499b00",

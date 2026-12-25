@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "stopped_games": [],
-  "wiki_stopped_games": [
+  "stopped_games": [
+    "hsr",
     "wuwa"
   ]
 }
