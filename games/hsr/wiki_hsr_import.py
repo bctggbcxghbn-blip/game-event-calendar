@@ -11,8 +11,16 @@ import pathlib
 import re
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+if __package__ in (None, ''):
+    sys.path.insert(0, str(ROOT))
+from games.wuwa import wiki_rate_limit
+
+WIKI_CACHE = ROOT / '.cache/hsr-wiki'
+WIKI_DEFERRED = 75
 URL = 'https://wikiwiki.jp/star-rail/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88'
 DATE = r'(20\d{2})/(\d{1,2})/(\d{1,2})'
 PERIOD = re.compile(r'^\s*' + DATE + r'(?:\s+([01]?\d|2[0-3]):([0-5]\d))?\s*[〜～~–—－-]\s*(?:' + DATE + r'|(\d{1,2})/(\d{1,2}))(?:\s+([01]?\d|2[0-3]):([0-5]\d))?\s*$')
@@ -79,8 +87,18 @@ def overlaps(a, b):
 
 def main():
     req = Request(URL, headers={'User-Agent': 'GameEventCalendar/1.0 (personal project)'})
-    with urlopen(req, timeout=20) as resp:
-        blob = resp.read(2_000_001)
+    try:
+        wiki_rate_limit.check(WIKI_CACHE, 'events')
+        try:
+            with urlopen(req, timeout=20) as resp:
+                blob = resp.read(2_000_001)
+        except HTTPError as exc:
+            if exc.code in wiki_rate_limit.DEFER_CODES:
+                wiki_rate_limit.observe(WIKI_CACHE, 'events', exc.headers, code=exc.code)
+            raise
+    except wiki_rate_limit.WikiRateLimited as exc:
+        print(f'HSR Wiki deferred without writes: {exc}', flush=True)
+        return WIKI_DEFERRED
     if len(blob) > 2_000_000:
         raise ValueError('Wiki page exceeds 2 MB')
     parser = Tables()
@@ -286,6 +304,16 @@ def enrich_challenge_times():
     print('NOTE: Official period snapshot from announcements; future seasons require new verified entries.')
 
 if __name__ == '__main__':
-    main()
-    enrich_challenge_times()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--wiki-only', action='store_true')
+    group.add_argument('--official-only', action='store_true')
+    args = parser.parse_args()
+    if not args.official_only:
+        rc = main()
+        if rc:
+            sys.exit(rc)
+    if not args.wiki_only:
+        enrich_challenge_times()
 

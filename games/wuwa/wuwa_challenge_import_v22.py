@@ -49,8 +49,8 @@ def extract(name,url,heading):
    if response.status!=200: raise ValueError('HTTP '+str(response.status))
    raw=response.read(2000000).decode('utf-8','replace')
  except urllib.error.HTTPError as exc:
-  if exc.code==429:
-   wiki_rate_limit.observe(wiki_rate_limit.CACHE_DIR, name, exc.headers)
+  if exc.code in wiki_rate_limit.DEFER_CODES:
+   wiki_rate_limit.observe(wiki_rate_limit.CACHE_DIR, name, exc.headers, code=exc.code)
   raise
  p=Plain();p.feed(raw);body=re.sub(r'\s+',' ',html.unescape(''.join(p.parts)))
  matches=[]

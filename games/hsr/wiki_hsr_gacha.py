@@ -12,8 +12,16 @@ import pathlib
 import re
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+if __package__ in (None, ''):
+    sys.path.insert(0, str(ROOT))
+from games.wuwa import wiki_rate_limit
+
+WIKI_CACHE = ROOT / '.cache/hsr-wiki'
+WIKI_DEFERRED = 75
 URL = 'https://wikiwiki.jp/star-rail/%E8%B7%B3%E8%BA%8D'
 JST = dt.timezone(dt.timedelta(hours=9))
 DATE = re.compile(r'(20\d{2})\s*/\s*(\d{1,2})\s*/\s*(\d{1,2})')
@@ -290,8 +298,18 @@ def validate_candidates(candidates, existing):
 
 def main():
     request = Request(URL, headers={'User-Agent': 'GameEventCalendar/1.0 (personal project)'})
-    with urlopen(request, timeout=20) as response:
-        blob = response.read(2_000_001)
+    try:
+        wiki_rate_limit.check(WIKI_CACHE, 'gacha')
+        try:
+            with urlopen(request, timeout=20) as response:
+                blob = response.read(2_000_001)
+        except HTTPError as exc:
+            if exc.code in wiki_rate_limit.DEFER_CODES:
+                wiki_rate_limit.observe(WIKI_CACHE, 'gacha', exc.headers, code=exc.code)
+            raise
+    except wiki_rate_limit.WikiRateLimited as exc:
+        print(f'HSR Wiki deferred without writes: {exc}', flush=True)
+        return WIKI_DEFERRED
     if len(blob) > 2_000_000:
         raise ValueError('Wiki page exceeds 2 MB')
     candidates = collect(blob.decode('utf-8', 'replace'))
@@ -330,4 +348,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
