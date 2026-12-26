@@ -20,31 +20,25 @@
     ]
   },
   "wuwa": {
-    "version": null,
-    "release_name": null,
+    "version": "4.0",
+    "release_name": "夕映えの郷、消えぬ傷跡",
     "version_kind": "numeric",
-    "status": "unverified",
-    "official_url": null,
-    "checked_at": null,
-    "effective_from": null,
-    "expires_at": null,
+    "status": "official",
+    "official_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/5928",
     "region": "JP",
-    "discovered_version": {
-      "version": "4.0",
-      "release_name": "夕映えの郷、消えぬ傷跡",
-      "version_kind": "numeric",
-      "status": "current_estimate",
-      "official_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/5928",
-      "region": "JP",
-      "checked_at": "2026-12-25T15:08:41.743745+09:00",
-      "effective_from": null,
-      "announced_release_date": "2026-12-22",
-      "evidence_kind": "wuwa_maintenance_and_launch_announcement",
-      "evidence_urls": [
-        "https://wutheringwaves.kurogames.com/jp/main/news/detail/5928",
-        "https://wutheringwaves.kurogames.com/jp/main/news/detail/6028"
-      ]
-    }
+    "checked_at": "2026-12-27T01:30:51.448132+09:00",
+    "effective_from": "2026-12-27T01:30:51.448132+09:00",
+    "expires_at": null,
+    "playable_from": null,
+    "availability_confirmed_at": "2026-12-27T01:30:51.448132+09:00",
+    "announced_release_date": "2026-12-22",
+    "publisher_published_at": "2026-12-22T15:30:00.350000+09:00",
+    "evidence_kind": "wuwa_publisher_confirmed_launch",
+    "evidence_urls": [
+      "https://wutheringwaves.kurogames.com/jp/main/news/detail/5928",
+      "https://wutheringwaves.kurogames.com/jp/main/news/detail/6028",
+      "https://x.com/Wuthering_Waves/status/2135261553909715225"
+    ]
   },
   "hsr": {
     "version": "4.8",
@@ -122,7 +116,7 @@
     "version_kind": "named_reference",
     "status": "released_candidate",
     "official_url": "https://endfield.gryphline.com/ja-jp/news/7011",
-    "checked_at": "2026-12-26T06:00:20.735431+00:00",
+    "checked_at": "2026-12-26T16:30:56.144634+00:00",
     "effective_from": null,
     "expires_at": null,
     "region": "JP",
@@ -138,6 +132,6 @@
       "https://endfield.gryphline.com/ja-jp/news/9569"
     ],
     "reference_source": "https://bannerhistory.app/ja/endfield-pickup-formula",
-    "reference_checked_at": "2026-12-26T06:00:56.291272+00:00"
+    "reference_checked_at": "2026-12-26T16:31:33.052357+00:00"
   }
 }

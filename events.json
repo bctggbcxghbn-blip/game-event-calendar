@@ -2145,7 +2145,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_label": "バージョン開始後（時刻未定）",
     "end_note": "「特別スカウト」が3回開催されると終了します（「『かじ』とバッグとハチミツ！」からカウントする）",
-    "open_end_checked_on": "2026-12-26"
+    "open_end_checked_on": "2026-12-27"
   },
   {
     "id": "zzz-official-47537269-イベント",
@@ -3043,7 +3043,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_time": "13:00",
     "end_note": "バージョンアップメンテナンス前",
-    "open_end_checked_on": "2026-12-26"
+    "open_end_checked_on": "2026-12-27"
   },
   {
     "id": "reviewed-event-endfield-war-echo-2026-12-16",
@@ -3088,7 +3088,7 @@
     "source_status": "公式開始日確認済み・終了日未定",
     "start_time": "13:00",
     "end_note": "バージョンアップメンテナンス前",
-    "open_end_checked_on": "2026-12-26"
+    "open_end_checked_on": "2026-12-27"
   },
   {
     "id": "genshin-extra-47811352-4209d088",
@@ -3369,8 +3369,8 @@
     "kind": "共鳴者集音（イベント）",
     "start": "2026-12-22",
     "end": "2027-01-14",
-    "source_status": "公式日本語告知・日付のみ（時刻未確認）",
-    "time_zone": "unverified_date_only",
+    "source_status": "公式日本語告知・開始時刻未確定",
+    "time_zone": "JST",
     "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
     "gacha_type": "character",
     "phase": "4.0前",
@@ -3378,7 +3378,9 @@
     "url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6028",
     "name_source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6064",
     "date_source_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/2nyrlfmz53qxl8t6ue-1797670704591.jpg",
-    "date_source_sha256": "eb06e7a7a57fa8a3fc3b81f2dcf393fdc9bb302ec2a29ebf4cf683f18fce895f"
+    "date_source_sha256": "eb06e7a7a57fa8a3fc3b81f2dcf393fdc9bb302ec2a29ebf4cf683f18fce895f",
+    "end_time": "10:59",
+    "time_source_url": "https://x.com/WW_JP_Official/status/2134846324835066085"
   },
   {
     "id": "wuwa-official-6034-203511bfd025eaab",
@@ -3445,8 +3447,8 @@
     "kind": "武器集音（イベント）",
     "start": "2026-12-22",
     "end": "2027-01-14",
-    "source_status": "公式日本語告知・日付のみ（時刻未確認）",
-    "time_zone": "unverified_date_only",
+    "source_status": "公式日本語告知・開始時刻未確定",
+    "time_zone": "JST",
     "source_url": "https://wikiwiki.jp/w-w/Ver4.0",
     "gacha_type": "weapon",
     "phase": "4.0前",
@@ -3454,7 +3456,9 @@
     "url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6028",
     "name_source_url": "https://wutheringwaves.kurogames.com/jp/main/news/detail/6064",
     "date_source_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/2nyrlfmz53qxl8t6ue-1797670704591.jpg",
-    "date_source_sha256": "eb06e7a7a57fa8a3fc3b81f2dcf393fdc9bb302ec2a29ebf4cf683f18fce895f"
+    "date_source_sha256": "eb06e7a7a57fa8a3fc3b81f2dcf393fdc9bb302ec2a29ebf4cf683f18fce895f",
+    "end_time": "10:59",
+    "time_source_url": "https://x.com/WW_JP_Official/status/2134847576595959854"
   },
   {
     "id": "activity-f9651a1f96906781f00f",
@@ -3564,24 +3568,6 @@
     "original_name": "Stygian Onslaught"
   },
   {
-    "id": "activity-b357295ee4795f832604",
-    "game": "hsr",
-    "name": "\"En-nah\" Arcadia Symphony!",
-    "start": "2026-12-23",
-    "end": "2027-02-01",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
-    "id": "activity-70486defea63cbdbb220",
-    "game": "hsr",
-    "name": "Intersecting Melodies",
-    "start": "2026-12-23",
-    "end": "2027-04-26",
-    "kind": "イベント",
-    "source_status": "外部API・要確認"
-  },
-  {
     "id": "hsr-maintenance-official-47893861",
     "game": "hsr",
     "name": "Ver.4.8 アップデートメンテナンス（終了予定）",
@@ -3594,6 +3580,16 @@
     "source_status": "公式記事・終了時刻は約5時間後の予定",
     "official_url": "https://www.hoyolab.com/article/47893861",
     "url": "https://www.hoyolab.com/article/47893861"
+  },
+  {
+    "id": "activity-b357295ee4795f832604",
+    "game": "hsr",
+    "name": "「ンナナ」楽園シンフォニー！",
+    "start": "2026-12-23",
+    "end": "2027-02-01",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "\"En-nah\" Arcadia Symphony!"
   },
   {
     "id": "hsr-official-gacha-f81944114aa6f1d83cc69a69",
@@ -3639,6 +3635,16 @@
     "start_label": "アップデート後（時刻未定）",
     "start_release_verified": true,
     "start_evidence_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
+  },
+  {
+    "id": "activity-70486defea63cbdbb220",
+    "game": "hsr",
+    "name": "交わる旋律",
+    "start": "2026-12-23",
+    "end": "2027-04-26",
+    "kind": "イベント",
+    "source_status": "外部API・要確認",
+    "original_name": "Intersecting Melodies"
   },
   {
     "id": "activity-a77ee96412f44f2a3b86",
@@ -4036,13 +4042,13 @@
     "end": "2027-02-08",
     "kind": "チャレンジ",
     "source_status": "HoYoLAB公式認証投稿・Asiaサーバー時刻をJST換算",
+    "original_name": "Apocalyptic Shadow: Militant Celestial",
     "start_time": "05:00",
     "end_time": "04:59",
     "time_zone": "Asia/Tokyo",
     "official_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
     "url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
-    "time_source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
-    "original_name": "Apocalyptic Shadow: Militant Celestial"
+    "time_source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
   },
   {
     "id": "nte-official-event-47ce1707a91dee538908",
@@ -4219,22 +4225,23 @@
     "end": "2027-02-22",
     "kind": "チャレンジ",
     "source_status": "HoYoLAB公式認証投稿・Asiaサーバー時刻をJST換算",
+    "original_name": "Pure Fiction: Painted Mortal Realm",
     "start_time": "05:00",
     "end_time": "04:59",
     "time_zone": "Asia/Tokyo",
     "official_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
     "url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
-    "time_source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
-    "original_name": "Pure Fiction: Painted Mortal Realm"
+    "time_source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
   },
   {
     "id": "activity-ac68029b8daed071e9ba",
     "game": "hsr",
-    "name": "Containment Starts With a Roll",
+    "name": "収容はサイコロから",
     "start": "2027-01-13",
     "end": "2027-02-01",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Containment Starts With a Roll"
   },
   {
     "id": "nte-official-gacha-eff9cad1fb86d5068c1c",
@@ -4396,11 +4403,12 @@
   {
     "id": "activity-e58eb71997814abbfbfd",
     "game": "hsr",
-    "name": "Ready to Move Out",
+    "name": "旅の支度",
     "start": "2027-01-20",
     "end": "2027-02-01",
     "kind": "イベント",
-    "source_status": "外部API・要確認"
+    "source_status": "外部API・要確認",
+    "original_name": "Ready to Move Out"
   },
   {
     "id": "activity-0a12c062928bc09d76be",
@@ -4420,13 +4428,13 @@
     "end": "2027-03-08",
     "kind": "チャレンジ",
     "source_status": "HoYoLAB公式認証投稿・Asiaサーバー時刻をJST換算",
+    "original_name": "Memory of Chaos: Lotus of Afterlife",
     "start_time": "05:00",
     "end_time": "04:59",
     "time_zone": "Asia/Tokyo",
     "official_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
     "url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
-    "time_source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp",
-    "original_name": "Memory of Chaos: Lotus of Afterlife"
+    "time_source_url": "https://www.hoyolab.com/article/47911800?lang=ja-jp"
   },
   {
     "id": "activity-da3e02b0b31493120eec",
