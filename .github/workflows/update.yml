@@ -93,6 +93,9 @@ jobs:
       - name: Test Wuwa Wiki shared cooldown (offline)
         run: python -m unittest discover -s tests -p 'test_wuwa_wiki_cooldown.py' -v
 
+      - name: Test Wiki access deferral (offline)
+        run: python -m unittest discover -s tests -p 'test_wiki_access_defer.py' -v
+
       - name: Restore Wuwa Wiki cache
         uses: actions/cache@v4
         with:
@@ -445,8 +448,19 @@ jobs:
       - name: Import latest NTE official update V60
         run: python -m tools.calendar_source_health run nte games/nte/nte_official_v60.py --apply
 
+      - name: Restore HSR Wiki cooldown
+        uses: actions/cache@v4
+        with:
+          path: .cache/hsr-wiki
+          key: hsr-wiki-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            hsr-wiki-${{ runner.os }}-
+
       - name: Import Japanese HSR Wiki
-        run: python -m tools.calendar_source_health run hsr games/hsr/wiki_hsr_import.py
+        run: python -m tools.calendar_source_health run hsr games/hsr/wiki_hsr_import.py --wiki-only
+
+      - name: Enrich HSR challenge clocks independently of Wiki
+        run: python -m tools.calendar_source_health run hsr games/hsr/wiki_hsr_import.py --official-only
 
       - name: Import HSR Gacha
         run: python -m tools.calendar_source_health run hsr games/hsr/wiki_hsr_gacha.py

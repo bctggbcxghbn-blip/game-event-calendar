@@ -32,11 +32,11 @@ def read_events():
     return obj
 
 def is_safe_challenge_rate_limit(filename, returncode, output):
-    """Only a V22 extraction failure explicitly caused by HTTP 429 is skippable."""
+    """Only a V22 extraction failure explicitly caused by HTTP 403 or 403/429 is skippable."""
     return (filename == 'wuwa_challenge_import_v22.py'
             and returncode != 0
             and 'ERROR: extraction failed, no changes:' in output
-            and bool(re.search(r'\bHTTP(?: Error|_)?[ :_]*429\b', output, re.I)))
+            and bool(re.search(r'\bHTTP(?: Error|_)?[ :_]*(?:403|429)\b', output, re.I)))
 
 def main():
     parser = argparse.ArgumentParser()
@@ -65,7 +65,7 @@ def main():
             print('\nSTEP:', label, flush=True)
             command = [sys.executable, str(here / filename)] + (['--apply'] if args.apply else [])
             if filename == 'wuwa_challenge_import_v22.py':
-                # Capture V22 diagnostics so we can distinguish a safe 429 from other failures.
+                # Capture V22 diagnostics so we can distinguish a safe 403/429 from other failures.
                 before_step = EVENTS.read_bytes()
                 proc = subprocess.run(command, cwd=ROOT, check=False,
                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -74,8 +74,8 @@ def main():
                 print(output, end='' if output.endswith('\n') else '\n', flush=True)
                 if proc.returncode and is_safe_challenge_rate_limit(filename, proc.returncode, output):
                     if EVENTS.read_bytes() != before_step:
-                        raise RuntimeError('V22 changed events.json during HTTP 429; refusing skip')
-                    print('WARNING: V22 Wiki challenge fetch HTTP 429; skipped without writes. '
+                        raise RuntimeError('V22 changed events.json during HTTP 403/429; refusing skip')
+                    print('WARNING: V22 Wiki challenge fetch HTTP 403/429; skipped without writes. '
                           'Other WuWa imports retained; retry on next scheduled run.', flush=True)
                     continue
             else:

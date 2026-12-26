@@ -13,6 +13,10 @@ FILES = ('events.json', 'labels_ja.json', 'versions_ja.json')
 MAX_SOURCE_SECONDS = 120
 WIKI_DEFERRED = 75
 WUWA_WIKI_RUNNER = Path('games/wuwa/wuwa_wiki_runner_v46.py')
+WIKI_DEFER_SOURCES = {
+    'wuwa': (WUWA_WIKI_RUNNER,),
+    'hsr': (Path('games/hsr/wiki_hsr_import.py'), Path('games/hsr/wiki_hsr_gacha.py')),
+}
 
 
 def state_path():
@@ -79,8 +83,10 @@ def run_source(root, state, game, command, timeout=MAX_SOURCE_SECONDS):
         return True
     # Rate limiting is a narrowly scoped, validated no-write defer, not a
     # whole-game failure. Keep earlier official imports and allow later sources.
-    if (game == 'wuwa' and rc == WIKI_DEFERRED and len(command) > 1
-            and (root / command[1]).resolve() == (root / WUWA_WIKI_RUNNER).resolve()
+    if (rc == WIKI_DEFERRED and len(command) > 1
+            and (root / command[1]).resolve() in
+                {(root / path).resolve() for path in WIKI_DEFER_SOURCES.get(game, ())}
+            and '--official-only' not in command[2:]
             and all((root / name).is_file() and (root / name).read_bytes() == data
                     for name, data in snapshot.items())):
         status = load_state(state)
@@ -88,7 +94,7 @@ def run_source(root, state, game, command, timeout=MAX_SOURCE_SECONDS):
         if game not in held:
             held.append(game)
         output_json(state, status)
-        print('::warning title=Calendar Wiki deferred::wuwa Wiki rate limited; official updates retained.', flush=True)
+        print(f'::warning title=Calendar Wiki deferred::{game} Wiki access restricted; official updates retained.', flush=True)
         return True
     for name, data in snapshot.items():
         p = root / name

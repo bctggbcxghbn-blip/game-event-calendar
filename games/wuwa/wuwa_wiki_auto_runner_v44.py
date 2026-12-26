@@ -27,10 +27,11 @@ def parse_log(log, returncode):
         'next_probe': last(r'^NEXT_PROBE (.+)$', ''),
         'cache_hits': len(re.findall(r'^(?:INDEX_OK|READY) .*CACHE_HIT', log, re.MULTILINE)),
         'rate_limits': len(re.findall(r'^RATE_LIMIT HTTP_429', log, re.MULTILINE)),
+        'forbidden_count': len(re.findall(r'^RATE_LIMIT HTTP_403', log, re.MULTILINE)),
         'rate_limit_details': [
-            {'page': page, 'state': state, 'retry_at': retry_at, 'wait_reason': reason}
-            for page, state, retry_at, reason in re.findall(
-                r'^RATE_LIMIT HTTP_429 page=(.+?) state=(observed|cooldown) retry_at=([^ ]+) wait_reason=(default|retry_after)$',
+            {'page': page, 'state': state, 'retry_at': retry_at, 'wait_reason': reason, 'http_status': int(code)}
+            for code, page, state, retry_at, reason in re.findall(
+                r'^RATE_LIMIT HTTP_(403|429) page=(.+?) state=(observed|cooldown) retry_at=([^ ]+) wait_reason=(default|retry_after)$',
                 log, re.MULTILINE)
         ],
         'pending_dates': [
@@ -61,10 +62,11 @@ def markdown(result):
              f"| 取得成功バージョン | {result.get('versions_ready', '不明')} |",
              f"| キャッシュヒット | {result['cache_hits']} |",
              f"| HTTP 429 | {result['rate_limits']} |",
+             f"| HTTP 403 | {result.get('forbidden_count', 0)} |",
              f"| 次バージョン検査 | {result['next_probe'] or '記録なし'} |",
              f"| 優先バージョン | {result['latest_priority'] or '不明'} |", '']
     for row in result.get('rate_limit_details', []):
-        state = '新規HTTP 429' if row['state'] == 'observed' else '通信を省略（取得制限待ち）'
+        state = f"新規HTTP {row.get('http_status', 429)}" if row['state'] == 'observed' else '通信を省略（取得制限待ち）'
         lines.append(f"- {row['page']}: {state} / 再試行可能時刻 UTC {row['retry_at']} ({row['wait_reason']})")
     if result['errors']:
         lines.extend(['### エラー', ''] + ['- '+e for e in result['errors']])

@@ -77,8 +77,8 @@ def fetch(page, cache_dir, ttl_hours, fixture_dir=None, retries=2, pause=3):
             tmp.replace(target)
             return raw, 'FETCH_OK'
         except urllib.error.HTTPError as exc:
-            if exc.code == 429:
-                wiki_rate_limit.observe(cache_dir, page, exc.headers)
+            if exc.code in wiki_rate_limit.DEFER_CODES:
+                wiki_rate_limit.observe(cache_dir, page, exc.headers, code=exc.code)
             if exc.code in (500, 502, 503, 504) and attempt < retries:
                 time.sleep(pause * (2 ** attempt))
                 continue
