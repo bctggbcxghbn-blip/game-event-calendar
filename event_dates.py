@@ -1,13 +1,36 @@
 """Shared date contract; unknown ends are restricted to verified official preview markers."""
 import datetime as dt
+import hashlib
 import re
 from urllib.parse import urlsplit
+
+
+def is_hsr_patch_event(event):
+    """Recognize only a verified patch-import record with stable feed identity."""
+    if not isinstance(event, dict) or event.get('game') != 'hsr' or event.get('kind') not in ('イベント', 'ログイン'):
+        return False
+    if event.get('source_status') != 'HoYoLAB公式認証投稿・日程確認済み' or event.get('time_zone') != 'Asia/Tokyo':
+        return False
+    original, start, version = (event.get(k) for k in ('original_name','start','hsr_patch_version'))
+    if not isinstance(original,str) or not original or not _date(start) or not isinstance(version,str) or not re.fullmatch(r'\d+\.\d+',version):
+        return False
+    ident = 'activity-'+hashlib.sha256(f'hsr|{original}|{start}'.encode()).hexdigest()[:20]
+    url = event.get('official_url')
+    return (event.get('id')==ident and isinstance(url,str) and
+            re.fullmatch(r'https://www\.hoyolab\.com/article/[1-9][0-9]*\?lang=ja-jp',url) is not None and
+            event.get('time_source_url')==url.replace('lang=ja-jp','lang=en-us'))
 
 
 def is_unknown_end_marker(event):
     if not isinstance(event, dict) or 'end' not in event or event['end'] is not None:
         return False
     game=event.get('game')
+    if game == 'hsr':
+        version = event.get('end_version')
+        return (is_hsr_patch_event(event) and isinstance(version,str) and
+                re.fullmatch(r'\d+\.\d+',version) is not None and
+                tuple(map(int,version.split('.'))) >= tuple(map(int,event['hsr_patch_version'].split('.'))) and
+                event.get('end_note')==f'Ver.{version}終了まで（日時未発表）' and not event.get('end_time'))
     if game not in ('endfield','zzz') or event.get('source_status') != '公式開始日確認済み・終了日未定':
         return False
     if any(not isinstance(event.get(k), str) or not event[k].strip()

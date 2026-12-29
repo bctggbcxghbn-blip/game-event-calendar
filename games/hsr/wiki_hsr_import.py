@@ -18,6 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 if __package__ in (None, ''):
     sys.path.insert(0, str(ROOT))
 from games.wuwa import wiki_rate_limit
+from event_dates import is_hsr_patch_event
 
 WIKI_CACHE = ROOT / '.cache/hsr-wiki'
 WIKI_DEFERRED = 75
@@ -83,7 +84,7 @@ def normalize(text):
     return re.sub(r'[\s:：・「」『』\-–—!！?？]+', '', text).casefold()
 
 def overlaps(a, b):
-    return a['start'] <= b['end'] and b['start'] <= a['end']
+    return a['start'] <= (b.get('end') or b['start']) and b['start'] <= (a.get('end') or a['start'])
 
 def main():
     req = Request(URL, headers={'User-Agent': 'GameEventCalendar/1.0 (personal project)'})
@@ -153,6 +154,8 @@ def main():
                 matching.append(row)
         if matching:
             for row in matching:
+                if is_hsr_patch_event(row):
+                    continue
                 if row['name'] != name:
                     row.setdefault('original_name', row['name'])
                     row['name'] = name

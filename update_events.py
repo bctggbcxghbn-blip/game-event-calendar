@@ -10,7 +10,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from html import unescape
 from urllib.parse import urlparse
-from event_dates import valid_event_dates
+from event_dates import valid_event_dates, is_hsr_patch_event
 
 ROOT = pathlib.Path(__file__).resolve().parent
 GAMES = {'genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'arknights', 'endfield'}
@@ -205,6 +205,9 @@ def main():
             added = 0
             for e in rows:
                 if valid(e):
+                    # Never downgrade official HSR schedules when the activity feed is refreshed.
+                    if is_hsr_patch_event(merged.get(e['id'])) and e.get('source_status') == '外部API・要確認':
+                        continue
                     merged[e['id']] = e
                     added += 1
             print(f'{url}: {added} valid events')

@@ -671,6 +671,10 @@ jobs:
       - name: Apply reviewed WuWa 4.0 official memo dates
         run: python -B -m tools.reconcile_wuwa_40_memo --apply
 
+      - name: Enrich HSR events from verified official patch notes
+        timeout-minutes: 2
+        run: python -B -m tools.hsr_patch_events --apply
+
       - name: Apply verified Japanese labels automatically
         run: python -m tools.auto_labels_ja --apply --discover-official
 
