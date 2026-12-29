@@ -98,6 +98,7 @@ class WikiAccessDeferTests(unittest.TestCase):
                 shutil.copy2(ROOT / 'games/wuwa' / file, root / 'games/wuwa' / file)
             for file in ('wiki_hsr_import.py', 'wiki_hsr_gacha.py'):
                 shutil.copy2(ROOT / 'games/hsr' / file, root / 'games/hsr' / file)
+            shutil.copy2(ROOT / 'event_dates.py', root / 'event_dates.py')
             # Fixture official entry points append an event before actual V22 executes.
             official = {'id':'wuwa-new', 'game':'wuwa', 'name':'confirmed', 'start':'2026-12-26', 'end':'2027-01-14'}
             for name in ('wuwa_safe_import_v14.py','wuwa_gacha_import_v17.py',
