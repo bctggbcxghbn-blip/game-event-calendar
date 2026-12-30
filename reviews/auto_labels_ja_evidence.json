@@ -1445,6 +1445,63 @@
           "evidence_file": "reviews/v60_verified_translations.csv"
         }
       ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "\"Snap! Tracking Hot Topics!\" Event Details",
+      "japanese_name": "パシャリ！特ダネ最前線！",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Snap! Tracking Hot Topics!",
+          "japanese_name": "パシャリ！特ダネ最前線！",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/167559",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same new events section, position, event reward and period.",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/167559",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "\"Surprises Are on the Way\" Event Details",
+      "japanese_name": "プレゼントお届け中",
+      "matching": "explicit_event_details_wrapper",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "Surprises Are on the Way",
+          "japanese_name": "プレゼントお届け中",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/167559",
+          "source_type": "official",
+          "reviewed_on": "2026-12-22",
+          "notes": "Same new events section, 7-day login rewards and period.",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/167559",
+          "evidence_file": "reviews/v59_verified_translations.csv"
+        }
+      ]
+    },
+    {
+      "game": "zzz",
+      "english_name": "V3.4 Limited-Time Channels (Phase II)",
+      "japanese_name": "Ver.3.4期間限定チャンネル（後半）",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "zzz",
+          "english_name": "V3.4 Limited-Time Channels (Phase II)",
+          "japanese_name": "Ver.3.4期間限定チャンネル（後半）",
+          "source_url": "https://zenless.hoyoverse.com/ja-jp/news/168538",
+          "source_type": "official",
+          "reviewed_on": "2026-12-30",
+          "evidence_kind": "cms_same_id",
+          "source_id": "168538",
+          "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168538"
+        }
+      ]
     }
   ]
 }

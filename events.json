@@ -4218,6 +4218,39 @@
     "original_name": "Imaginarium Theater: Electro / Cryo / Anemo"
   },
   {
+    "id": "zzz-official-47989280-イベント",
+    "game": "zzz",
+    "name": "\"Snap! Tracking Hot Topics!\" Event Details",
+    "start": "2027-01-01",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（サーバー時刻の地域差を考慮）",
+    "official_url": "https://www.hoyolab.com/article/47989280",
+    "url": "https://www.hoyolab.com/article/47989280"
+  },
+  {
+    "id": "zzz-official-47989186-イベント",
+    "game": "zzz",
+    "name": "\"Surprises Are on the Way\" Event Details",
+    "start": "2027-01-01",
+    "end": "2027-01-12",
+    "kind": "イベント",
+    "source_status": "HoYoLAB公式・日付のみ（サーバー時刻の地域差を考慮）",
+    "official_url": "https://www.hoyolab.com/article/47989186",
+    "url": "https://www.hoyolab.com/article/47989186"
+  },
+  {
+    "id": "zzz-official-47989076-ガチャ",
+    "game": "zzz",
+    "name": "V3.4 Limited-Time Channels (Phase II)",
+    "start": "2027-01-01",
+    "end": "2027-01-21",
+    "kind": "ガチャ",
+    "source_status": "HoYoLAB公式・日付のみ（サーバー時刻の地域差を考慮）",
+    "official_url": "https://www.hoyolab.com/article/47989076",
+    "url": "https://www.hoyolab.com/article/47989076"
+  },
+  {
     "id": "zzz-predicted-deadly-20270101",
     "game": "zzz",
     "name": "【予測】危局強襲戦",
