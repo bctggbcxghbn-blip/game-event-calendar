@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / '.reports' / 'calendar-v57' / 'report.json'
-GAMES = ('genshin','wuwa','hsr','zzz','nte','arknights','endfield')
+GAMES = ('genshin','wuwa','hsr','zzz','nte','arknights','endfield', 'silverpalace')
 
 def as_date(value):
     try:

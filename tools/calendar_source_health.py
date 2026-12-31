@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 
-GAMES = frozenset(('genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'endfield', 'arknights'))
+GAMES = frozenset(('genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'endfield', 'silverpalace', 'arknights'))
 FILES = ('events.json', 'labels_ja.json', 'versions_ja.json')
 MAX_SOURCE_SECONDS = 120
 WIKI_DEFERRED = 75

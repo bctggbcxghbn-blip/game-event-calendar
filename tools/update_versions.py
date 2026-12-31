@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
-GAMES = ('genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'arknights', 'endfield')
+GAMES = ('genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'arknights', 'endfield', 'silverpalace')
 END_FIELD_REFERENCE_SOURCE = 'https://bannerhistory.app/ja/endfield-pickup-formula'
 HSR_OFFICIAL_HOME = 'https://hsr.hoyoverse.com/ja-jp/?lang=ja-jp'
 

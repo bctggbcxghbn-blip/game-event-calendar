@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 QUALITY = ROOT / '.reports/calendar-v56/report.json'
 MONITOR = ROOT / '.reports/calendar-v57/report.json'
 OUTPUT = ROOT / '.reports/calendar-v58/summary.md'
-GAMES = ('genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'arknights', 'endfield')
+GAMES = ('genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'arknights', 'endfield', 'silverpalace')
 
 
 def read_report(path):

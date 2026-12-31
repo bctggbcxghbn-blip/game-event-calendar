@@ -5,7 +5,7 @@ from pathlib import Path
 
 JP = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
 LATIN = re.compile(r"[A-Za-z]{3,}")
-ALLOWED = {'genshin','wuwa','hsr','zzz','nte','arknights','endfield'}
+ALLOWED = {'genshin','wuwa','hsr','zzz','nte','arknights','endfield', 'silverpalace'}
 
 def candidates(events, labels):
     rows=[]; seen=set()
