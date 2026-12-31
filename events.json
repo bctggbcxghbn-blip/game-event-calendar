@@ -4208,6 +4208,61 @@
     "original_name": "Traces of the Past"
   },
   {
+    "id": "arknights-gacha-53cd697639f23e9779c0",
+    "game": "arknights",
+    "kind": "常設スカウトガチャ",
+    "name": "セメント",
+    "banner_title": "常設スカウト",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "url": "https://arknights.wikiru.jp/?%E3%82%AC%E3%83%81%E3%83%A3",
+    "source_status": "日本語Wiki・常設/中堅スカウト日付確認（公式時刻未確認）"
+  },
+  {
+    "id": "arknights-gacha-3695a658d9db5d0cd913",
+    "game": "arknights",
+    "kind": "常設スカウトガチャ",
+    "name": "ティティ",
+    "banner_title": "常設スカウト",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "url": "https://arknights.wikiru.jp/?%E3%82%AC%E3%83%81%E3%83%A3",
+    "source_status": "日本語Wiki・常設/中堅スカウト日付確認（公式時刻未確認）"
+  },
+  {
+    "id": "arknights-gacha-11b9a738cee65aac9025",
+    "game": "arknights",
+    "kind": "常設スカウトガチャ",
+    "name": "ノウエル",
+    "banner_title": "常設スカウト",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "url": "https://arknights.wikiru.jp/?%E3%82%AC%E3%83%81%E3%83%A3",
+    "source_status": "日本語Wiki・常設/中堅スカウト日付確認（公式時刻未確認）"
+  },
+  {
+    "id": "arknights-gacha-ae99c406749294f21b1f",
+    "game": "arknights",
+    "kind": "常設スカウトガチャ",
+    "name": "ミトム",
+    "banner_title": "常設スカウト",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "url": "https://arknights.wikiru.jp/?%E3%82%AC%E3%83%81%E3%83%A3",
+    "source_status": "日本語Wiki・常設/中堅スカウト日付確認（公式時刻未確認）"
+  },
+  {
+    "id": "arknights-gacha-7e6103343f682fdb8ab8",
+    "game": "arknights",
+    "kind": "常設スカウトガチャ",
+    "name": "焔影リード",
+    "banner_title": "常設スカウト",
+    "start": "2027-01-01",
+    "end": "2027-01-15",
+    "url": "https://arknights.wikiru.jp/?%E3%82%AC%E3%83%81%E3%83%A3",
+    "source_status": "日本語Wiki・常設/中堅スカウト日付確認（公式時刻未確認）"
+  },
+  {
     "id": "activity-f216e1fccdc045a34565",
     "game": "genshin",
     "name": "幻想シアター：雷／氷／風",
