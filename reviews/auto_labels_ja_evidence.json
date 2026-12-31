@@ -1502,6 +1502,36 @@
           "english_source_url": "https://zenless.hoyoverse.com/en-us/news/168538"
         }
       ]
+    },
+    {
+      "game": "genshin",
+      "english_name": "Version 7.3 Event Wishes Notice - Phase II",
+      "japanese_name": "Ver.7.3イベント祈願のお知らせ 第2期",
+      "matching": "exact",
+      "sources": [
+        {
+          "game": "genshin",
+          "english_name": "Version 7.3 Event Wishes Notice - Phase II",
+          "japanese_name": "Ver.7.3イベント祈願のお知らせ 第2期",
+          "source_url": "https://www.hoyolab.com/article/48001187?lang=ja-jp",
+          "source_type": "official",
+          "reviewed_on": "2026-12-31",
+          "evidence_kind": "hoyolab_detail_same_id",
+          "source_id": "48001187",
+          "english_source_url": "https://www.hoyolab.com/article/48001187?lang=en-us"
+        },
+        {
+          "game": "genshin",
+          "english_name": "Version 7.3 Event Wishes Notice - Phase II",
+          "japanese_name": "Ver.7.3イベント祈願のお知らせ 第2期",
+          "source_url": "https://genshin.hoyoverse.com/ja/news/detail/168565",
+          "source_type": "official",
+          "reviewed_on": "2026-12-31",
+          "evidence_kind": "cms_same_id",
+          "source_id": "168565",
+          "english_source_url": "https://genshin.hoyoverse.com/en/news/detail/168565"
+        }
+      ]
     }
   ]
 }

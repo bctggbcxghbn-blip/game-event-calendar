@@ -116,7 +116,7 @@
     "version_kind": "named_reference",
     "status": "released_candidate",
     "official_url": "https://endfield.gryphline.com/ja-jp/news/7011",
-    "checked_at": "2026-12-31T06:30:33.546181+00:00",
+    "checked_at": "2026-12-31T14:28:37.430628+00:00",
     "effective_from": null,
     "expires_at": null,
     "region": "JP",
@@ -132,7 +132,7 @@
       "https://endfield.gryphline.com/ja-jp/news/9569"
     ],
     "reference_source": "https://bannerhistory.app/ja/endfield-pickup-formula",
-    "reference_checked_at": "2026-12-31T06:31:14.982276+00:00"
+    "reference_checked_at": "2026-12-31T14:29:06.551692+00:00"
   },
   "silverpalace": {
     "version": "1.0",
@@ -140,7 +140,7 @@
     "version_kind": "numeric",
     "status": "official",
     "official_url": "https://silverpalace.elementagames.com/ja-jp/newsDetail?id=449",
-    "checked_at": "2026-12-31T23:18:00+09:00",
+    "checked_at": "2026-12-31T23:29:06.851975+09:00",
     "effective_from": "2026-12-31T23:18:00+09:00",
     "expires_at": "2027-01-25T07:00:00+09:00",
     "region": "JP"
