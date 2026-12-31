@@ -16,6 +16,8 @@ CHANNEL = '296'
 TITLE = re.compile(r'Ver\.(\d+\.\d+)期間限定チャンネル(?:（(?:前半|後半)）)?')
 DATE = r'(20\d{2}/\d{2}/\d{2} \d{2}:\d{2})\s*（JST）'
 WINDOW = re.compile(r'今期のエージェントおよび音動機の変調期間は「(?:Ver\.(\d+\.\d+)アップデート後|' + DATE + r')\s*[～〜~]\s*' + DATE + r'」となります。')
+SECTION_INTRO = '今期のエージェントおよび音動機変調詳細は以下の通りです。'
+SECTION_WINDOW = re.compile(r'イベント期間：' + DATE + r'\s*[～〜~]\s*' + DATE)
 PREVIEW_TITLE = re.compile(r'Ver\.(\d+\.\d+)「[^」]+」特典速報')
 PREVIEW_FEATURE = re.compile(r'(?:(20\d{2})年)?(\d{1,2})月(\d{1,2})日より、[^。]{0,120}コラボエージェント「([^」]+)」も?「期間限定変調」に追加されます。')
 FEATURE = re.compile(r'イベント期間中、限定S級(エージェント|音動機)「([^「」]+)」の変調受信確率が大幅にアップ[！!]')
@@ -96,41 +98,77 @@ def release_day(version, now, get_list, get_detail):
     return published(detail).date(), JP_ARTICLE+str(detail['iInfoId'])
 
 
-def parse_notice(row, now, launch):
+def banner_windows(row):
+    """Return feature-bound windows from either verified JP notice layout.
+
+    A new-format period belongs only to the adjacent featured S-rank line.
+    Trial/audition schedules are not banner periods. Reject partial or mixed
+    layouts instead of applying one banner's dates to the other banners.
+    """
     title=TITLE.fullmatch(row['sTitle'].strip())
     if not title:
         raise ValueError('Unrecognized ZZZ banner title')
-    version=title[1]
     p=paragraphs(row)
-    windows=[m for line in p if (m:=WINDOW.search(line))]
-    if len(windows)!=1:
-        raise ValueError('Missing or conflicting banner windows')
-    relative, exact, expiry=windows[0].groups()
-    end=datetime.strptime(expiry,'%Y/%m/%d %H:%M').replace(tzinfo=JST)
-    if end<now:
-        return []
-    if relative:
-        if relative!=version:
+    shared=[m.groups() for line in p if (m:=WINDOW.search(line))]
+    intro=[i for i,line in enumerate(p) if line==SECTION_INTRO]
+    features=[(i,m.groups()) for i,line in enumerate(p) if (m:=FEATURE.fullmatch(line))]
+    if len(shared)==1 and not intro and not any(SECTION_WINDOW.fullmatch(line) for line in p):
+        relative,exact,expiry=shared[0]
+        if relative and relative!=title[1]:
             raise ValueError('ZZZ banner version mismatch')
-        start, evidence=launch(version)
-        start_time=None
+        windows=[(relative,exact,expiry,feature) for _,feature in features]
+    elif not shared and len(intro)==1:
+        # The official CMS emits the dated banner sections as adjacent
+        # paragraphs, followed by notes and a separate trial section.
+        windows=[]
+        bound=[]
+        i=intro[0]+1
+        while i<len(p) and not p[i].startswith(('※','•')):
+            period=SECTION_WINDOW.fullmatch(p[i])
+            feature=FEATURE.fullmatch(p[i+1]) if i+1<len(p) else None
+            if not period or not feature:
+                raise ValueError('Malformed ZZZ individual banner section')
+            exact,expiry=period.groups()
+            windows.append((None,exact,expiry,feature.groups()))
+            bound.append(i+1)
+            i+=2
+        if bound!=[idx for idx,_ in features]:
+            raise ValueError('Unbound featured ZZZ signal')
     else:
-        start_dt=datetime.strptime(exact,'%Y/%m/%d %H:%M').replace(tzinfo=JST)
-        start=start_dt.date()
-        start_time=start_dt.strftime('%H:%M')
-        evidence=None
-        if start_dt>=end:
-            raise ValueError('ZZZ inverted banner period')
-    if not timedelta(0)<=end.date()-start<=timedelta(days=90):
-        raise ValueError('Invalid ZZZ banner dates')
-    features=[m.groups() for line in p if (m:=FEATURE.fullmatch(line))]
-    if not features or len(features)!=len(set(features)):
-        raise ValueError('Missing or ambiguous featured ZZZ signals')
-    rows=[]
-    for item, raw_name in features:
+        raise ValueError('Missing or conflicting banner windows')
+    if not windows:
+        raise ValueError('Missing featured ZZZ signals')
+    seen=set()
+    for relative,exact,expiry,(item,raw_name) in windows:
         name=re.sub(r'（[^（）]+）$','',raw_name).strip()
-        if not name:
-            raise ValueError('Empty featured signal')
+        if not name or (item,name) in seen:
+            raise ValueError('Empty or duplicate normalized ZZZ signal')
+        seen.add((item,name))
+        end=datetime.strptime(expiry,'%Y/%m/%d %H:%M').replace(tzinfo=JST)
+        if exact:
+            start=datetime.strptime(exact,'%Y/%m/%d %H:%M').replace(tzinfo=JST)
+            if not start<end or end.date()-start.date()>timedelta(days=90):
+                raise ValueError('Invalid ZZZ banner dates')
+    return windows
+
+
+def parse_notice(row, now, launch):
+    rows=[]
+    for relative,exact,expiry,(item,raw_name) in banner_windows(row):
+        end=datetime.strptime(expiry,'%Y/%m/%d %H:%M').replace(tzinfo=JST)
+        if end<now:
+            continue
+        if relative:
+            start,evidence=launch(relative)
+            start_time=None
+        else:
+            start_dt=datetime.strptime(exact,'%Y/%m/%d %H:%M').replace(tzinfo=JST)
+            start=start_dt.date()
+            start_time=start_dt.strftime('%H:%M')
+            evidence=None
+        if not timedelta(0)<=end.date()-start<=timedelta(days=90):
+            raise ValueError('Invalid ZZZ banner dates')
+        name=re.sub(r'（[^（）]+）$','',raw_name).strip()
         kind='武器・装備ガチャ' if item=='音動機' else 'ガチャ（新規・復刻未確認）'
         stable=hashlib.sha256(f'{item}|{name}|{start}'.encode()).hexdigest()[:20]
         event=dict(id='official-gacha-zzz-'+stable,game='zzz',kind=kind,name=name,
@@ -140,8 +178,6 @@ def parse_notice(row, now, launch):
         if start_time:event['start_time']=start_time
         if evidence:event['start_evidence_url']=evidence
         rows.append(event)
-    if len({r['id'] for r in rows})!=len(rows):
-        raise ValueError('Duplicate normalized ZZZ signals')
     return rows
 
 
@@ -198,12 +234,13 @@ def collect(now, get_list=listing, get_detail=detail):
         # before fetching details, but independently verify every active one.
         if not isinstance(row.get('sContent'),str):
             raise ValueError('ZZZ banner listing content missing')
-        expiry_matches=[m for line in paragraphs(row) if (m:=WINDOW.search(line))]
-        if len(expiry_matches)!=1:
-            raise ValueError('Malformed recent ZZZ channel announcement')
-        if datetime.strptime(expiry_matches[0][3],'%Y/%m/%d %H:%M').replace(tzinfo=JST)<now:
+        windows=banner_windows(row)
+        if all(datetime.strptime(expiry,'%Y/%m/%d %H:%M').replace(tzinfo=JST)<now
+               for _,_,expiry,_ in windows):
             continue
         detail=verify_detail(row,CHANNEL,get_detail(row['iInfoId']))
+        if banner_windows(detail)!=windows:
+            raise ValueError('ZZZ announcement period/feature detail/list mismatch')
         for e in parse_notice(detail,now,launch):
             previous=result.get(e['id'])
             if previous and previous!=e:
