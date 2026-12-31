@@ -56,6 +56,97 @@ for(const game of ['genshin','wuwa','hsr','zzz','nte','arknights','endfield']){
 '''
 
 
+STATUS_ASSERTIONS = r"""
+const assert=require('node:assert/strict');
+const at=(value)=>Date.parse(value+'+09:00');
+const banner=(extra={})=>({id:'banner',game:'zzz',name:'ガチャ',kind:'ガチャ',start:'2027-01-01',end:'2027-01-12',start_time:'13:00',end_time:'15:59',time_zone:'JST',...extra});
+const exact=banner();
+for(const row of [exact,calendarEvent(exact)]){
+  assert.equal(eventStatus(row,at('2027-01-01T12:59:59')),'upcoming');
+  assert.equal(eventStatus(row,at('2027-01-01T13:00:00')),'active');
+  assert.equal(eventStatus(row,at('2027-01-12T15:59:59')),'active');
+  assert.equal(eventStatus(row,at('2027-01-12T16:00:00')),'ended');
+}
+const ark=['アフリッサ','ケルン','ペドロ'].map(name=>banner({id:name,name,game:'arknights',start:'2026-12-17',end:'2026-12-31',start_time:'16:00',end_time:'03:59'}));
+assert.deepEqual(calendarStats(ark,at('2026-12-31T22:52:00')),{active:0,upcoming:0,ended:3});
+const offset=banner({start:'2026-12-31',start_time:'23:30',end:'2027-01-01',end_time:'23:59',time_zone:'UTC+8'});
+for(const row of [offset,calendarEvent(offset)]){
+  assert.equal(eventStatus(row,at('2027-01-01T00:29:59')),'upcoming');
+  assert.equal(eventStatus(row,at('2027-01-01T00:30:00')),'active');
+  assert.equal(eventStatus(row,at('2027-01-02T00:59:59')),'active');
+  assert.equal(eventStatus(row,at('2027-01-02T01:00:00')),'ended');
+}
+const stamped=banner({start_time:'2027-01-01T04:00:00Z',end_time:'2027-01-12T06:59:12.250Z',time_zone:undefined});
+assert.equal(eventStatus(stamped,at('2027-01-01T12:59:59')),'upcoming');
+assert.equal(eventStatus(stamped,at('2027-01-12T15:59:12.250')),'active');
+assert.equal(eventStatus(stamped,at('2027-01-12T15:59:12.251')),'ended');
+const unknown=banner({time_zone:undefined});
+const dateOnly=banner({start_time:undefined,end_time:undefined});
+for(const row of [unknown,dateOnly,banner({start_time:undefined,end_time:undefined,start_label:'アップデート後'})]){
+  assert.equal(eventStatus(row,at('2027-01-01T00:00:00')),'active');
+  assert.equal(eventStatus(row,at('2027-01-12T23:59:59')),'active');
+  assert.equal(eventStatus(row,at('2027-01-13T00:00:00')),'ended');
+}
+const marker=banner({end:null,end_time:undefined});
+assert.equal(eventStatus(marker,at('2027-01-01T12:59:59')),'upcoming');
+assert.equal(eventStatus(marker,at('2027-01-01T13:00:00')),'unconfirmed');
+const pending=banner({start_confirmation_pending:true});
+assert.equal(eventStatus(pending,at('2027-01-02T13:00:00')),'upcoming');
+assert.equal(eventStatus(pending,at('2027-01-12T16:00:00')),'ended');
+assert.equal(eventStatus({...marker,start_confirmation_pending:true},at('2027-01-01T14:00:00')),'upcoming');
+assert.equal(JSON.stringify(exact),JSON.stringify(banner()),'no source mutation');
+"""
+
+UI_BOOTSTRAP = r"""
+const assert=require('node:assert/strict');
+const els=new Map(),storage=new Map();
+global.document={getElementById(id){
+  if(!els.has(id))els.set(id,{innerHTML:'',textContent:'',style:{setProperty(){}},classList:{toggle(){}},
+    setAttribute(){},insertAdjacentHTML(){},showModal(){this.open=true},close(){this.open=false}});
+  return els.get(id);
+}};
+global.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
+global.setTimeout=()=>1;global.clearTimeout=()=>{};
+"""
+
+HIDE_AND_STATS_ASSERTIONS = r"""
+start='2026-12-28';days=31;
+let now=Date.parse('2026-12-31T22:52:00+09:00');
+Date.now=()=>now;
+const base={game:'zzz',kind:'ガチャ',start:'2026-12-02',end:'2027-01-12',end_time:'15:59',time_zone:'JST'};
+const names=['サンブリンガー','ロビン','夢幻の黒炎','流麗なる星々の歌'];
+events=names.map((name,index)=>calendarEvent({...base,id:'gacha-'+index,name}));
+events.push(calendarEvent({id:'ordinary',game:'zzz',name:'個別イベント',kind:'イベント',start:'2026-12-31',end:'2026-12-31',start_time:'00:00',end_time:'03:59',time_zone:'JST'}));
+render();
+assert.match($('stats').innerHTML,/<strong>4<\/strong>開催中/);
+assert.match($('stats').innerHTML,/<strong>1<\/strong>終了/);
+const click=id=>$('tracks').onclick({target:{closest:()=>({dataset:{id}})}});
+const [key,item]=[...detailItems].find(([,row])=>row.groupItems?.length===4);
+assert.equal(item.groupItems.length,4);
+click(key);
+assert.equal($('hideCurrentEvent').textContent,'このガチャグループを非表示');
+$('hideCurrentEvent').onclick();
+assert.deepEqual([...hiddenEvents],names.map((_,index)=>'gacha-'+index));
+assert.deepEqual(JSON.parse(localStorage.getItem('timelinePrefs')).hiddenEvents,[...hiddenEvents]);
+assert.ok(![...detailItems.values()].some(row=>type(row)==='gacha'));
+assert.ok([...detailItems.values()].some(row=>row.id==='ordinary'));
+assert.equal($('dlg').open,false);
+showEvent('gacha-1');
+assert.deepEqual([...detailItems.values()].filter(row=>type(row)==='gacha').flatMap(row=>row.groupItems.map(x=>x.id)),['gacha-1']);
+showAllHidden();
+assert.equal([...detailItems.values()].find(row=>row.groupItems?.length===4).groupItems.length,4);
+const ordinaryKey=[...detailItems].find(([,row])=>row.id==='ordinary')[0];
+click(ordinaryKey);$('hideCurrentEvent').onclick();
+assert.deepEqual([...hiddenEvents],['ordinary']);
+assert.equal([...detailItems.values()].find(row=>row.groupItems?.length===4).groupItems.length,4);
+now=Date.parse('2027-01-12T15:59:59+09:00');refreshStats();
+assert.match($('stats').innerHTML,/<strong>4<\/strong>開催中/);
+now=Date.parse('2027-01-12T16:00:00+09:00');refreshStats();
+assert.match($('stats').innerHTML,/<strong>0<\/strong>開催中/);
+assert.match($('stats').innerHTML,/<strong>4<\/strong>終了/);
+"""
+
+
 class RuntimeTests(unittest.TestCase):
     def test_display_conversion_is_applied_when_loading(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -69,6 +160,28 @@ class RuntimeTests(unittest.TestCase):
         script = html.split('<script>')[1].split('let detailItems=')[0]
         bootstrap = 'global.document={getElementById:()=>({})};global.localStorage={getItem:()=>null};\n'
         subprocess.run([node, '-e', bootstrap + script + TIMEZONE_ASSERTIONS], check=True, capture_output=True, text=True)
+
+    def test_status_respects_confirmed_timezones_and_unknown_boundaries(self):
+        node = shutil.which('node')
+        if not node:
+            self.skipTest('Node required for browser status regression')
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        script = html.split('<script>')[1].split('let detailItems=')[0]
+        bootstrap = 'global.document={getElementById:()=>({})};global.localStorage={getItem:()=>null};\n'
+        result = subprocess.run([node, '-e', bootstrap + script + STATUS_ASSERTIONS],
+                                capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_group_hide_click_and_live_status_refresh(self):
+        node = shutil.which('node')
+        if not node:
+            self.skipTest('Node required for browser visibility regression')
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        script = html.split('<script>', 1)[1].split('render();load();loadVersions();', 1)[0]
+        result = subprocess.run([node, '-e', UI_BOOTSTRAP + script + HIDE_AND_STATS_ASSERTIONS],
+                                capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('setInterval(refreshStats,60*1000)', html)
 
     def test_workflow_final_gate_after_all_imports(self):
         workflow = (ROOT / '.github/workflows/update.yml').read_text(encoding='utf-8')
