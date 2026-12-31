@@ -10,7 +10,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-GAMES = {'genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'arknights', 'endfield'}
+GAMES = {'genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'arknights', 'endfield', 'silverpalace'}
 JP = re.compile(r'[\u3040-\u30ff\u3400-\u9fff]')
 EN = re.compile(r'[A-Za-z]{3,}')
 OFFICIAL = {

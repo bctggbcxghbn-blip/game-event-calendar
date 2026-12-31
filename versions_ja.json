@@ -133,5 +133,16 @@
     ],
     "reference_source": "https://bannerhistory.app/ja/endfield-pickup-formula",
     "reference_checked_at": "2026-12-31T06:31:14.982276+00:00"
+  },
+  "silverpalace": {
+    "version": "1.0",
+    "release_name": "灰へと還るシンデレラ",
+    "version_kind": "numeric",
+    "status": "official",
+    "official_url": "https://silverpalace.elementagames.com/ja-jp/newsDetail?id=449",
+    "checked_at": "2026-12-31T23:18:00+09:00",
+    "effective_from": "2026-12-31T23:18:00+09:00",
+    "expires_at": "2027-01-25T07:00:00+09:00",
+    "region": "JP"
   }
 }

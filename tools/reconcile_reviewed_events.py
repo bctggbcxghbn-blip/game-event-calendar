@@ -132,7 +132,7 @@ def reconcile(rows, candidates=REVIEWED):
 
 
 def coverage(rows, today):
-    games = ('genshin','wuwa','hsr','zzz','nte','endfield','arknights')
+    games = ('genshin','wuwa','hsr','zzz','nte','endfield','arknights','silverpalace')
     out={}
     for game in games:
         upcoming=[r for r in rows if r['game']==game and r.get('end') and

@@ -707,6 +707,21 @@ jobs:
       - name: Resolve the reviewed Endfield version
         run: python -m tools.update_versions --discover-endfield
 
+      - name: Test Silver Palace official importer (offline)
+        run: python -m unittest discover -s tests -p 'test_silverpalace_official.py' -v
+
+      - name: Import Silver Palace official Japanese calendar
+        run: python -B -m tools.calendar_source_health run silverpalace games/silverpalace/import_official.py --apply --report "${{ runner.temp }}/silverpalace-report.json"
+
+      - name: Upload Silver Palace source report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: silverpalace-report
+          path: ${{ runner.temp }}/silverpalace-report.json
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Keep last good data for paused game sources
         run: python -m tools.calendar_source_health freeze
 

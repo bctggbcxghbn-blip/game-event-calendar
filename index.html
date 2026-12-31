@@ -57,9 +57,9 @@
 </style></head><body><main class="wrap" id="app"><header><h1>🗓️ イベントスケジュール</h1><div class="controls"><button id="theme" title="配色変更">🌗</button><button id="today">今日</button><button id="prev">◀</button><span id="period" class="period"></span><button id="next">▶</button><button id="two" class="active">2週</button><button id="month">月</button></div></header><div class="games" id="games"></div><div class="filters" id="filters"></div><details class="hsr-warp-preview" id="hsrWarpPreview" hidden open><summary>スタレ Ver.4.8 ガチャ予告</summary><div class="hsr-warp-content" id="hsrWarpContent"></div></details><details class="hsr-warp-preview" id="wuwaConvenePreview" hidden open><summary>鳴潮 Ver.4.0 新バージョン予告</summary><div class="hsr-warp-content" id="wuwaConveneContent"></div></details><details class="hsr-warp-preview" id="nteBannerPreview" hidden open><summary>NTE Ver.1.6 ガチャ予告</summary><div class="hsr-warp-content" id="nteBannerContent"></div></details><details class="hsr-warp-preview" id="openEndGacha" hidden open><summary>終了日未定のガチャ</summary><div class="hsr-warp-content" id="openEndGachaContent"></div></details><details class="hsr-warp-preview" id="hsrVersionEndEvents" hidden open><summary>スタレ：バージョン終了までのイベント</summary><div class="hsr-warp-content" id="hsrVersionEndContent"></div></details><p class="palette-key"><span><strong>左の色：</strong>ゲーム</span><span><strong>背景色：</strong>イベントの種類</span></p><section class="timeline" aria-label="イベントのタイムライン"><div class="canvas" id="canvas"><div class="dates" id="dates"></div><div id="tracks"></div><div id="todayline" class="todayline" hidden></div></div></section><div class="stats" id="stats"></div><p class="note">イベントバーを押すと詳細を表示します。表示設定はこのブラウザに保存されます。取得元のデータが「イベント」扱いの場合、ガチャ等への分類は未確定です。</p></main><dialog id="dlg"><h2 id="detailTitle"></h2><p id="detailMeta"></p><p id="detailSource"></p><div class="actions"><button id="close">閉じる</button></div></dialog><script>
 // V92: unknown-end events are start-date markers, not ongoing date ranges.
 const effectiveEnd=e=>e.end||e.start;
-const G={genshin:['原神','#70ba86'],wuwa:['鳴潮','#55c5cb'],hsr:['スタレ','#d2a76b'],zzz:['ゼンゼロ','#db85a7'],nte:['NTE','#ad9be9'],arknights:['アークナイツ','#8db4d5'],endfield:['エンドフィールド','#e39b75']};
+const G={genshin:['原神','#70ba86'],wuwa:['鳴潮','#55c5cb'],hsr:['スタレ','#d2a76b'],zzz:['ゼンゼロ','#db85a7'],nte:['NTE','#ad9be9'],arknights:['アークナイツ','#8db4d5'],endfield:['エンドフィールド','#e39b75'],silverpalace:['白銀の城','#93a8e9']};
 const T={event:['イベント','#d95791'],gacha:['ガチャ','#4db67c'],maintenance:['メンテナンス','#e4a83e'],story:['ストーリー','#a365cb'],challenge:['チャレンジ','#0bc4ce'],other:['その他','#8096b4']};
-const VERSION={genshin:null,wuwa:null,hsr:null,zzz:null,nte:null,arknights:null,endfield:null};
+const VERSION={genshin:null,wuwa:null,hsr:null,zzz:null,nte:null,arknights:null,endfield:null,silverpalace:null};
 const VERSION_META={};
 const UPDATE_RUNS_URL='https://api.github.com/repos/bctggbcxghbn-blip/game-event-calendar/actions/workflows/update.yml/runs?branch=main&status=completed&per_page=1';
 const UPDATE_OVERDUE_MS=36*60*60*1000;
@@ -148,7 +148,8 @@ function versionTitle(row){row=displayedVersion(row);if(!row)return 'バージ�
 if(document.createElement&&document.head&&document.head.appendChild){const uiStyle=document.createElement('style');uiStyle.textContent='.stage2-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.stage2-actions button{font-size:11px;padding:5px 9px}.game-version{font-size:10px;color:var(--muted);margin-left:3px}.bar{border-width:3px;top:4px;height:27px;padding:1px 6px}.hidden-event{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.hidden-event small{display:block;color:var(--muted);font-size:10px}';document.head.appendChild(uiStyle)}
 const $=id=>document.getElementById(id),day=86400000,fmt=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d),parse=s=>new Date(s+'T12:00:00+09:00'),plus=(s,n)=>fmt(new Date(parse(s).getTime()+n*day)),diff=(a,b)=>Math.round((parse(a)-parse(b))/day),today=()=>fmt(new Date());
 let prefs={};try{prefs=JSON.parse(localStorage.getItem('timelinePrefs')||'{}')}catch{}let start=prefs.start||plus(today(),-3),days=prefs.days===31?31:14,enabledGames=new Set(prefs.games||Object.keys(G)),enabledTypes=new Set(prefs.types||Object.keys(T)),hiddenEvents=new Set(Array.isArray(prefs.hiddenEvents)?prefs.hiddenEvents:[]),light=!!prefs.light,events=[];
-function persist(){localStorage.setItem('timelinePrefs',JSON.stringify({start,days,games:[...enabledGames],types:[...enabledTypes],hiddenEvents:[...hiddenEvents],light}))}
+if(!prefs.silverpalaceFilterMigrated&&Object.keys(G).filter(k=>k!=='silverpalace').every(k=>enabledGames.has(k)))enabledGames.add('silverpalace');
+function persist(){localStorage.setItem('timelinePrefs',JSON.stringify({start,days,games:[...enabledGames],types:[...enabledTypes],hiddenEvents:[...hiddenEvents],light,silverpalaceFilterMigrated:true}))}
 function setAll(enabled){enabledGames=new Set(enabled?Object.keys(G):[]);enabledTypes=new Set(enabled?Object.keys(T):[]);render()}
 function resetPrefs(){localStorage.removeItem('timelinePrefs');start=plus(today(),-3);days=14;enabledGames=new Set(Object.keys(G));enabledTypes=new Set(Object.keys(T));hiddenEvents.clear();light=false;render()}
 function hideEvent(item){
@@ -528,9 +529,10 @@ function renderNteBannerPreview(){
 
 function openEndGachaMarkup(rows,t,games,types,hidden){
   if(!types.has('gacha'))return '';
-  const upcoming=rows.filter(e=>games.has(e.game)&&['endfield','zzz'].includes(e.game)&&type(e)==='gacha'&&e.end===null&&
-    (e.game==='endfield'?/^official-gacha-endfield-[0-9a-f]+$/:/^official-gacha-zzz-[0-9a-f]+$/).test(e.id||'')&&
+  const upcoming=rows.filter(e=>games.has(e.game)&&['endfield','zzz','silverpalace'].includes(e.game)&&type(e)==='gacha'&&e.end===null&&
+    (e.game==='endfield'?/^official-gacha-endfield-[0-9a-f]+$/:e.game==='silverpalace'?/^silverpalace-[0-9a-f]{20}$/:/^official-gacha-zzz-[0-9a-f]+$/).test(e.id||'')&&
     e.source_status==='公式開始日確認済み・終了日未定'&&
+    (e.game!=='silverpalace'||e.start>=t)&&
     /^\d{4}-\d{2}-\d{2}$/.test(e.open_end_checked_on||'')&&e.open_end_checked_on<=t&&
     !hidden.has(e.id));
   if(!upcoming.length)return '';
@@ -543,7 +545,7 @@ function openEndGachaMarkup(rows,t,games,types,hidden){
   return '<p class="sub">終了日時未確定。開催中とは断定しません。</p>'+
     fresh.map(e=>{
       const u=String(e.official_url||'');
-      const link=(e.game==='endfield'?/^https:\/\/endfield\.gryphline\.com\/ja-jp\/news\/[0-9]+$/:/^https:\/\/zenless\.hoyoverse\.com\/ja-jp\/news\/[0-9]+$/).test(u)?
+      const link=(e.game==='endfield'?/^https:\/\/endfield\.gryphline\.com\/ja-jp\/news\/[0-9]+$/:e.game==='silverpalace'?/^https:\/\/silverpalace\.elementagames\.com\/ja-jp\/newsDetail\?id=[1-9][0-9]*$/:/^https:\/\/zenless\.hoyoverse\.com\/ja-jp\/news\/[0-9]+$/).test(u)?
          ' <a href="'+safe(u)+'" target="_blank" rel="noopener noreferrer">公式告知 ↗</a>':'';
       return '<div class="hsr-warp-group"><p><strong>'+safe(G[e.game][0]+'｜'+e.name)+'</strong></p><p>'+safe(e.start_confirmation_pending?'開始予定日：':'開始日：')+safe(e.start)+'｜'+safe(e.end_note||'終了日未定')+link+'</p></div>';
     }).join('');

@@ -31,6 +31,14 @@ def is_unknown_end_marker(event):
                 re.fullmatch(r'\d+\.\d+',version) is not None and
                 tuple(map(int,version.split('.'))) >= tuple(map(int,event['hsr_patch_version'].split('.'))) and
                 event.get('end_note')==f'Ver.{version}終了まで（日時未発表）' and not event.get('end_time'))
+    if game == 'silverpalace':
+        return (event.get('source_status') == '公式開始日確認済み・終了日未定'
+                and isinstance(event.get('id'),str) and re.fullmatch(r'silverpalace-[0-9a-f]{20}',event['id']) is not None
+                and isinstance(event.get('official_url'),str)
+                and re.fullmatch(r'https://silverpalace\.elementagames\.com/ja-jp/newsDetail\?id=[1-9][0-9]*',event['official_url']) is not None
+                and all(isinstance(event.get(k),str) and event[k].strip() for k in ('name','kind','end_note'))
+                and event.get('start_confirmation_pending') is True
+                and not event.get('end_time') and _date(event.get('start')) is not None)
     if game not in ('endfield','zzz') or event.get('source_status') != '公式開始日確認済み・終了日未定':
         return False
     if any(not isinstance(event.get(k), str) or not event[k].strip()

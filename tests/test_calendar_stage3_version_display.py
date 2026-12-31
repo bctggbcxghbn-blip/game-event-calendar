@@ -11,7 +11,7 @@ HTML = (ROOT / 'index.html').read_text(encoding='utf-8')
 class VersionDisplayTests(unittest.TestCase):
     def test_version_file_has_all_games_and_strict_schema(self):
         data = json.loads((ROOT / 'versions_ja.json').read_text(encoding='utf-8'))
-        self.assertEqual(set(data), {'genshin','wuwa','hsr','zzz','nte','arknights','endfield'})
+        self.assertEqual(set(data), {'genshin','wuwa','hsr','zzz','nte','arknights','endfield', 'silverpalace'})
         required = {'version', 'release_name', 'version_kind', 'status',
                     'official_url', 'checked_at', 'effective_from',
                     'expires_at', 'region'}

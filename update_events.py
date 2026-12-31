@@ -13,7 +13,7 @@ from urllib.parse import urlparse
 from event_dates import valid_event_dates, is_hsr_patch_event
 
 ROOT = pathlib.Path(__file__).resolve().parent
-GAMES = {'genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'arknights', 'endfield'}
+GAMES = {'genshin', 'wuwa', 'hsr', 'zzz', 'nte', 'arknights', 'endfield', 'silverpalace'}
 REVIEWED_ACTIVITY_OVERRIDES = {
     # Official JP Ver.3.8 notice 5785; apply only to the stale API period.
     ('wuwa', 'Where the Wind Leads', '2026-12-03', '2026-12-21'):

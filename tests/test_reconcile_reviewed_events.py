@@ -47,7 +47,8 @@ class ReviewedEventsTests(unittest.TestCase):
         out,_=reconcile([r],())
         self.assertEqual(out,[{**r,'kind':'チャレンジ'}])
         self.assertEqual(r['kind'],'イベント')
-        self.assertEqual(len(coverage(out,dt.date(2026,12,22))),7)
+        self.assertEqual(set(coverage(out,dt.date(2026,12,22))),
+                         {'genshin','wuwa','hsr','zzz','nte','endfield','arknights','silverpalace'})
 
     def test_date_unknown_end_not_guessed_or_counted_as_dated(self):
         a=next(r for r in REVIEWED if 'アリーナ' in r['name'])
