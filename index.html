@@ -151,7 +151,13 @@ let prefs={};try{prefs=JSON.parse(localStorage.getItem('timelinePrefs')||'{}')}c
 function persist(){localStorage.setItem('timelinePrefs',JSON.stringify({start,days,games:[...enabledGames],types:[...enabledTypes],hiddenEvents:[...hiddenEvents],light}))}
 function setAll(enabled){enabledGames=new Set(enabled?Object.keys(G):[]);enabledTypes=new Set(enabled?Object.keys(T):[]);render()}
 function resetPrefs(){localStorage.removeItem('timelinePrefs');start=plus(today(),-3);days=14;enabledGames=new Set(Object.keys(G));enabledTypes=new Set(Object.keys(T));hiddenEvents.clear();light=false;render()}
-function hideEvent(id){if(id){hiddenEvents.add(id);persist();$('dlg').close();render()}}
+function hideEvent(item){
+  const members=item?.groupItems?.length?item.groupItems:[item];
+  const ids=members.map(member=>typeof member==='string'?member:member?.id).filter(Boolean);
+  if(!ids.length)return;
+  for(const id of ids)hiddenEvents.add(id);
+  persist();$('dlg').close();render();
+}
 function showEvent(id){hiddenEvents.delete(id);persist();renderHiddenList() ;render()}
 function showAllHidden(){hiddenEvents.clear();persist();renderHiddenList();render()}
 function renderHiddenList(){const box=$('hiddenEventsList');if(!box)return;const hidden=events.filter(e=>hiddenEvents.has(e.id));box.innerHTML=hidden.length?hidden.map(e=>`<div class="hidden-event"><span>${safe(G[e.game]?.[0]||e.game)} / ${safe(e.name)}<small>${safe(e.start)}～${safe(e.end||'終了日未定')}</small></span><button data-show-event="${safe(e.id)}">再表示</button></div>`).join(''):'<p class="empty">非表示イベントはありません</p>'}
@@ -215,6 +221,10 @@ function displayItems(list){
     .sort((a,b)=>type(a.segments[0]).localeCompare(type(b.segments[0]))||a.segments[0].displayEnd.localeCompare(b.segments[0].displayEnd));
 }
 function eventMoment(e,side){
+  const {date,time}=eventBoundary(e,side);
+  return {date,time};
+}
+function eventBoundary(e,side){
   const sourceDate=e._calendarSourceDates?e._calendarSourceDates[side]:e[side];
   // Official announcement wording is displayed verbatim when a clock is not supplied.
   const labelKeys=side==='start'?['start_label','start_note']:['end_label','end_note'];
@@ -242,7 +252,14 @@ function eventMoment(e,side){
       const dateText=timestamp?timestamp[1]:sourceDate;
       if(suffix&&/^\d{4}-\d\d-\d\d$/.test(dateText||'')){
         const date=new Date(dateText+'T'+localClock+suffix);
-        if(!Number.isNaN(date.getTime()))return {date:fmt(date),time:new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false}).format(date)+' JST'};
+        if(!Number.isNaN(date.getTime())){
+          // An announced HH:MM end includes that minute (e.g. 03:59),
+          // while explicit seconds/fractions retain their stated precision.
+          const originalClock=clock?value:timestamp[2];
+          const fraction=originalClock.match(/\.(\d+)$/);
+          const precisionMs=fraction?10**(3-fraction[1].length):originalClock.split(':').length===3?1000:60000;
+          return {date:fmt(date),time:new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false}).format(date)+' JST',instant:date.getTime(),precisionMs};
+        }
       }
       return {date:sourceDate,time:localClock.slice(0,5)+'（タイムゾーン未確認）'};
     }
@@ -271,6 +288,27 @@ function eventTiming(e,side){
   return {time,details};
 }
 function eventTime(e,side){return eventTiming(e,side).time}
+// Use known JST/offset clocks for status, without guessing unknown clocks.
+// Date-only records retain their previous calendar-date behavior.
+function eventStatus(e,now=Date.now()){
+  const t=fmt(new Date(now)), opening=eventBoundary(e,'start');
+  const started=Number.isFinite(opening.instant)?now>=opening.instant:opening.date<=t;
+  if(e.end){
+    const closing=eventBoundary(e,'end');
+    const ended=Number.isFinite(closing.instant)?now>=closing.instant+closing.precisionMs:closing.date<t;
+    if(ended)return 'ended';
+  }
+  if(e.start_confirmation_pending||!started)return 'upcoming';
+  return e.end?'active':'unconfirmed';
+}
+function calendarStats(rows,now=Date.now()){
+  const counts={active:0,upcoming:0,ended:0};
+  for(const row of rows){
+    const status=eventStatus(row,now);
+    if(Object.hasOwn(counts,status))counts[status]++;
+  }
+  return counts;
+}
 function needsReviewBadge(e){return e&&e.game==='hsr'&&e.source_status==='外部API・要確認'}
 function calendarEvent(e){
   if(e._calendarSourceDates)return e;
@@ -537,6 +575,11 @@ function renderHsrVersionEndEvents(){
   panel.hidden=!markup;$('hsrVersionEndContent').innerHTML=markup;
 }
 let detailItems=new Map();
+let visibleStatsRows=[];
+function refreshStats(){
+  const {active,upcoming,ended}=calendarStats(visibleStatsRows);
+  $('stats').innerHTML=`<div class="stat"><strong>${active}</strong>開催中</div><div class="stat"><strong>${upcoming}</strong>開催予定</div><div class="stat"><strong>${ended}</strong>終了</div>`;
+}
 function render(){
   const focused=document.activeElement?.dataset;
   persist();$('app').classList.toggle('light',light);
@@ -576,13 +619,13 @@ function render(){
   }).join('')+'</div>').join(''):'<div class="empty">この期間に表示するイベントはありません</div>';
   $('todayline').hidden=!(t>=start&&t<=end&&lanes.length);
   $('todayline').style.left=(diff(t,start)+.5)/days*100+'%';
-  const active=visible.filter(e=>!e.start_confirmation_pending&&e.start<=t&&!!e.end&&e.end>=t).length,upcoming=visible.filter(e=>e.start>t||(e.start_confirmation_pending&&!!e.end&&e.end>=t)).length,ended=visible.filter(e=>!!e.end&&e.end<t).length;
-  $('stats').innerHTML=`<div class="stat"><strong>${active}</strong>開催中</div><div class="stat"><strong>${upcoming}</strong>開催予定</div><div class="stat"><strong>${ended}</strong>終了</div>`;
+  visibleStatsRows=visible;
+  refreshStats();
   if(focused?.game&&Object.hasOwn(G,focused.game))$('games').querySelector('[data-game="'+focused.game+'"]')?.focus({preventScroll:true});
   if(focused?.type&&Object.hasOwn(T,focused.type))$('filters').querySelector('[data-type="'+focused.type+'"]')?.focus({preventScroll:true});
 }
 $('prev').onclick=()=>{start=plus(start,-days);render()};$('next').onclick=()=>{start=plus(start,days);render()};$('today').onclick=()=>{start=plus(today(),-3);render()};$('two').onclick=()=>{days=14;render()};$('month').onclick=()=>{days=31;render()};$('theme').onclick=()=>{light=!light;render()};$('games').onclick=e=>{let b=e.target.closest('[data-game]');if(!b)return;let k=b.dataset.game;enabledGames.has(k)?enabledGames.delete(k):enabledGames.add(k);render()};$('filters').onclick=e=>{let b=e.target.closest('[data-type]');if(!b)return;let k=b.dataset.type;enabledTypes.has(k)?enabledTypes.delete(k):enabledTypes.add(k);render()};$('tracks').onclick=e=>{let b=e.target.closest('[data-id]');if(!b)return;let item=detailItems.get(b.dataset.id);if(!item)return;$('detailTitle').textContent=item.name;$('detailMeta').textContent=detailText(item);$('detailSource').innerHTML=(item.official_url||item.url)&&/^https:\/\//.test(item.official_url||item.url)?`<a href="${safe(item.official_url||item.url)}" target="_blank" rel="noopener noreferrer">情報元を開く ↗</a>`+ '<button id=\"hideCurrentEvent\">このイベントを非表示</button>':'<button id=\"hideCurrentEvent\">このイベントを非表示</button>';if(item.name_source_url&&/^https:\/\//.test(item.name_source_url))$('detailSource').insertAdjacentHTML('afterbegin',`<a href="${safe(item.name_source_url)}" target="_blank" rel="noopener noreferrer">日本語名称の根拠 ↗</a> `);
-$('hideCurrentEvent').onclick=()=>hideEvent(item.id);$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();
+if(item.groupItems?.length>1)$('hideCurrentEvent').textContent='このガチャグループを非表示';$('hideCurrentEvent').onclick=()=>hideEvent(item);$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();
 function translatedEvent(e, labels){
   const key = String(e.original_name || e.name || '');
   const fallback = String(e.name || '');
@@ -608,4 +651,5 @@ function dedupeDisplayEvents(items){
 }
 async function loadVersions(){try{const r=await fetch('./versions_ja.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('version fetch failed');const rows=await r.json();if(!rows||Array.isArray(rows)||typeof rows!=='object')throw Error('invalid version data');for(const key of Object.keys(G)){if(displayedVersion(rows[key])){VERSION[key]=validVersion(rows[key])?rows[key].version||null:null;VERSION_META[key]=rows[key]}}}catch(e){console.warn('Version data unavailable',e)}render()}
 async function load(){let data=[];let labels={};try{const r=await fetch('./labels_ja.json?t='+Date.now(),{cache:'no-store'});if(r.ok)labels=await r.json()}catch(e){console.warn('Japanese labels unavailable',e)}try{let r=await fetch('./events.json?t='+Date.now(),{cache:'no-store'});if(r.ok){let j=await r.json();if(Array.isArray(j))data=j}}catch(e){console.warn(e)}publishedEventRows=data;let saved=[];try{saved=JSON.parse(localStorage.getItem('sevenGameEvents')||localStorage.getItem('fourGameEvents')||'[]')}catch{}let map=new Map();for(let e of [...saved,...data])if(e&&G[e.game]&&e.name&&/^\d{4}-\d\d-\d\d$/.test(e.start)&&(e.end==null||/^\d{4}-\d\d-\d\d$/.test(e.end)))map.set(e.id||`${e.game}:${e.name}:${e.start}`,e);events=dedupeDisplayEvents([...map.values()].map(e=>translatedEvent(e,labels))).map(calendarEvent);render()}render();load();loadVersions();
+if(typeof setInterval==='function')setInterval(refreshStats,60*1000);
 </script></body></html>
