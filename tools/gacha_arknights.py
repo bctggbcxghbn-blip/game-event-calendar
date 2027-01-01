@@ -127,7 +127,7 @@ def parse_rotations(html,today):
     if not history:raise ValueError('Arknights Japanese scout history missing')
     section=re.split(r'<h2\b',html[history.end():],1)[0]
     headings=list(re.finditer(r'<h3\b[^>]*>\s*(20\d{2})年\s*<',section))
-    out=[];found=set()
+    out=[];found=set();carry=set()
     for m,next_m in zip(headings,headings[1:]+[None]):
         year=int(m[1])
         if year not in {today.year-1,today.year,today.year+1}:continue
@@ -135,8 +135,9 @@ def parse_rotations(html,today):
         for banner in ('常設スカウト','中堅スカウト'):
             pattern=r'<p>\s*<strong>\s*'+banner+r'\s*</strong>\s*</p>\s*<div[^>]*>\s*(<table\b.*?</table>)'
             tables=re.findall(pattern,scope,re.S)
-            if len(tables)!=1:
-                if year==today.year:raise ValueError('Arknights rotation table missing or ambiguous: '+banner)
+            if len(tables)>1:
+                raise ValueError('Arknights rotation table ambiguous: '+banner)
+            if not tables:
                 continue
             if year==today.year:found.add(banner)
             rows=Cells(tables[0]).rows
@@ -152,10 +153,14 @@ def parse_rotations(html,today):
                 names=row[3:]
                 if any(not name or len(name)>60 for name in names) or len(names)!=len(set(names)):
                     raise ValueError('Arknights rotation targets ambiguous')
+                if year==today.year-1 and start<=today<=end:
+                    carry.add(banner)
                 for name in names:
                     out.append(make_row(name,banner,start,end,banner+'ガチャ',url=WIKI,source_status=WIKI_STATUS))
-    # In early January, previous year's December rows are valid; a new year table may not exist yet.
-    if found!={'常設スカウト','中堅スカウト'} and not (today.month==1 and out):
+    # A new-year table may not have been created for one rotation yet.
+    # Accept only that rotation's validated, still-active prior-year row.
+    # A stale prior-year row or future-only row cannot replace a missing table.
+    if found|carry!={'常設スカウト','中堅スカウト'}:
         raise ValueError('Arknights current-year rotation tables missing')
     if {r['banner_title'] for r in out}!={'常設スカウト','中堅スカウト'}:
         raise ValueError('Arknights current standard/kernel rotation missing')
@@ -163,7 +168,7 @@ def parse_rotations(html,today):
     return out
 
 
-def collect(now,get=api,get_wiki=lambda:fetch(WIKI,'arknights.wikiru.jp',4_000_000)):
+def collect_official(now,get=api):
     if now.tzinfo is None:raise ValueError('aware timestamp required')
     local=now.astimezone(JST)
     listing=get('list',index=1,size=30,type='イベント')
@@ -180,5 +185,13 @@ def collect(now,get=api,get_wiki=lambda:fetch(WIKI,'arknights.wikiru.jp',4_000_0
         if any(d.get(k)!=row.get(k) for k in ('id','title','publishTime','type')):raise ValueError('Arknights list/detail mismatch')
         return parse_article(d,local)
     with ThreadPoolExecutor(max_workers=3) as pool: rows=[x for batch in pool.map(detail,recent) for x in batch]
-    rows+=parse_rotations(get_wiki(),local.date())
     return rows
+
+
+def collect_wiki(now,get_wiki=lambda:fetch(WIKI,'arknights.wikiru.jp',4_000_000)):
+    if now.tzinfo is None:raise ValueError('aware timestamp required')
+    return parse_rotations(get_wiki(),now.astimezone(JST).date())
+
+
+def collect(now,get=api,get_wiki=lambda:fetch(WIKI,'arknights.wikiru.jp',4_000_000)):
+    return collect_official(now,get)+collect_wiki(now,get_wiki)

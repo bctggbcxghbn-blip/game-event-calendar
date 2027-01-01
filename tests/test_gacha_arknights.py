@@ -40,6 +40,53 @@ class ArknightsGachaTests(unittest.TestCase):
         self.assertEqual(u.validate('arknights',rows),rows)
         with self.assertRaises(ValueError):u.validate('arknights',[dict(rows[0],url='https://example.org')])
         with self.assertRaises(ValueError):u.validate('arknights',[dict(rows[0],end_time='03:59')])
+    def test_partial_new_year_rollover(self):
+        wiki=('<h2>スカウト履歴 <a></a></h2><h3>2026年 <a></a></h3>'
+              +table('常設スカウト','12/18','01/01',['旧A','旧B','旧C','旧D','旧E'])
+              +table('中堅スカウト','12/29','01/12',['ヘラグ','マドロック','A','B','C'])
+              +'<h3>2027年 <a></a></h3>'
+              +table('常設スカウト','01/01','01/15',['ティティ','焔影リード','セメント','ミトム','ノウエル']))
+        rows=a.parse_rotations(wiki,dt.date(2027,1,2))
+        self.assertEqual(len(rows),10)
+        self.assertEqual({(r['banner_title'],r['start'],r['end']) for r in rows},
+                         {('常設スカウト','2027-01-01','2027-01-15'),
+                          ('中堅スカウト','2026-12-29','2027-01-12')})
+        self.assertFalse(any('start_time' in r or 'end_time' in r for r in rows))
+        with self.assertRaises(ValueError):
+            a.parse_rotations(wiki,dt.date(2027,1,13))
+        with self.assertRaises(ValueError):
+            a.parse_rotations(wiki+table('常設スカウト','01/01','01/15',['A','B','C','D','E']),dt.date(2027,1,2))
+
+    def test_independent_arknights_subprocesses_and_reconciliation(self):
+        from unittest.mock import patch
+        official=a.parse_article(ARTICLE,NOW)
+        wiki=a.parse_rotations(WIKI,NOW.date())
+        for failed, good_rows, expected_status in [('wiki',official,'ready'),('official',wiki,'held')]:
+            def source(game,now,source):
+                if source==failed:raise OSError('test failure')
+                return good_rows
+            with patch.object(u,'run_source',side_effect=source) as runner:
+                old=wiki if failed=='wiki' else official
+                current,reports=u.plan(old,NOW,('arknights',))
+                self.assertEqual(runner.call_count,2)
+                self.assertEqual({r['id'] for r in current},{r['id'] for r in old+good_rows})
+                self.assertEqual(reports['arknights']['status'],expected_status)
+                self.assertEqual(reports['arknights']['wiki_status'],'held' if failed=='wiki' else 'ready')
+                self.assertEqual(reports['arknights']['sources'][failed]['status'],'held')
+
+    def test_arknights_source_validates_and_holds_only_conflicting_source(self):
+        official=a.parse_article(ARTICLE,NOW)
+        wiki=a.parse_rotations(WIKI,NOW.date())
+        old=dict(official[0],id='old',end='2026-12-30')
+        result,report=u.reconcile_arknights_sources([old],{'official':{'rows':official},'wiki':{'rows':wiki}})
+        self.assertEqual(report['status'],'held')
+        self.assertEqual(report['wiki_status'],'ready')
+        self.assertEqual({r['id'] for r in result},{r['id'] for r in [old]+wiki})
+        result,report=u.reconcile_arknights_sources([],{'official':{'rows':wiki},'wiki':{'rows':official}})
+        self.assertEqual(result,[])
+        self.assertEqual(report['status'],'held')
+        self.assertEqual(report['wiki_status'],'held')
+
     def test_stale_wiki_rotations_fail_closed(self):
         with self.assertRaises(ValueError):a.parse_rotations(WIKI,dt.date(2027,1,3))
     def test_wiki_scope_required(self):

@@ -75,6 +75,20 @@ class CalendarSourceHealthTests(unittest.TestCase):
         health.freeze_failed_games(self.root,self.state)
         self.assertEqual(self.read('update_status.json'),{'schema':1,'stopped_games':[]})
 
+    def test_arknights_wiki_hold_is_separate_and_recovers(self):
+        newer=[*self.old,event('arknights','公式ガチャ')]
+        self.write('events.json',newer)
+        self.write('official-gacha-report.json',{'games':{'arknights':{'status':'ready','wiki_status':'held'}}})
+        health.freeze_failed_games(self.root,self.state)
+        self.assertEqual(self.read('events.json'),newer)
+        self.assertEqual(self.read('update_status.json'),{'schema':1,'stopped_games':[],'wiki_stopped_games':['arknights']})
+        self.write('official-gacha-report.json',{'games':{'arknights':{'status':'held','wiki_status':'ready'}}})
+        health.freeze_failed_games(self.root,self.state)
+        self.assertEqual(self.read('update_status.json'),{'schema':1,'stopped_games':[],'gacha_stopped_games':['arknights']})
+        self.write('official-gacha-report.json',{'games':{'arknights':{'status':'ready','wiki_status':'ready'}}})
+        health.freeze_failed_games(self.root,self.state)
+        self.assertEqual(self.read('update_status.json'),{'schema':1,'stopped_games':[]})
+
     def test_wuwa_wiki_verified_defer_retains_official_updates_and_recovers(self):
         # Exercise real V46 and the production wrapper with an offline V44
         # subprocess that emits the verified, no-write rate-limit report.
