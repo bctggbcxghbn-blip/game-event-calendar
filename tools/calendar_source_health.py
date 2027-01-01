@@ -134,6 +134,7 @@ def freeze_failed_games(root, state):
     # A supplemental gacha collector must not roll back unrelated events.
     # Report held gacha sources separately from whole-game failures.
     gacha_report = state.parent / 'official-gacha-report.json'
+    gacha_wiki_held=set()
     if gacha_report.is_file():
         report = json.loads(gacha_report.read_text(encoding='utf-8'))
         held = sorted(game for game, entry in report.get('games', {}).items()
@@ -141,7 +142,10 @@ def freeze_failed_games(root, state):
                       and entry.get('status') == 'held' and game not in stopped)
         if held:
             payload['gacha_stopped_games'] = held
-    wiki_held = sorted((set(saved.get('wiki_held', [])) & GAMES) - stopped)
+        ark=report.get('games',{}).get('arknights',{})
+        if isinstance(ark,dict) and ark.get('wiki_status')=='held':
+            gacha_wiki_held.add('arknights')
+    wiki_held = sorted(((set(saved.get('wiki_held', [])) | gacha_wiki_held) & GAMES) - stopped)
     if wiki_held:
         payload['wiki_stopped_games'] = wiki_held
     path = root / 'update_status.json'

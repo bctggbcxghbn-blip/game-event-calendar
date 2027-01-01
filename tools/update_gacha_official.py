@@ -165,8 +165,10 @@ def reconcile(events, rows):
     return sorted(result,key=lambda e:(e.get('start',''),e.get('game',''),e.get('name',''),e.get('id','')))
 
 
-def run_game(game, now):
+def run_source(game, now, source=None):
     command=[sys.executable,'-B','-m','tools.update_gacha_official','--collect-game',game,'--now',now.isoformat()]
+    if source:
+        command+=['--arknights-source',source]
     proc=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,timeout=MAX_SECONDS)
     if proc.returncode:
         raise RuntimeError((proc.stderr or proc.stdout).strip()[-600:])
@@ -177,6 +179,52 @@ def run_game(game, now):
     return validate(game,json.loads(matches[0]))
 
 
+def validate_arknights_source(source, rows):
+    rows=validate('arknights',rows)
+    predicate=official_origin if source=='official' else permitted_rotation
+    if not all(predicate(row) for row in rows) or (source=='wiki' and not rows):
+        raise ValueError('invalid Arknights '+source+' candidates')
+    return rows
+
+
+def run_game(game, now):
+    if game!='arknights':
+        return run_source(game,now)
+    # Separate subprocesses and timeouts: a Wiki failure must not suppress
+    # official results, and an official failure must not suppress Wiki results.
+    results={}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        futures={pool.submit(run_source,game,now,source):source for source in ('official','wiki')}
+        for future in concurrent.futures.as_completed(futures):
+            source=futures[future]
+            try:
+                results[source]={'rows':validate_arknights_source(source,future.result())}
+            except Exception as exc:
+                results[source]={'reason':str(exc)[:700]}
+    return results
+
+
+def reconcile_arknights_sources(current, sources):
+    reports={}
+    accepted=[]
+    for source in ('official','wiki'):
+        try:
+            entry=sources[source]
+            if 'reason' in entry:
+                raise ValueError(entry['reason'])
+            rows=validate_arknights_source(source,entry['rows'])
+            current=reconcile(current,rows) if rows else current
+            accepted.extend(rows)
+            reports[source]={'status':'ready' if rows else 'no_confirmed_current_or_upcoming','count':len(rows)}
+        except (ValueError,KeyError,TypeError) as exc:
+            reports[source]={'status':'held','reason':str(exc)[:700]}
+    official=reports['official']
+    wiki=reports['wiki']
+    return current,{'status':official['status'], 'count':len(accepted),'rows':accepted,
+                    'wiki_status':wiki['status'],'sources':reports,
+                    **({'reason':official['reason']} if official['status']=='held' else {})}
+
+
 def plan(events, now, games=GAMES, collector=run_game):
     reports={}
     collected={}
@@ -185,12 +233,16 @@ def plan(events, now, games=GAMES, collector=run_game):
         for future in concurrent.futures.as_completed(futures):
             game=futures[future]
             try:
-                collected[game]=validate(game,future.result())
+                result=future.result()
+                collected[game]=result if game=='arknights' and isinstance(result,dict) else validate(game,result)
             except Exception as exc:
                 reports[game]={'status':'held','reason':str(exc)[:700]}
     current=list(events)
     for game in games:
         if game not in collected:
+            continue
+        if game=='arknights' and isinstance(collected[game],dict):
+            current,reports[game]=reconcile_arknights_sources(current,collected[game])
             continue
         try:
             rows=[dict(row,open_end_checked_on=now.astimezone(JST).date().isoformat())
@@ -221,6 +273,7 @@ def main():
     p.add_argument('--dry-run',action='store_true')
     p.add_argument('--game',choices=GAMES,action='append')
     p.add_argument('--collect-game',choices=GAMES,help=argparse.SUPPRESS)
+    p.add_argument('--arknights-source',choices=('official','wiki'),help=argparse.SUPPRESS)
     p.add_argument('--now',type=dt.datetime.fromisoformat)
     p.add_argument('--report',type=Path)
     args=p.parse_args()
@@ -231,7 +284,13 @@ def main():
         p.error('aware datetime required')
     if args.collect_game:
         adapter=importlib.import_module('tools.gacha_'+args.collect_game)
-        rows=validate(args.collect_game,adapter.collect(now))
+        if args.arknights_source:
+            if args.collect_game!='arknights':
+                p.error('Arknights source selector requires arknights')
+            rows=validate_arknights_source(args.arknights_source,
+                    getattr(adapter,'collect_'+args.arknights_source)(now))
+        else:
+            rows=validate(args.collect_game,adapter.collect(now))
         print('GACHA_RESULT:'+json.dumps(rows,ensure_ascii=False))
         return
     path=ROOT/'events.json'
@@ -247,6 +306,8 @@ def main():
         write_json(args.report,{'checked_at':now.isoformat(),'read_only':not args.apply,
                                 'would_change':changed,'games':reports})
     for game,report in reports.items():
+        if report.get('wiki_status')=='held':
+            print(f'::warning title=Gacha Wiki held::{game}: preserving prior Wiki data; {report["sources"]["wiki"]["reason"]}')
         if report['status']=='held':
             print(f'::warning title=Gacha source held::{game}: preserving prior data; {report["reason"]}')
     print(json.dumps({'read_only':not args.apply,'changed':args.apply and changed,
