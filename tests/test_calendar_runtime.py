@@ -1,5 +1,6 @@
 """Timezone presentation and final publication gate regressions (offline)."""
 import json
+from html.parser import HTMLParser
 from pathlib import Path
 import shutil
 import subprocess
@@ -117,7 +118,14 @@ const base={game:'zzz',kind:'ガチャ',start:'2026-12-02',end:'2027-01-12',end_
 const names=['サンブリンガー','ロビン','夢幻の黒炎','流麗なる星々の歌'];
 events=names.map((name,index)=>calendarEvent({...base,id:'gacha-'+index,name}));
 events.push(calendarEvent({id:'ordinary',game:'zzz',name:'個別イベント',kind:'イベント',start:'2026-12-31',end:'2026-12-31',start_time:'00:00',end_time:'03:59',time_zone:'JST'}));
+const panels=['hsrWarpPreview','wuwaConvenePreview','nteBannerPreview','openEndGacha','hsrVersionEndEvents'];
+for(const id of panels)$(id).open=false;
 render();
+assert.ok(panels.every(id=>$(id).open===false));
+$('wuwaConvenePreview').open=true;
+render();
+assert.equal($('wuwaConvenePreview').open,true);
+assert.ok(panels.filter(id=>id!=='wuwaConvenePreview').every(id=>$(id).open===false));
 assert.match($('stats').innerHTML,/<strong>4<\/strong>開催中/);
 assert.match($('stats').innerHTML,/<strong>1<\/strong>終了/);
 const click=id=>$('tracks').onclick({target:{closest:()=>({dataset:{id}})}});
@@ -148,6 +156,23 @@ assert.match($('stats').innerHTML,/<strong>4<\/strong>終了/);
 
 
 class RuntimeTests(unittest.TestCase):
+    def test_preview_panels_are_collapsed_by_default(self):
+        class Panels(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.panels={}
+            def handle_starttag(self,tag,attrs):
+                attrs=dict(attrs)
+                if tag=='details' and attrs.get('class')=='hsr-warp-preview':
+                    self.panels[attrs['id']]=attrs
+        parser=Panels()
+        parser.feed((ROOT/'index.html').read_text(encoding='utf-8'))
+        self.assertEqual(set(parser.panels),{'hsrWarpPreview','wuwaConvenePreview',
+            'nteBannerPreview','openEndGacha','hsrVersionEndEvents'})
+        for attrs in parser.panels.values():
+            self.assertNotIn('open',attrs)
+            self.assertIn('hidden',attrs)
+
     def test_display_conversion_is_applied_when_loading(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
         self.assertIn('.map(calendarEvent);render()', html)
