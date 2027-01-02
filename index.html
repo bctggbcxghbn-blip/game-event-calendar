@@ -302,6 +302,15 @@ function eventStatus(e,now=Date.now()){
   if(e.start_confirmation_pending||!started)return 'upcoming';
   return e.end?'active':'unconfirmed';
 }
+// Countdown tracks the real deadline, not an overlap-clipped lane endpoint.
+function countdownLabel(item,now=Date.now()){
+  const members=item.groupItems?.length?item.groupItems:[item];
+  const outstanding=members.filter(row=>row.end&&eventStatus(row,now)!=='ended');
+  if(!outstanding.length)return '';
+  const end=outstanding.map(row=>eventBoundary(row,'end').date).sort().at(-1);
+  const remain=diff(end,fmt(new Date(now)));
+  return remain>=0&&remain<=7?'あと'+remain+'日':'';
+}
 function calendarStats(rows,now=Date.now()){
   const counts={active:0,upcoming:0,ended:0};
   for(const row of rows){
@@ -579,8 +588,17 @@ function renderHsrVersionEndEvents(){
 let detailItems=new Map();
 let visibleStatsRows=[];
 function refreshStats(){
-  const {active,upcoming,ended}=calendarStats(visibleStatsRows);
+  const now=Date.now();
+  const {active,upcoming,ended}=calendarStats(visibleStatsRows,now);
   $('stats').innerHTML=`<div class="stat"><strong>${active}</strong>開催中</div><div class="stat"><strong>${upcoming}</strong>開催予定</div><div class="stat"><strong>${ended}</strong>終了</div>`;
+  // Update only countdown nodes, so focus, scroll and expanded panels survive.
+  for(const bar of $('tracks').querySelectorAll?.('[data-id]')||[]){
+    const item=detailItems.get(bar.dataset.id),badge=bar.querySelector('.countdown-badge');
+    if(!item||!badge)continue;
+    const label=countdownLabel(item,now);
+    badge.textContent=label;badge.hidden=!label;
+    bar.setAttribute('aria-label',[bar.dataset.baseLabel,label].filter(Boolean).join('｜'));
+  }
 }
 function render(){
   const focused=document.activeElement?.dataset;
@@ -611,13 +629,14 @@ function render(){
   const lanes=displayItems(visible);detailItems=new Map();
   $('tracks').innerHTML=lanes.length?lanes.map(lane=>'<div class="track">'+lane.segments.filter(e=>e.displayStart<=end&&e.displayEnd>=start).map(e=>{
     const l=Math.max(0,diff(e.displayStart,start)),r=Math.min(days-1,diff(e.displayEnd,start)),w=r-l+1;
-    const remain=diff(e.displayEnd,t),badge=e.end&&remain>=0&&remain<=7?`<em>あと${remain}日</em>`:'';
+    const label=countdownLabel(e),badge=`<em class="countdown-badge"${label?'':' hidden'}>${safe(label)}</em>`;
     const id=e.id+'|'+e.displayStart+'|'+e.displayEnd;
     detailItems.set(id,e);
     const title=G[e.game][0]+'｜'+e.name+(e.end?'':'（終了日未定・開始日のみ表示）');
     const pending=e.start_confirmation_pending&&(!e.end||e.end>=t)?'<em>'+safe(e.start>t?'開催予定':'開催確認待ち')+'</em>':'';
     const review=needsReviewBadge(e)?'<em class="review-badge">要確認</em>':'';
-    return `<button class="bar segment" data-id="${safe(id)}" style="--c:${barColor(e)};--game-color:${G[e.game][1]};left:${l/days*100}%;width:${w/days*100}%" title="${safe(title)}" aria-label="${safe([barAccessibleLabel(e),review?'要確認':'',pending?'開始未確認':'',badge?'あと'+remain+'日':''].filter(Boolean).join('｜'))}"><span class="bar-game" aria-hidden="true">${safe(G[e.game][0])}</span><span class="bar-name">${safe(e.name)}</span>${pending}${review}${badge}</button>`;
+    const baseLabel=[barAccessibleLabel(e),review?'要確認':'',pending?'開始未確認':''].filter(Boolean).join('｜');
+    return `<button class="bar segment" data-id="${safe(id)}" data-base-label="${safe(baseLabel)}" style="--c:${barColor(e)};--game-color:${G[e.game][1]};left:${l/days*100}%;width:${w/days*100}%" title="${safe(title)}" aria-label="${safe([baseLabel,label].filter(Boolean).join('｜'))}"><span class="bar-game" aria-hidden="true">${safe(G[e.game][0])}</span><span class="bar-name">${safe(e.name)}</span>${pending}${review}${badge}</button>`;
   }).join('')+'</div>').join(''):'<div class="empty">この期間に表示するイベントはありません</div>';
   $('todayline').hidden=!(t>=start&&t<=end&&lanes.length);
   $('todayline').style.left=(diff(t,start)+.5)/days*100+'%';
@@ -651,7 +670,28 @@ function dedupeDisplayEvents(items){
   }
   return order.map(k=>selected.get(k));
 }
+// JP notice 168538 precisely enumerates both characters and both W-Engines.
+// The English HoYoLAB overview is not itself a fifth banner. Preserve it as
+// fallback unless the full reviewed set is present in the published dataset.
+function coveredZzzPhaseOverview(overview,published){
+  const source='https://zenless.hoyoverse.com/ja-jp/news/168538';
+  if(!overview||overview.id!=='zzz-official-47989076-ガチャ'||overview.game!=='zzz'||
+     overview.official_url!=='https://www.hoyolab.com/article/47989076'||
+     overview.start!=='2027-01-01'||overview.end!=='2027-01-21'||
+     overview.kind!=='ガチャ'||overview.start_time||overview.end_time)return false;
+  const confirmed=[
+    ['アリス','ガチャ（新規・復刻未確認）','2027-01-12'],
+    ['十面百錬の星','武器・装備ガチャ','2027-01-12'],
+    ['カフカ','ガチャ（新規・復刻未確認）','2027-01-21'],
+    ['蜘蛛の遺せる楽章','武器・装備ガチャ','2027-01-21']
+  ];
+  return confirmed.every(([name,kind,end])=>published.some(row=>row.game==='zzz'&&
+    row.official_url===source&&row.name===name&&row.kind===kind&&
+    row.start==='2027-01-01'&&row.end===end&&row.start_time==='13:00'&&
+    row.end_time==='15:59'&&row.time_zone==='JST'&&!row.start_confirmation_pending&&
+    row.source_status==='公式日本語告知・JST確認済み'));
+}
 async function loadVersions(){try{const r=await fetch('./versions_ja.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('version fetch failed');const rows=await r.json();if(!rows||Array.isArray(rows)||typeof rows!=='object')throw Error('invalid version data');for(const key of Object.keys(G)){if(displayedVersion(rows[key])){VERSION[key]=validVersion(rows[key])?rows[key].version||null:null;VERSION_META[key]=rows[key]}}}catch(e){console.warn('Version data unavailable',e)}render()}
-async function load(){let data=[];let labels={};try{const r=await fetch('./labels_ja.json?t='+Date.now(),{cache:'no-store'});if(r.ok)labels=await r.json()}catch(e){console.warn('Japanese labels unavailable',e)}try{let r=await fetch('./events.json?t='+Date.now(),{cache:'no-store'});if(r.ok){let j=await r.json();if(Array.isArray(j))data=j}}catch(e){console.warn(e)}publishedEventRows=data;let saved=[];try{saved=JSON.parse(localStorage.getItem('sevenGameEvents')||localStorage.getItem('fourGameEvents')||'[]')}catch{}let map=new Map();for(let e of [...saved,...data])if(e&&G[e.game]&&e.name&&/^\d{4}-\d\d-\d\d$/.test(e.start)&&(e.end==null||/^\d{4}-\d\d-\d\d$/.test(e.end)))map.set(e.id||`${e.game}:${e.name}:${e.start}`,e);events=dedupeDisplayEvents([...map.values()].map(e=>translatedEvent(e,labels))).map(calendarEvent);render()}render();load();loadVersions();
+async function load(){let data=[];let labels={};try{const r=await fetch('./labels_ja.json?t='+Date.now(),{cache:'no-store'});if(r.ok)labels=await r.json()}catch(e){console.warn('Japanese labels unavailable',e)}try{let r=await fetch('./events.json?t='+Date.now(),{cache:'no-store'});if(r.ok){let j=await r.json();if(Array.isArray(j))data=j}}catch(e){console.warn(e)}publishedEventRows=data;let saved=[];try{saved=JSON.parse(localStorage.getItem('sevenGameEvents')||localStorage.getItem('fourGameEvents')||'[]')}catch{}let map=new Map();for(let e of [...saved,...data])if(e&&G[e.game]&&e.name&&/^\d{4}-\d\d-\d\d$/.test(e.start)&&(e.end==null||/^\d{4}-\d\d-\d\d$/.test(e.end)))map.set(e.id||`${e.game}:${e.name}:${e.start}`,e);for(const [key,row] of map)if(coveredZzzPhaseOverview(row,publishedEventRows))map.delete(key);events=dedupeDisplayEvents([...map.values()].map(e=>translatedEvent(e,labels))).map(calendarEvent);render()}render();load();loadVersions();
 if(typeof setInterval==='function')setInterval(refreshStats,60*1000);
 </script></body></html>
