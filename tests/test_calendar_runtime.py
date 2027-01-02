@@ -1,5 +1,6 @@
 """Timezone presentation and final publication gate regressions (offline)."""
 import json
+from html.parser import HTMLParser
 from pathlib import Path
 import shutil
 import subprocess
@@ -117,7 +118,14 @@ const base={game:'zzz',kind:'ガチャ',start:'2026-12-02',end:'2027-01-12',end_
 const names=['サンブリンガー','ロビン','夢幻の黒炎','流麗なる星々の歌'];
 events=names.map((name,index)=>calendarEvent({...base,id:'gacha-'+index,name}));
 events.push(calendarEvent({id:'ordinary',game:'zzz',name:'個別イベント',kind:'イベント',start:'2026-12-31',end:'2026-12-31',start_time:'00:00',end_time:'03:59',time_zone:'JST'}));
+const panels=['hsrWarpPreview','wuwaConvenePreview','nteBannerPreview','openEndGacha','hsrVersionEndEvents'];
+for(const id of panels)$(id).open=false;
 render();
+assert.ok(panels.every(id=>$(id).open===false));
+$('wuwaConvenePreview').open=true;
+render();
+assert.equal($('wuwaConvenePreview').open,true);
+assert.ok(panels.filter(id=>id!=='wuwaConvenePreview').every(id=>$(id).open===false));
 assert.match($('stats').innerHTML,/<strong>4<\/strong>開催中/);
 assert.match($('stats').innerHTML,/<strong>1<\/strong>終了/);
 const click=id=>$('tracks').onclick({target:{closest:()=>({dataset:{id}})}});
@@ -147,7 +155,93 @@ assert.match($('stats').innerHTML,/<strong>4<\/strong>終了/);
 """
 
 
+COUNTDOWN_ASSERTIONS = r"""
+start='2027-01-01';days=31;
+let now=Date.parse('2027-01-12T15:59:59+09:00');
+Date.now=()=>now;
+const row=(extra={})=>calendarEvent({id:'alice',game:'zzz',name:'アリス',kind:'ガチャ',start:'2027-01-01',end:'2027-01-12',start_time:'13:00',end_time:'15:59',time_zone:'JST',...extra});
+const alice=row(), weapon=row({id:'weapon',name:'音動機',kind:'武器・装備ガチャ'});
+events=[alice,weapon];
+render();
+assert.match($('tracks').innerHTML,/<em class="countdown-badge">あと0日<\/em>/);
+const [[id,group]]=detailItems;
+assert.equal(group.groupItems.length,2);
+assert.equal(countdownLabel(group,now),'あと0日');
+const countdown={textContent:'あと0日',hidden:false}, attrs={};
+const bar={dataset:{id,baseLabel:'ゼンゼロ｜アリス / 音動機｜ガチャ'},querySelector:()=>countdown,setAttribute:(key,value)=>attrs[key]=value};
+$('tracks').querySelectorAll=()=>[bar];
+$('hsrWarpPreview').open=true;document.activeElement=bar;
+const oldMarkup=$('tracks').innerHTML;
+now=Date.parse('2027-01-12T16:00:00+09:00');refreshStats();
+assert.equal(countdown.hidden,true);assert.equal(countdown.textContent,'');
+assert.equal(attrs['aria-label'],bar.dataset.baseLabel);
+assert.equal($('tracks').innerHTML,oldMarkup,'timer does not rebuild lanes');
+assert.equal(document.activeElement,bar);
+assert.equal($('hsrWarpPreview').open,true);
+assert.match($('stats').innerHTML,/<strong>2<\/strong>終了/);
+const dateOnly=row({id:'unknown-clock',end_time:undefined});
+assert.equal(countdownLabel({...alice,groupItems:[alice,dateOnly]},now),'あと0日');
+assert.equal(countdownLabel({...alice,groupItems:[alice,dateOnly]},Date.parse('2027-01-13T00:00:00+09:00')),'');
+const clipped=row({kind:'チャレンジ',end:'2027-01-19'});
+assert.equal(countdownLabel({...clipped,displayEnd:'2027-01-12'},now),'あと7日');
+assert.equal(countdownLabel(row({end:null}),now),'');
+now=Date.parse('2027-01-11T16:00:00+09:00');refreshStats();
+assert.equal(countdown.hidden,false);assert.equal(countdown.textContent,'あと1日');
+assert.match(attrs['aria-label'],/あと1日$/);
+"""
+
+ZZZ_OVERVIEW_ASSERTIONS = r"""
+const overview={id:'zzz-official-47989076-ガチャ',game:'zzz',kind:'ガチャ',name:'V3.4 Limited-Time Channels (Phase II)',start:'2027-01-01',end:'2027-01-21',official_url:'https://www.hoyolab.com/article/47989076'};
+const row=(name,kind,end,id)=>({id,game:'zzz',name,kind,start:'2027-01-01',end,start_time:'13:00',end_time:'15:59',time_zone:'JST',official_url:'https://zenless.hoyoverse.com/ja-jp/news/168538',source_status:'公式日本語告知・JST確認済み'});
+const rows=[row('アリス','ガチャ（新規・復刻未確認）','2027-01-12','alice'),row('十面百錬の星','武器・装備ガチャ','2027-01-12','alice-weapon'),row('カフカ','ガチャ（新規・復刻未確認）','2027-01-21','kafka'),row('蜘蛛の遺せる楽章','武器・装備ガチャ','2027-01-21','kafka-weapon')];
+assert.equal(coveredZzzPhaseOverview(overview,rows),true);
+for(let i=0;i<rows.length;i++){
+  assert.equal(coveredZzzPhaseOverview(overview,rows.filter((_,j)=>i!==j)),false);
+  for(const change of [{end_time:undefined},{time_zone:'UTC+8'},{start_confirmation_pending:true},{official_url:'https://example.com/'}]){
+    const different=rows.map((r,j)=>i===j?{...r,...change}:r);
+    assert.equal(coveredZzzPhaseOverview(overview,different),false);
+  }
+}
+for(const change of [{id:'other'},{official_url:'https://www.hoyolab.com/article/99999999'},{end_time:'15:59'},{end:'2027-01-20'}]){
+  assert.equal(coveredZzzPhaseOverview({...overview,...change},rows),false);
+}
+// Run the actual entry point with mocked network, including legacy saved source.
+global.fetch=async url=>({ok:true,json:async()=>url.startsWith('./events.json')?[overview,...rows]:{}});
+localStorage.setItem('sevenGameEvents',JSON.stringify([overview]));
+(async()=>{
+  await load();
+  assert.equal(events.length,4);assert.ok(!events.some(r=>r.id===overview.id));
+  assert.equal(publishedEventRows.length,5);
+  start='2027-01-01';days=31;render();
+  const groups=[...detailItems.values()].filter(r=>r.game==='zzz'&&type(r)==='gacha');
+  assert.equal(groups.length,2);
+  assert.equal(groups.find(r=>r.name.includes('カフカ')).groupItems.length,2);
+  assert.equal(eventTime(groups.find(r=>r.name.includes('カフカ')),'end'),'15:59 JST');
+  assert.equal(calendarStats(events,Date.parse('2027-01-21T16:00:00+09:00')).active,0);
+  global.fetch=async url=>({ok:true,json:async()=>url.startsWith('./events.json')?[overview,...rows.slice(0,3)]:{}});
+  await load();assert.ok(events.some(r=>r.id===overview.id));
+})().catch(e=>{console.error(e);process.exitCode=1});
+"""
+
+
 class RuntimeTests(unittest.TestCase):
+    def test_preview_panels_are_collapsed_by_default(self):
+        class Panels(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.panels={}
+            def handle_starttag(self,tag,attrs):
+                attrs=dict(attrs)
+                if tag=='details' and attrs.get('class')=='hsr-warp-preview':
+                    self.panels[attrs['id']]=attrs
+        parser=Panels()
+        parser.feed((ROOT/'index.html').read_text(encoding='utf-8'))
+        self.assertEqual(set(parser.panels),{'hsrWarpPreview','wuwaConvenePreview',
+            'nteBannerPreview','openEndGacha','hsrVersionEndEvents'})
+        for attrs in parser.panels.values():
+            self.assertNotIn('open',attrs)
+            self.assertIn('hidden',attrs)
+
     def test_display_conversion_is_applied_when_loading(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
         self.assertIn('.map(calendarEvent);render()', html)
@@ -182,6 +276,26 @@ class RuntimeTests(unittest.TestCase):
                                 capture_output=True, text=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('setInterval(refreshStats,60*1000)', html)
+
+    def test_countdown_uses_real_end_and_refreshes_without_rerender(self):
+        node = shutil.which('node')
+        if not node:
+            self.skipTest('Node required for countdown regression')
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        script = html.split('<script>', 1)[1].split('render();load();loadVersions();', 1)[0]
+        result = subprocess.run([node, '-e', UI_BOOTSTRAP + script + COUNTDOWN_ASSERTIONS],
+                                capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_zzz_overview_suppressed_only_with_full_verified_detail_set(self):
+        node = shutil.which('node')
+        if not node:
+            self.skipTest('Node required for announcement regression')
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        script = html.split('<script>', 1)[1].split('render();load();loadVersions();', 1)[0]
+        result = subprocess.run([node, '-e', UI_BOOTSTRAP + script + ZZZ_OVERVIEW_ASSERTIONS],
+                                capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_workflow_final_gate_after_all_imports(self):
         workflow = (ROOT / '.github/workflows/update.yml').read_text(encoding='utf-8')
